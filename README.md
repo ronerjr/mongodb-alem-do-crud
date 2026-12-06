@@ -29,7 +29,7 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 Os exemplos foram escritos para **MongoDB 7.0 ou superior**. Recursos como transações multi-documento, change streams e índices de busca dependem de replica set ou de Atlas, e variam conforme a versão e o provedor. O Capítulo 30 trata desse ponto em detalhe.
 
-Os laboratórios usam Docker e um replica set de um nó. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
+Os laboratórios usam Docker. O lab-01 roda um servidor simples, sem replica set; os laboratórios que dependem de transações e change streams usarão replica set de um nó. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
 
 ---
 
