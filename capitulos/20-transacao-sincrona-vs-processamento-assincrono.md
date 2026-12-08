@@ -2,6 +2,8 @@
 
 > Toda operação de negócio tem um trecho que precisa acontecer agora e um trecho que pode acontecer depois. Confundir os dois é uma das causas mais comuns de checkout lento e de pagamento que trava por causa de um serviço de e-mail. A decisão não é técnica: é sobre quanto o usuário precisa esperar e quanto o negócio precisa garantir.
 
+> 🧪 **Laboratórios relacionados:** [lab-07 — Consistência](../labs/lab-07-consistencia/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md)
+
 ### O erro comum
 
 Colocar tudo no mesmo fluxo síncrono: validar estoque, cobrar, gerar nota fiscal, enviar e-mail, atualizar o painel e notificar o parceiro. A requisição demora, qualquer passo lento vira timeout, e o usuário clica de novo, duplicando o pedido. O outro extremo também existe: tornar assíncrono até o que precisa de resposta imediata, e o usuário fica sem saber se o pedido foi aceito.

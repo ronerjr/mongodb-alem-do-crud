@@ -2,6 +2,8 @@
 
 > O capítulo 2 explicou o raciocínio por trás de embed e reference. Este capítulo transforma o raciocínio em uma matriz que o time pode aplicar em revisão de modelo, com perguntas objetivas e uma decisão registrada.
 
+> 🧪 **Laboratório relacionado:** [lab-02 — Embed vs. reference](../labs/lab-02-embed-vs-reference/README.md)
+
 ### O erro comum
 
 Decidir embed ou reference pela aparência da estrutura, sem olhar a cardinalidade, o padrão de escrita e a vida útil do dado. O mesmo time que embute tudo em um sprint referencia tudo no seguinte, e o modelo vira uma colcha de retalhos que ninguém consegue explicar.

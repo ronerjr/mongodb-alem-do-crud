@@ -2,6 +2,8 @@
 
 > Em um SaaS, cada cliente é um tenant. A decisão de como isolar os dados desses clientes define custo, segurança, operação e capacidade de cobrar por recurso. Não há uma resposta única. Há três modelos principais, cada um com um ponto de falha diferente.
 
+> 🧪 **Laboratório relacionado:** [lab-10 — Multi-tenancy](../labs/lab-10-multi-tenancy/README.md)
+
 ### O erro comum
 
 Adicionar o campo `tenantId` em todas as coleções e confiar que todas as consultas vão filtrar por ele. Basta uma consulta esquecida, em um relatório ou em um job, para um tenant ver dados de outro. O vazamento não aparece em testes, porque os dados de teste costumam ter um único tenant.

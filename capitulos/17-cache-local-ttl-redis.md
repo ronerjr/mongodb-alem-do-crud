@@ -2,6 +2,8 @@
 
 > O capítulo 3 mostrou quando o MongoDB com TTL resolve o cache. Este capítulo coloca lado a lado as três opções que um time costuma considerar, para decidir com critérios e não por hábito.
 
+> 🧪 **Laboratório relacionado:** [lab-03 — TTL e cache](../labs/lab-03-ttl-cache/README.md)
+
 ### O erro comum
 
 Escolher a ferramenta pelo que a equipe conhece, não pelo tipo de dado e pela tolerância a desatualização. O cache local fica divergente entre instâncias, a TTL collection vira fonte de verdade sem ninguém perceber, e o Redis entra como segunda fonte de dados sem dono de invalidação.

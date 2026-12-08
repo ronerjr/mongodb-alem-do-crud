@@ -2,6 +2,8 @@
 
 > O capítulo 4 mostrou como fazer busca sem motor externo e quando o Atlas Search entra. Este capítulo trata da escolha mais ampla: quando o Atlas Search basta, e quando um motor dedicado como Elasticsearch ou OpenSearch se justifica. A diferença não é só de funcionalidade. É de quem opera, de onde o dado vive e de quanto ele muda.
 
+> 🧪 **Laboratório relacionado:** [lab-04 — Busca](../labs/lab-04-busca/README.md)
+
 ### O erro comum
 
 Trazer um cluster de Elasticsearch porque "busca precisa de Elasticsearch", sem ter requisitos de relevância, facetas ou volume que o justifiquem. Você passa a manter sincronização entre o banco e o índice, dois conjuntos de backup e um time de operação de busca, para oferecer uma barra de pesquisa que filtra por nome.

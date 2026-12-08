@@ -2,6 +2,8 @@
 
 > Schema flexível não elimina a mudança de schema. Ele só deixa a mudança acontecer em produção, com documentos antigos e novos convivendo na mesma coleção. Evoluir sem downtime é uma questão de ordem: primeiro o código que aceita os dois formatos, depois a migração, e só então a remoção do formato antigo.
 
+> 🧪 **Laboratório relacionado:** [lab-09 — Evolução de schema](../labs/lab-09-evolucao-schema/README.md)
+
 ### O erro comum
 
 Mudar o formato de um campo, fazer deploy e rodar um script que converte tudo de uma vez, no mesmo horário. Durante a conversão, o código novo lê documentos antigos e falha, e o código antigo lê documentos novos e falha. O resultado é uma janela de erros que o time chama de "migração rápida".

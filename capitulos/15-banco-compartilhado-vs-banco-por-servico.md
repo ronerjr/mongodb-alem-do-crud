@@ -2,6 +2,8 @@
 
 > Quando um sistema é dividido em serviços, a pergunta seguinte é onde cada um guarda seus dados. Banco compartilhado parece atalho e costuma virar acoplamento invisível. Banco por serviço dá independência, mas transfere para a aplicação a consistência entre serviços. Não existe opção gratuita, existe a opção cujo custo o time consegue pagar.
 
+> 🧪 **Laboratório relacionado:** [lab-10 — Multi-tenancy](../labs/lab-10-multi-tenancy/README.md)
+
 ### O erro comum
 
 Criar serviços separados que leem e escrevem nas mesmas coleções. Quando uma coleção muda de formato, todos os serviços quebram juntos, e ninguém sabe quem depende de quê. A independência prometida desaparece no primeiro deploy.

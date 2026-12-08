@@ -2,6 +2,8 @@
 
 > Consistência não é uma propriedade do banco inteiro. Ela é escolhida por operação, com três controles: a preferência de leitura, o nível de leitura (`readConcern`) e o nível de escrita (`writeConcern`). Um produto pode ter leituras fortes para o saldo e leituras eventuais para o histórico, no mesmo cluster.
 
+> 🧪 **Laboratórios relacionados:** [lab-05 — Concorrência](../labs/lab-05-concorrencia/README.md), [lab-07 — Consistência](../labs/lab-07-consistencia/README.md)
+
 ### O erro comum
 
 Usar a configuração padrão em todo lugar e assumir que ela é forte, ou configurar tudo como forte "por segurança" e pagar latência em leituras que não precisavam. Os dois casos acontecem porque a decisão não foi tomada por operação, e sim globalmente.

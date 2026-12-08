@@ -2,6 +2,8 @@
 
 > Busca textual costuma ser o primeiro motivo para trazer um motor externo. Às vezes ele é necessário. Mas muitas buscas que parecem exigir Elasticsearch são, na verdade, problemas de índice, de normalização de texto e de expectativa de relevância.
 
+> 🧪 **Laboratório relacionado:** [lab-04 — Busca](../labs/lab-04-busca/README.md)
+
 ### O erro comum
 
 Usar `$regex` com `i` em campos grandes, achando que é busca. Ou o caminho oposto: adicionar um cluster de busca dedicado antes de ter clareza sobre o que o usuário precisa encontrar. Nos dois casos, o time troca um problema de consulta por um problema de operação.

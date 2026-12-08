@@ -4,6 +4,8 @@
 
 > Em um sistema de um usuário, quase tudo funciona. O problema aparece quando dois processos leem o mesmo dado ao mesmo tempo e escrevem em sequência. A falha não gera erro: o saldo fica errado, o estoque fica negativo, e a primeira pista é um cliente reclamando.
 
+> 🧪 **Laboratório relacionado:** [lab-05 — Concorrência](../labs/lab-05-concorrencia/README.md)
+
 ### O erro comum
 
 Achar que um documento é sempre atômico e que, por isso, qualquer fluxo com várias escritas está seguro. Ou o caminho oposto: envolver tudo em uma transação "por precaução", inclusive chamadas HTTP e processamento longo, e transformar um lock curto em uma fila de espera. Nos dois casos, a concorrência é tratada por intuição, não por desenho.

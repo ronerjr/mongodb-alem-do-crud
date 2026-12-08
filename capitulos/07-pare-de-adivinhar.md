@@ -2,6 +2,8 @@
 
 > Quase todo problema de performance em MongoDB começa com uma frase: "acho que é o índice". O `explain` transforma essa frase em uma pergunta com resposta. Ele mostra o plano que o banco escolheu, quantos documentos e chaves de índice foram lidos e quanto tempo levou. Sem ele, qualquer otimização é superstição com boa intenção.
 
+> 🧪 **Laboratório relacionado:** [lab-01 — Índices e `explain`](../labs/lab-01-indices-e-explain/README.md)
+
 ### O erro comum
 
 Olhar a consulta, achar que "deve estar usando o índice", criar mais um índice e fazer deploy. Ou medir só o tempo total pela aplicação, que mistura rede, serialização e fila de conexões, e concluir que o banco é o culpado sem saber se a consulta examinou cem documentos ou um milhão.

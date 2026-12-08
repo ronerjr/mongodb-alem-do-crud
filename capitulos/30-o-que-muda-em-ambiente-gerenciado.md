@@ -2,6 +2,8 @@
 
 > Este guia usa `mongosh`, Docker e comandos de servidor porque são o caminho mais transparente para aprender. Em produção, grande parte do time vai operar em um serviço gerenciado, como o Atlas. Ele muda o que você controla, o que você delega e o que precisa conferir. Este capítulo mostra essas diferenças, para que os exemplos do guia sejam traduzidos com cuidado.
 
+> 🧪 **Laboratório relacionado:** [lab-08 — Backup e restauração](../labs/lab-08-backup-restauracao/README.md)
+
 ### O erro comum
 
 Copiar um comando de administração do servidor próprio para o ambiente gerenciado, ou assumir que tudo que existe no servidor existe no serviço. Também é comum confiar que o provedor cuida de algo que, na verdade, é responsabilidade do time, como a lista de IPs permitidos ou o papel de cada usuário.

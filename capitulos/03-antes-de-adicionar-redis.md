@@ -4,6 +4,8 @@
 
 > Cache é a primeira peça de infraestrutura que quase todo time adiciona, e muitas vezes a última que deveria. Antes de colocar mais um serviço para operar, vale checar se o MongoDB já resolve o problema com uma coleção, um índice de TTL e um pouco de disciplina.
 
+> 🧪 **Laboratório relacionado:** [lab-03 — TTL e cache](../labs/lab-03-ttl-cache/README.md)
+
 ### O erro comum
 
 Adicionar Redis assim que a primeira consulta fica lenta, sem medir se o gargalo era cache, índice ou modelagem. O resultado é um segundo sistema de dados com regras próprias de invalidação, monitoramento separado e uma pergunta que ninguém responde: "qual dos dois é a fonte da verdade?".

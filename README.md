@@ -27,9 +27,9 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 ## ⚠️ Sobre os exemplos
 
-Os exemplos foram escritos para **MongoDB 7.0 ou superior**. Recursos como transações multi-documento, change streams e índices de busca dependem de replica set ou de Atlas, e variam conforme a versão e o provedor. O Capítulo 30 trata desse ponto em detalhe.
+Os exemplos foram revisados para **MongoDB 9.0**, a linha LTS atual, e os laboratórios foram executados na versão **9.0.8**. Quando um recurso exige versão mínima, o capítulo indica. Transações multi-documento e change streams exigem replica set, e a busca vetorial e a busca textual avançada dependem do Atlas. Esses pontos variam conforme a versão e o provedor. O Capítulo 30 trata disso em detalhe.
 
-Os laboratórios usam Docker e a versão **9.0.8** do MongoDB, a linha LTS atual. Eles rodam em replica set de três nós, porque transações, change streams e troca de primário exigem isso. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
+Os laboratórios usam Docker e rodam em replica set de três nós, porque transações, change streams e troca de primário exigem isso. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
 
 ---
 

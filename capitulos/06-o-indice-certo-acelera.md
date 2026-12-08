@@ -4,6 +4,8 @@
 
 > Índice é a ferramenta de performance mais barata que existe, e também a mais mal usada. Cada índice acelera uma leitura e cobra em todas as escritas, em memória e em armazenamento. Índice bom é o que serve a uma consulta real e relevante. Índice criado "por precaução" é custo sem dono.
 
+> 🧪 **Laboratório relacionado:** [lab-01 — Índices e `explain`](../labs/lab-01-indices-e-explain/README.md)
+
 ### O erro comum
 
 Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos campos, a seletividade ou a consulta que realmente roda em produção. O resultado é uma coleção com seis índices sobrepostos, em que a escrita fica lenta, a memória do cluster não comporta o working set e, ainda assim, a consulta principal faz `COLLSCAN` porque o campo de ordenação ficou fora do lugar.

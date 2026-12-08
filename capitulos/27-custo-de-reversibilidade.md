@@ -4,6 +4,8 @@
 
 > Nem toda decisão de arquitetura pesa igual. Escolher o nome de um campo custa pouco para mudar. Escolher a chave de fragmentação de uma coleção de bilhões de documentos custa meses. Antes de decidir, a pergunta útil não é "qual a melhor opção?", e sim "quanto custa voltar atrás se eu estiver errado?".
 
+> 🧪 **Laboratório relacionado:** [lab-09 — Evolução de schema](../labs/lab-09-evolucao-schema/README.md)
+
 ### O erro comum
 
 Tratar todas as decisões com o mesmo rigor, ou tratar todas com a mesma leveza. No primeiro caso, o time passa semanas discutindo um nome de campo. No segundo, aprova uma chave de sharding em uma reunião de quinze minutos e descobre o erro quando o cluster já está cheio de dados.

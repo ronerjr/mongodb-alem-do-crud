@@ -2,6 +2,8 @@
 
 > Embed ou reference não é detalhe de implementação. É a forma como o produto vai ler, escrever, evoluir e apagar dados. Quem decide isso só olhando a estrutura de dados costuma pagar caro depois.
 
+> 🧪 **Laboratório relacionado:** [lab-02 — Embed vs. reference](../labs/lab-02-embed-vs-reference/README.md)
+
 ### O erro comum
 
 Embutir tudo porque "é mais rápido ler de uma vez" e descobrir, meses depois, que um documento de cliente cresceu com milhares de entradas de histórico e estourou o limite de 16 MB por documento, ou que cada atualização reescreve um array inteiro. O erro inverso também acontece: referenciar tudo, como se estivesse modelando tabelas, e transformar uma leitura simples em uma cascata de consultas.

@@ -4,6 +4,8 @@
 
 > Alguns recursos do MongoDB mudam o que o produto consegue fazer, não só como ele faz o que já faz. Change streams permitem reagir a cada alteração em tempo real. Busca vetorial abre recomendação por semelhança. Séries temporais tornam telemetria barata. Cada um tem custo e pré-requisito. Esta parte do guia serve para decidir quando vale adotar, não para encantar com a lista.
 
+> 🧪 **Laboratório relacionado:** [lab-06 — Change streams](../labs/lab-06-change-streams/README.md)
+
 ### O erro comum
 
 Adotar um recurso porque ele é novo ou porque apareceu em uma palestra, sem um produto que precise dele. O resultado é uma peça a mais para operar, com dono incerto e nenhuma métrica que mostre que valeu a pena. O erro inverso é reconstruir na aplicação, com polling e tabelas de controle, algo que o banco já sabe fazer.

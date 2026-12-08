@@ -2,6 +2,8 @@
 
 > Muitas quedas de performance não vêm de uma consulta ruim. Vêm de conexões demais, de um cache de memória que não cabe mais no servidor ou de um replica secundário atrasado que ninguém estava olhando. Operar bem é acompanhar esses sinais antes que virem incidente.
 
+> 🧪 **Laboratório relacionado:** [lab-07 — Consistência](../labs/lab-07-consistencia/README.md)
+
 ### O erro comum
 
 Dimensionar o cluster uma vez e nunca mais olhar para as métricas. Ou olhar só a latência média, que esconde os picos, e só descobrir o problema quando a aplicação começa a receber erros de timeout. Também é comum configurar um pool de conexões gigante em cada instância, achando que mais conexões significam mais capacidade.

@@ -2,6 +2,8 @@
 
 > Backup é uma hipótese. Ele só vira fato quando uma restauração completa acontece em ambiente isolado, dentro de um tempo conhecido, e os dados restaurados passam em uma verificação. Muitos times descobrem que o backup não funciona no dia em que mais precisam dele.
 
+> 🧪 **Laboratório relacionado:** [lab-08 — Backup e restauração](../labs/lab-08-backup-restauracao/README.md)
+
 ### O erro comum
 
 Configurar um job de `mongodump` que roda toda noite, verificar que o arquivo foi gerado e considerar o assunto resolvido. Nunca se testa a restauração, nunca se mede quanto tempo ela leva e nunca se confere se o arquivo está completo. Em um incidente, a equipe descobre que o dump está corrompido, que a retenção expirou ou que a restauração leva dez horas, quando o negócio aguenta duas.

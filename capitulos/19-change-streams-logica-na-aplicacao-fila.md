@@ -2,6 +2,8 @@
 
 > Quando uma escrita precisa disparar outra ação, há três caminhos comuns: a própria aplicação chama o próximo passo, um change stream reage à alteração no banco, ou a escrita publica uma mensagem em uma fila. Cada um desloca a garantia de entrega para um lugar diferente. Escolher mal significa perder eventos ou duplicá-los sem perceber.
 
+> 🧪 **Laboratórios relacionados:** [lab-06 — Change streams](../labs/lab-06-change-streams/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md)
+
 ### O erro comum
 
 Colocar a chamada ao próximo serviço logo depois do `insertOne`, sem nenhuma garantia de que as duas coisas aconteçam juntas. Se a aplicação cair entre as duas linhas, o pedido existe e a notificação não. O inverso também acontece: publicar o evento antes de gravar, e o consumidor processa algo que nunca foi persistido.
