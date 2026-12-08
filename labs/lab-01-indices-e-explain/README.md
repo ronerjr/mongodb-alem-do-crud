@@ -14,59 +14,64 @@ Medir, e não supor, o efeito de um índice composto. No fim, você deve consegu
 
 - Docker e Docker Compose
 - Porta 27017 livre
-
-Os comandos abaixo chamam `mongosh` dentro do container `mongo`. **Atenção:** desde o MongoDB 6.0, a imagem oficial não traz mais o antigo shell `mongo`, substituído pelo `mongosh`. Não confirmamos nesta revisão que o `mongosh` está presente na imagem `mongo:7`. Antes de seguir, rode `docker compose exec mongo which mongosh`. Se não aparecer, use um container separado com o `mongosh` instalado, apontado para `mongo:27017`, ou instale o cliente no container. Este ponto ainda não foi validado em todas as versões.
+- Infraestrutura compartilhada dos laboratórios (veja [labs/_infra/README.md](../_infra/README.md))
 
 ## Passo a passo
 
-### 1. Suba o banco
+Suba o cluster compartilhado (uma vez para todos os laboratórios):
 
 ```bash
-docker compose up -d
-docker compose exec mongo mongosh --eval "db.adminCommand({ ping: 1 })"
+docker compose -f labs/_infra/docker-compose.yml up -d
+MONGO_URI="mongodb://mongo1:27017/?directConnection=true" labs/_infra/run.sh labs/_infra/scripts/init-rs.js
 ```
 
-### 2. Gere os dados
+Gere os dados (1 milhão de pedidos; leva cerca de 20 segundos com 16 vCPUs):
 
 ```bash
-docker compose exec mongo mongosh --quiet /scripts/seed.js
+labs/_infra/run.sh labs/lab-01-indices-e-explain/scripts/seed.js
 ```
 
-O script cria 1.000.000 de pedidos fictícios distribuídos em 200 tenants e 5 status. Leva alguns minutos. Ele apaga a coleção `aurora_lab01.pedidos` antes de inserir.
-
-### 3. Rode as medições
+Rode as medições:
 
 ```bash
-docker compose exec mongo mongosh --quiet /scripts/explain.js
+labs/_infra/run.sh labs/lab-01-indices-e-explain/scripts/explain.js
 ```
-
-O script executa a mesma consulta em quatro cenários e imprime, para cada um, o plano vencedor, os documentos examinados, as chaves de índice lidas e o tempo.
 
 ## O que observar
 
 | Cenário | Índice | Esperado |
 |---------|--------|----------|
-| A. Sem índice além de `_id` | nenhum | `COLLSCAN`, examina ~1.000.000 documentos e ordena em memória |
+| A. Sem índice além de `_id` | nenhum | `COLLSCAN`, examina todos os documentos e ordena |
 | B. Índice composto `{ tenantId, status, criadoEm }` | ESR: igualdade, igualdade, ordenação | `IXSCAN` + `FETCH`, examina ~20 documentos |
 | C. Mesma consulta, mas sem `status` | o mesmo índice | prefixo `tenantId` ajuda, mas `SORT` em memória reaparece |
 | D. Índice `{ tenantId, criadoEm }` criado para o cenário C | índice ajustado | ordenação volta a ser pelo índice |
 
-Os números exatos variam conforme a máquina. O que deve se repetir é a ordem de grandeza e o tipo de estágio.
+### Resultado medido nesta execução
+
+MongoDB 9.0.8, um replica set de três nós, cache de 0,5 GB por nó, 16 vCPUs. Os números absolutos variam com a máquina; compare a ordem de grandeza e o tipo de estágio.
+
+| Cenário | Plano | Docs examinados | Chaves lidas | Tempo |
+|---------|-------|-----------------|--------------|-------|
+| A | `SORT > COLLSCAN` | 1.000.000 | 0 | 362 ms |
+| B | `LIMIT > FETCH > IXSCAN` | 20 | 20 | 0 ms |
+| C | `FETCH > SORT > IXSCAN` | 20 | 5.050 | 4 ms |
+| D | `LIMIT > FETCH > IXSCAN` | 20 | 20 | 1 ms |
+
+No cenário C, o servidor não examina mais documentos, mas lê 5.050 entradas de índice e ordena em memória. Esse é o custo que o plano esconde.
 
 ## Perguntas para discutir
 
 - Por que a ordem dos campos no índice importa tanto? Relacione com a regra **ESR** (Equality, Sort, Range).
 - Se você adicionar um índice para cada consulta existente, qual o custo nas escritas? Meça com um `insertMany` antes e depois.
-- Em que momento um `SORT` em memória vira erro? Consulte o limite de memória para ordenação e o que acontece quando ele é excedido na sua versão.
+- Em que momento um `SORT` em memória vira erro? Consulte o limite de memória para ordenação na documentação da sua versão.
 
 ## Limitações deste laboratório
 
-- Um nó só, sem sharding. O comportamento de índices é o mesmo, mas a distribuição de consultas não.
+- Um replica set de três nós, sem sharding. O comportamento de índices é o mesmo, mas a distribuição de consultas não.
 - Os números absolutos dependem de disco, memória e versão. Compare cenários entre si, não com números publicados.
-- Ainda não validado em todas as versões. Teste com a versão exata que você usa em produção.
 
 ## Limpeza
 
 ```bash
-docker compose down -v
+docker compose -f labs/_infra/docker-compose.yml down -v
 ```

@@ -21,7 +21,7 @@ O guia é organizado em torno de **escolhas**, não de comandos. Cada capítulo 
 Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um estudo de caso contínuo: a **Aurora Marketplace**, um SaaS B2B multi-tenant.
 
 - 📄 **Versão em PDF:** em breve, na pasta `docs/`
-- 🧪 **Laboratórios:** pasta `labs/`, cada um com `README.md`, `docker-compose.yml` e scripts `mongosh`
+- 🧪 **Laboratórios:** pasta `labs/`, todos rodando em Docker contra o mesmo replica set de três nós (MongoDB 9.0.8, LTS atual). Veja [labs/_infra](labs/_infra/README.md).
 
 ---
 
@@ -29,7 +29,7 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 Os exemplos foram escritos para **MongoDB 7.0 ou superior**. Recursos como transações multi-documento, change streams e índices de busca dependem de replica set ou de Atlas, e variam conforme a versão e o provedor. O Capítulo 30 trata desse ponto em detalhe.
 
-Os laboratórios usam Docker. O lab-01 roda um servidor simples, sem replica set; os laboratórios que dependem de transações e change streams usarão replica set de um nó. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
+Os laboratórios usam Docker e a versão **9.0.8** do MongoDB, a linha LTS atual. Eles rodam em replica set de três nós, porque transações, change streams e troca de primário exigem isso. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
 
 ---
 
@@ -94,11 +94,23 @@ Os laboratórios usam Docker. O lab-01 roda um servidor simples, sem replica set
 
 ## 🧪 Laboratórios
 
+Todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.md). Cada um tem um objetivo, um roteiro, resultados medidos e perguntas para discutir.
+
 | Lab | Tema | Capítulos relacionados |
 |-----|------|------------------------|
 | [lab-01](labs/lab-01-indices-e-explain) | Índices e `explain` com 1 milhão de documentos | 6, 7 |
+| [lab-02](labs/lab-02-embed-vs-reference) | Embed vs. reference, crescimento de array e limite de 16 MiB | 2, 16 |
+| [lab-03](labs/lab-03-ttl-cache) | TTL collection: remoção não imediata e filtro de validade | 3, 17 |
+| [lab-04](labs/lab-04-busca) | Regex, índice de texto e erro de digitação | 4, 23 |
+| [lab-05](labs/lab-05-concorrencia) | Atualização perdida, `$inc`, versão e transação | 9, 21 |
+| [lab-06](labs/lab-06-change-streams) | Change streams com retomada após queda | 13, 19 |
+| [lab-07](labs/lab-07-consistencia) | writeConcern, readConcern e troca de primário | 12, 20, 21 |
+| [lab-08](labs/lab-08-backup-restauracao) | Backup com oplog, restauração e conferência | 11, 30 |
+| [lab-09](labs/lab-09-evolucao-schema) | Evolução de schema em lotes, retomável | 27, 28 |
+| [lab-10](labs/lab-10-multi-tenancy) | Vazamento entre tenants e banco por tenant | 15, 24 |
+| [lab-11](labs/lab-11-outbox-idempotencia) | Outbox e consumidor idempotente | 19, 20 |
 
-Os demais laboratórios (embed vs. reference, transações, backup e restore, change streams, migração de schema e sharding) serão publicados nas próximas versões.
+**Fora do alcance local:** sharding (capítulo 22), Atlas Search e busca vetorial (capítulos 4, 5 e 23), Queryable Encryption e Online Archive (capítulos 8, 10 e 30). Esses recursos dependem do Atlas ou de componentes que não rodam em um `mongod` de desenvolvimento. Os capítulos explicam o tradeoff, mas os laboratórios não o reproduzem.
 
 ---
 

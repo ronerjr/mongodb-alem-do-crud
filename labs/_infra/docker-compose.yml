@@ -1,0 +1,27 @@
+# Infraestrutura compartilhada dos laboratórios: replica set de 3 nós.
+# Versão fixada: MongoDB 9.0 (LTS atual), patch 9.0.8.
+name: aurora-labs
+
+x-mongod: &mongod
+  image: ${MONGO_IMAGE:-mongo:9.0.8}
+  restart: unless-stopped
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+  networks: [aurora]
+
+services:
+  mongo1:
+    <<: *mongod
+    container_name: aurora-mongo1
+    ports: ["27017:27017"]
+  mongo2:
+    <<: *mongod
+    container_name: aurora-mongo2
+    ports: ["27018:27017"]
+  mongo3:
+    <<: *mongod
+    container_name: aurora-mongo3
+    ports: ["27019:27017"]
+
+networks:
+  aurora:
+    name: aurora-labs
