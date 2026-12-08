@@ -18,7 +18,7 @@ Usar um ID numérico sequencial porque "é o que o banco relacional fazia", e cr
 - Há integração com sistemas externos que já usam UUID como padrão.
 - O identificador vai aparecer em URLs públicas e não deve revelar ordem de criação.
 
-Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. UUIDs ordenáveis por tempo, como a versão 7 definida na RFC 9562, podem reduzir a fragmentação do índice, porque as novas inserções tendem a cair no fim dele. A documentação consultada nesta revisão não confirma o suporte explícito a UUIDv7 nos drivers nem a ordenação por tempo no formato binário. Antes de adotar, teste no seu driver e meça o tamanho e a fragmentação do índice.
+Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. UUIDs ordenáveis por tempo, como a versão 7 definida na RFC 9562, podem reduzir a fragmentação do índice, porque as novas inserções tendem a cair no fim dele. Testamos isso nesta revisão, no MongoDB 9.0.8: UUIDs v7 gravados como binário subtipo 4 mantiveram a ordem de inserção no índice `_id`, e UUIDs v4 não. Isso confirma a localidade no índice, mas não diz se a biblioteca do seu driver gera UUIDv7. Confirme isso na biblioteca que você usa e meça o tamanho e a fragmentação do índice antes de adotar.
 
 ### Use IDs numéricos quando
 

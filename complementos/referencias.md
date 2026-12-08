@@ -23,7 +23,7 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 - [verificado] Documentos e limite BSON de 16 MiB: https://www.mongodb.com/docs/manual/core/document/
 - [verificado] Limites e thresholds (mesmo tema, com versões): https://www.mongodb.com/docs/manual/reference/limits/
-- [indicado] Validação de schema com `$jsonSchema`: documentação de *Schema Validation* em https://www.mongodb.com/docs/manual/core/schema-validation/
+- [indicado] Validação de schema: a visão geral foi conferida, mas a sintaxe `$jsonSchema`, `validationLevel` e `validationAction` precisa ser conferida na página de referência dessa opção: https://www.mongodb.com/docs/manual/core/schema-validation/
 
 ### Capítulo 3 — TTL e cache
 
@@ -34,7 +34,7 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 - [verificado] Índices de texto, incluindo a regra de igualdade nos campos que precedem o campo de texto em índice composto, e a recomendação de MongoDB Search para novos projetos: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/
 - [verificado] Restrições de índices de texto: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/text-index-restrictions/
-- [indicado] Atlas Search (`$search`): documentação do Atlas Search em https://www.mongodb.com/docs/atlas/atlas-search/
+- [verificado] MongoDB Search (antigo Atlas Search), com os estágios `$search` e `$searchMeta`: https://www.mongodb.com/docs/atlas/atlas-search/
 
 ### Capítulo 5 — Vetores
 
@@ -46,8 +46,8 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 - [verificado] Medir o uso de índices: https://www.mongodb.com/docs/manual/tutorial/measure-index-use/
 - [verificado] Remover índices desnecessários: https://www.mongodb.com/docs/manual/data-modeling/design-antipatterns/unnecessary-indexes/
 - [verificado] Índices ocultos (`hideIndex`, a partir da versão 4.4): https://mongodb.com/docs/v4.4/reference/method/db.collection.hideindex
-- [indicado] Documentação de `explain` (`executionStats` e `allPlansExecution`): manual de `cursor.explain()`
-- [indicado] Documentação do profiler e de `system.profile`: manual de *Database Profiler*
+- [verificado] `cursor.explain()`, com os modos `queryPlanner` (padrão), `executionStats` e `allPlansExecution`: https://www.mongodb.com/docs/manual/reference/method/cursor.explain/
+- [verificado] Database Profiler, com a coleção `system.profile`, os níveis 0, 1 e 2, e `slowms` (padrão 100 ms): https://www.mongodb.com/docs/manual/tutorial/manage-the-database-profiler/
 
 ### Capítulo 8 — Séries temporais e ciclo de vida
 
@@ -64,8 +64,8 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 ### Capítulo 10 — Segurança
 
 - [verificado] Criação de usuários e papéis por banco (`db.createUser`): https://www.mongodb.com/docs/manual/reference/method/db.createuser/
-- [indicado] Visão geral de segurança (autenticação, autorização, TLS, auditoria): documentação de *Security* em https://www.mongodb.com/docs/manual/security/
-- [indicado] Queryable Encryption, com os tipos de consulta suportados por versão: https://www.mongodb.com/docs/manual/core/queryable-encryption/reference/supported-operations/
+- [verificado] Visão geral de segurança (autenticação, autorização, TLS e auditoria): https://www.mongodb.com/docs/manual/security/
+- [verificado] Queryable Encryption, com os tipos de consulta suportados (igualdade, intervalo, prefixo, sufixo e substring): https://www.mongodb.com/docs/manual/core/queryable-encryption/reference/supported-operations/
 
 ### Capítulo 11 — Backup e restauração
 
@@ -93,22 +93,22 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 ### Capítulo 22, 24 e 25 — Sharding, multi-tenancy e identificadores
 
-- [indicado] Sharding (chave de fragmentação, chaves monotônicas): manual de *Sharding* em https://www.mongodb.com/docs/manual/sharding/
+- [verificado] Sharding (visão geral, com nota sobre sharding por hash para chaves que crescem de forma monotônica). A escolha da chave está na página 'Choose a Shard Key', linkada a partir dela: https://www.mongodb.com/docs/manual/sharding/
 - [verificado] Tipos BSON, incluindo UUID (subtipo 4) e `Decimal128`: https://www.mongodb.com/docs/manual/reference/bson-types/
-- [indicado] RFC 9562, especificação de UUIDs, incluindo a versão 7 com ordenação por tempo: https://www.rfc-editor.org/rfc/rfc9562 . Não confirmamos nesta revisão o suporte a UUIDv7 nos drivers do MongoDB.
+- [verificado] RFC 9562 (maio de 2024), que define o UUID versão 7 como baseado em tempo Unix: https://www.rfc-editor.org/rfc/rfc9562 . Teste local no MongoDB 9.0.8 (nesta revisão): UUIDv7 gravado como binário subtipo 4 manteve a ordem de inserção no índice `_id`. Não confirmamos se as bibliotecas dos drivers geram UUIDv7.
 
 ### Capítulo 23 — Busca dedicada
 
-- [indicado] Atlas Search e a comparação com outros motores: documentação do Atlas Search (ver capítulo 4)
+- [indicado] MongoDB Search (antigo Atlas Search) e a comparação com outros motores: documentação do MongoDB Search, conferida apenas na visão geral (ver capítulo 4).
 
 ### Capítulo 30 — Ambiente gerenciado
 
-- [indicado] Atlas (backup, lista de acesso de IPs, Online Archive): documentação do Atlas em https://www.mongodb.com/docs/atlas/
+- [verificado] Documentação do Atlas, com a seção de backup e restauração: https://www.mongodb.com/docs/atlas/ . Online Archive tem documentação própria, ainda não conferida.
 
 ### Ambiente de laboratório
 
 - [verificado] Repositório oficial das imagens Docker do MongoDB (Dockerfile da linha 7.0 instala o pacote de shell; a partir da versão 6.0, a imagem oficial usa o `mongosh`): https://github.com/docker-library/mongo
-- [indicado] Instalação do `mongosh`: https://www.mongodb.com/docs/mongodb-shell/install/
+- [verificado] Instalação do `mongosh`: https://www.mongodb.com/docs/mongodb-shell/install/
 
 ---
 
@@ -121,8 +121,8 @@ Estas obras embasam os temas de arquitetura. São indicações de leitura, não 
 - [indicado] NEWMAN, Sam. *Building Microservices*. O'Reilly, 2ª edição, 2021. Relevante para os capítulos 14 e 15.
 - [indicado] NYGARD, Michael T. *Release It!*. Pragmatic Bookshelf, 2ª edição, 2018. Relevante para os capítulos 12 e 20 (pools, falhas em cascata e retentativas).
 - [indicado] NYGARD, Michael T. "Documenting Architecture Decisions". Blog da Cognitect, 2011. Origem do formato ADR usado em `templates/adr-template.md`.
-- [indicado] Comunidade ADR: https://adr.github.io/ (formatos e exemplos de registros de decisão).
-- [indicado] GOOGLE. *Site Reliability Engineering*. O'Reilly, 2016, disponível em https://sre.google/books/ . Relevante para o capítulo 29 (SLI, SLO e orçamento de erro).
+- [verificado] Comunidade ADR (definição e propósito dos registros de decisão de arquitetura): https://adr.github.io/
+- [verificado] GOOGLE. *Site Reliability Engineering*. O'Reilly, 2016. Título confirmado na página oficial, que também lista a 2ª edição. Disponível em https://sre.google/books/ . Relevante para o capítulo 29 (SLI, SLO e orçamento de erro).
 - [indicado] Conceito de decisões de "portas de uma via e de duas vias", atribuído à carta anual aos acionistas da Amazon de 2015. Relevante para o capítulo 27.
 
 ---
