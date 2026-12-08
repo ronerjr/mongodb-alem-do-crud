@@ -1,0 +1,33 @@
+# Cluster sharded do laboratório 12: um config server, dois shards e um mongos.
+# Cada componente é um único nó, o suficiente para estudar distribuição e roteamento.
+# Versão fixada: MongoDB 9.0.8.
+name: aurora-sharding
+
+x-base: &base
+  image: ${MONGO_IMAGE:-mongo:9.0.8}
+  restart: unless-stopped
+  networks: [sharding]
+
+services:
+  cfg:
+    <<: *base
+    container_name: aurora-sharding-cfg
+    command: ["mongod", "--configsvr", "--replSet", "cfg", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+  sh1:
+    <<: *base
+    container_name: aurora-sharding-sh1
+    command: ["mongod", "--shardsvr", "--replSet", "sh1", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+  sh2:
+    <<: *base
+    container_name: aurora-sharding-sh2
+    command: ["mongod", "--shardsvr", "--replSet", "sh2", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+  mongos:
+    <<: *base
+    container_name: aurora-sharding-mongos
+    command: ["mongos", "--configdb", "cfg/cfg:27017", "--bind_ip_all"]
+    ports: ["27020:27017"]
+    depends_on: [cfg, sh1, sh2]
+
+networks:
+  sharding:
+    name: aurora-sharding

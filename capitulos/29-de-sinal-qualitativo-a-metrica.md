@@ -2,6 +2,8 @@
 
 > "O banco está lento" é um sinal real, mas não é uma decisão. Ele vira útil quando se transforma em uma pergunta com número: lento para quem, em qual operação, com que frequência e a partir de qual limite? Este capítulo mostra como sair da percepção para um indicador que o time consegue acompanhar e defender.
 
+> 🧪 **Laboratório relacionado:** [lab-15 — Percentil de latência](../labs/lab-15-percentil-latencia/README.md)
+
 ### O erro comum
 
 Tomar decisões com base em reclamação, em impressão ou no último incidente. O time otimiza a consulta que gerou mais barulho, não a que mais pesa no custo ou na experiência do usuário. Quando a métrica chega, ela já é tarde ou mede a coisa errada.

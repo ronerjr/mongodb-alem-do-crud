@@ -2,6 +2,8 @@
 
 > Quando o volume cresce, há três respostas diferentes: distribuir os dados em vários fragmentos, tirar do caminho quente o que não é mais consultado em tempo real, ou mover a análise pesada para outro lugar. Cada uma resolve um problema diferente. Confundi-las gera um sharding caro para um relatório que deveria ter sido um job.
 
+> 🧪 **Laboratório relacionado:** [lab-12 — Chave de shard](../labs/lab-12-sharding-chave/README.md)
+
 ### O erro comum
 
 Fragmentar o cluster para acelerar um relatório mensal, ou manter relatórios analíticos pesados no cluster transacional e reclamar que a latência do checkout subiu. Sharding com chave ruim, como data crescente, concentra escrita em um fragmento e cria um gargalo permanente.

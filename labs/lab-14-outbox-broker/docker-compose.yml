@@ -1,0 +1,15 @@
+# Broker do laboratório 14. Entra na rede do cluster de laboratórios (aurora-labs).
+# Versão fixada: RabbitMQ 3.13.
+name: aurora-broker
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    container_name: aurora-rabbitmq
+    restart: unless-stopped
+    networks: [aurora]
+
+networks:
+  aurora:
+    name: aurora-labs
+    external: true

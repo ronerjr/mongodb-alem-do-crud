@@ -29,7 +29,7 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 Os exemplos foram revisados para **MongoDB 9.0**, a linha LTS atual, e os laboratórios foram executados na versão **9.0.8**. Quando um recurso exige versão mínima, o capítulo indica. Transações multi-documento e change streams exigem replica set, e a busca vetorial e a busca textual avançada dependem do Atlas. Esses pontos variam conforme a versão e o provedor. O Capítulo 30 trata disso em detalhe.
 
-Os laboratórios usam Docker e rodam em replica set de três nós, porque transações, change streams e troca de primário exigem isso. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
+Os laboratórios usam Docker. A maioria roda em replica set de três nós, porque transações, change streams e troca de primário exigem isso. O lab 12 sobe um cluster sharded próprio. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
 
 ---
 
@@ -109,8 +109,13 @@ Todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.md). C
 | [lab-09](labs/lab-09-evolucao-schema) | Evolução de schema em lotes, retomável | 27, 28 |
 | [lab-10](labs/lab-10-multi-tenancy) | Vazamento entre tenants e banco por tenant | 15, 24 |
 | [lab-11](labs/lab-11-outbox-idempotencia) | Outbox e consumidor idempotente | 19, 20 |
+| [lab-12](labs/lab-12-sharding-chave) | Chave de shard: distribuição de escrita e roteamento de consulta | 22 |
+| [lab-13](labs/lab-13-cache-redis) | Cache local, TTL no MongoDB e Redis: latência, throughput e expiração | 3, 17 |
+| [lab-14](labs/lab-14-outbox-broker) | Outbox com RabbitMQ: reentrega, consumidor idempotente e conferência | 19, 20 |
+| [lab-15](labs/lab-15-percentil-latencia) | Média esconde a cauda: percentil de latência de um painel | 29 |
+| [lab-16](labs/lab-16-views-leitura) | View, view materializada e coleção de leitura: latência, escrita e defasagem | 18 |
 
-**Fora do alcance local:** sharding (capítulo 22), Atlas Search e busca vetorial (capítulos 4, 5 e 23), Queryable Encryption e Online Archive (capítulos 8, 10 e 30). Esses recursos dependem do Atlas ou de componentes que não rodam em um `mongod` de desenvolvimento. Os capítulos explicam o tradeoff, mas os laboratórios não o reproduzem.
+**Fora do alcance local:** Atlas Search e busca vetorial (capítulos 4, 5 e 23), Queryable Encryption e Online Archive (capítulos 8, 10 e 30). O lab 12 cobre sharding com um cluster próprio, mas sem a operação de um cluster grande. Esses recursos dependem do Atlas ou de componentes que não rodam em um `mongod` de desenvolvimento. Os capítulos explicam o tradeoff, mas os laboratórios não o reproduzem.
 
 ---
 

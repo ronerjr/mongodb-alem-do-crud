@@ -1,0 +1,18 @@
+# Redis para o laboratório 13. Entra na rede do cluster de laboratórios (aurora-labs)
+# para que o benchmark acesse Redis e MongoDB pelo mesmo caminho de rede.
+# Versão fixada: Redis 7.
+name: aurora-cache
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: aurora-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["6380:6379"]
+    networks: [aurora]
+
+networks:
+  aurora:
+    name: aurora-labs
+    external: true

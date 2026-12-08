@@ -32,7 +32,7 @@ FASE=conferir labs/_infra/run.sh labs/lab-11-outbox-idempotencia/scripts/outbox.
 
 ## Limitações
 
-- As mensagens da fila são uma coleção, não um broker real. O padrão é o mesmo, mas a entrega e a retentativa de um broker têm regras próprias.
+- As mensagens da fila são uma coleção, não um broker real. O padrão é o mesmo, mas a entrega e a retentativa de um broker têm regras próprias. O lab-14 repete o padrão com RabbitMQ.
 - A falha simulada ocorre dentro do processo. Uma queda do processo no meio da publicação não foi testada.
 
 ## Limpeza

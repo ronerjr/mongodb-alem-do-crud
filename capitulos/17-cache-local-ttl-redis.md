@@ -2,7 +2,7 @@
 
 > O capítulo 3 mostrou quando o MongoDB com TTL resolve o cache. Este capítulo coloca lado a lado as três opções que um time costuma considerar, para decidir com critérios e não por hábito.
 
-> 🧪 **Laboratório relacionado:** [lab-03 — TTL e cache](../labs/lab-03-ttl-cache/README.md)
+> 🧪 **Laboratórios relacionados:** [lab-03 — TTL e cache](../labs/lab-03-ttl-cache/README.md), [lab-13 — Cache local, TTL e Redis](../labs/lab-13-cache-redis/README.md)
 
 ### O erro comum
 

@@ -2,7 +2,7 @@
 
 > Quando uma escrita precisa disparar outra ação, há três caminhos comuns: a própria aplicação chama o próximo passo, um change stream reage à alteração no banco, ou a escrita publica uma mensagem em uma fila. Cada um desloca a garantia de entrega para um lugar diferente. Escolher mal significa perder eventos ou duplicá-los sem perceber.
 
-> 🧪 **Laboratórios relacionados:** [lab-06 — Change streams](../labs/lab-06-change-streams/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md)
+> 🧪 **Laboratórios relacionados:** [lab-06 — Change streams](../labs/lab-06-change-streams/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md), [lab-14 — Outbox com broker real](../labs/lab-14-outbox-broker/README.md)
 
 ### O erro comum
 

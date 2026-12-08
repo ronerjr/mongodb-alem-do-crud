@@ -2,6 +2,8 @@
 
 > Quando uma consulta de leitura fica cara, a tentação é reescrever a agregação ou adicionar um índice. Às vezes a resposta certa é mudar quando e onde o cálculo acontece. Views, views materializadas e coleções de leitura são três formas de fazer isso, com garantias de atualidade muito diferentes.
 
+> 🧪 **Laboratório relacionado:** [lab-16 — View e view materializada](../labs/lab-16-views-leitura/README.md)
+
 ### O erro comum
 
 Criar uma view sobre uma agregação pesada e esperar que ela seja rápida. Uma view comum não guarda resultado: cada leitura executa o pipeline inteiro. A equipe troca o nome da consulta e mantém o custo.

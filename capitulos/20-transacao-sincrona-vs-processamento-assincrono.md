@@ -2,7 +2,7 @@
 
 > Toda operação de negócio tem um trecho que precisa acontecer agora e um trecho que pode acontecer depois. Confundir os dois é uma das causas mais comuns de checkout lento e de pagamento que trava por causa de um serviço de e-mail. A decisão não é técnica: é sobre quanto o usuário precisa esperar e quanto o negócio precisa garantir.
 
-> 🧪 **Laboratórios relacionados:** [lab-07 — Consistência](../labs/lab-07-consistencia/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md)
+> 🧪 **Laboratórios relacionados:** [lab-07 — Consistência](../labs/lab-07-consistencia/README.md), [lab-11 — Outbox e idempotência](../labs/lab-11-outbox-idempotencia/README.md), [lab-14 — Outbox com broker real](../labs/lab-14-outbox-broker/README.md)
 
 ### O erro comum
 
