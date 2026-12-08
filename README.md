@@ -84,10 +84,10 @@ Os laboratórios usam Docker. O lab-01 roda um servidor simples, sem replica set
 - **34.** Da decisão à RFC
 
 ### Complementos
-- Checklist final — antes de mudar a arquitetura
-- Apêndice A — Certificações e trilhas de evolução
-- Apêndice B — Referências rápidas (operadores, comandos `mongosh`, tipos de índice)
-- Apêndice C — Templates prontos
+- [Checklist final — antes de mudar a arquitetura](complementos/checklist-final.md)
+- [Apêndice A — Certificações e trilhas de evolução](complementos/apendice-a-certificacoes-e-trilhas.md)
+- [Apêndice B — Referências rápidas (operadores, comandos `mongosh`, tipos de índice)](complementos/apendice-b-referencias-rapidas.md)
+- [Apêndice C — Templates prontos](complementos/apendice-c-templates.md)
 
 ---
 
