@@ -46,7 +46,7 @@ const cliente = new MongoClient(uri, {
 })
 ```
 
-Se você tem 30 instâncias com `maxPoolSize: 20`, o cluster pode receber até 600 conexões de aplicação. Confira esse total contra o limite do servidor antes de subir a réplica.
+Atenção aos padrões: no driver Node.js, `maxPoolSize` vem em 100 se você não definir, e `waitQueueTimeoutMS` vem em 0, ou seja, sem limite de espera. Sem definir esses valores, uma aplicação pode abrir conexões demais e deixar requisições esperando indefinidamente. Se você tem 30 instâncias com `maxPoolSize: 20`, o cluster pode receber até 600 conexões de aplicação. Confira esse total contra o limite do servidor antes de subir a réplica.
 
 ### Exemplo em código — operações em andamento
 

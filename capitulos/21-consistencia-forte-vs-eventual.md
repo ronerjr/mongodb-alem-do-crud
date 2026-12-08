@@ -31,6 +31,8 @@ Usar a configuração padrão em todo lugar e assumir que ela é forte, ou confi
 | Nível de leitura (`readConcern`) | `local`, `majority`, `snapshot`, `linearizable` | O que a leitura pode ver |
 | Nível de escrita (`writeConcern`) | `w: 1`, `w: "majority"` | Quantos membros confirmam antes de responder |
 
+A partir do MongoDB 5.0, o `writeConcern` implícito, quando nada é especificado, passou a ser `w: "majority"`. Há uma exceção para topologias com árbitro, descrita na documentação de padrões. Ainda assim, deixe a escrita crítica explícita no código, para não depender do padrão do servidor.
+
 `readConcern: "majority"` garante que a leitura não devolve dado que poderia ser revertido por uma eleição. `linearizable` é o mais forte e o mais caro, e deve ser usado com parcimônia, para uma leitura de ponto que precisa da escrita mais recente. Leituras com preferência secundária podem ver dado atrasado, mesmo com `readConcern` alto, porque o secundário ainda pode estar atrás.
 
 ### Exemplo em código — saldo com leitura e escrita fortes

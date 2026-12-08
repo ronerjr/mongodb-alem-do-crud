@@ -55,7 +55,7 @@ mongorestore \
   --oplogReplay
 ```
 
-Rode sempre em um cluster de teste, nunca apontando para o de produção. O `mongorestore` não tem modo de simulação, então a proteção está na escolha do destino. Depois da restauração, rode verificações: contagem por coleção comparada com a origem no momento do backup, uma consulta de negócio conhecida, e a validação de índices.
+Rode sempre em um cluster de teste, nunca apontando para o de produção. A opção `--dryRun` executa a restauração sem importar dados e devolve um resumo; combine com `--verbose` para ver cada coleção que seria restaurada. Ela ajuda a detectar erros antes da restauração real, mas não substitui o teste completo. Depois da restauração, rode verificações: contagem por coleção comparada com a origem no momento do backup, uma consulta de negócio conhecida, e a validação de índices.
 
 ### Teste de restauração como rotina
 

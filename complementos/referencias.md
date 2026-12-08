@@ -1,0 +1,130 @@
+# Referências bibliográficas
+
+Esta lista reúne as fontes usadas para checar as afirmações técnicas do guia, organizadas por capítulo. Cada item traz uma marca de situação:
+
+- **[verificado]**: o conteúdo foi conferido nesta revisão, em documentação oficial ou fonte equivalente, na versão indicada.
+- **[indicado]**: fonte de referência para aprofundar. Não foi consultada nesta revisão, e precisa ser conferida antes de citar um trecho específico.
+
+A documentação do MongoDB muda entre versões. Sempre que um comportamento depender da versão, confirme na página da versão que você usa (o seletor de versões fica no topo de cada página da documentação).
+
+---
+
+## Documentação oficial do MongoDB
+
+### Geral e versões
+
+- [verificado] Release Notes do MongoDB 7.0: https://www.mongodb.com/docs/manual/release-notes/7.0/
+- [verificado] Limites e thresholds (tamanho de documento, transações, sessões): https://www.mongodb.com/docs/manual/reference/limits/
+- [verificado] Parâmetros de servidor (inclui `transactionLifetimeLimitSeconds`, padrão 60): https://www.mongodb.com/docs/manual/reference/parameters/
+- [verificado] Padrões de read concern e write concern por versão: https://www.mongodb.com/docs/manual/reference/mongodb-defaults/
+- [verificado] Opções de configuração do `mongod` (inclui `net.bindIp`, padrão `localhost`): https://www.mongodb.com/docs/manual/reference/configuration-options/
+
+### Capítulo 1 e 2 — Documentos, validação e tamanho
+
+- [verificado] Documentos e limite BSON de 16 MiB: https://www.mongodb.com/docs/manual/core/document/
+- [verificado] Limites e thresholds (mesmo tema, com versões): https://www.mongodb.com/docs/manual/reference/limits/
+- [indicado] Validação de schema com `$jsonSchema`: documentação de *Schema Validation* em https://www.mongodb.com/docs/manual/core/schema-validation/
+
+### Capítulo 3 — TTL e cache
+
+- [verificado] Índices TTL, com o processo de remoção executado a cada 60 segundos e a remoção não imediata: https://www.mongodb.com/docs/manual/core/index-ttl/
+- [verificado] Tutorial de expiração de dados: https://www.mongodb.com/docs/manual/tutorial/expire-data/
+
+### Capítulo 4 — Busca
+
+- [indicado] Índices de texto (`$text`): documentação de *Text Indexes* em https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/
+- [indicado] Atlas Search (`$search`): documentação do Atlas Search em https://www.mongodb.com/docs/atlas/atlas-search/
+
+### Capítulo 5 — Vetores
+
+- [verificado] Estágio `$vectorSearch`, com a exigência de que os campos de filtro estejam no índice vetorial: https://www.mongodb.com/docs/manual/reference/operator/aggregation/vectorSearch/
+
+### Capítulos 6 e 7 — Índices, `explain` e profiler
+
+- [verificado] `$indexStats` (contadores zerados a cada reinício do `mongod`): https://www.mongodb.com/docs/manual/reference/operator/aggregation/indexStats/
+- [verificado] Medir o uso de índices: https://www.mongodb.com/docs/manual/tutorial/measure-index-use/
+- [verificado] Remover índices desnecessários: https://www.mongodb.com/docs/manual/data-modeling/design-antipatterns/unnecessary-indexes/
+- [verificado] Índices ocultos (`hideIndex`, a partir da versão 4.4): https://mongodb.com/docs/v4.4/reference/method/db.collection.hideindex
+- [indicado] Documentação de `explain` (`executionStats` e `allPlansExecution`): manual de `cursor.explain()`
+- [indicado] Documentação do profiler e de `system.profile`: manual de *Database Profiler*
+
+### Capítulo 8 — Séries temporais e ciclo de vida
+
+- [verificado] Granularidade de coleções de série temporal (introduzidas na versão 5.0): https://www.mongodb.com/docs/manual/core/timeseries/timeseries-granularity/
+- [verificado] Remoção automática de séries temporais com TTL: https://www.mongodb.com/docs/v7.0/core/timeseries/timeseries-automatic-removal/
+- [verificado] Operador `$percentile`, introduzido na versão 7.0: https://www.mongodb.com/docs/manual/reference/operator/aggregation/percentile/
+
+### Capítulos 9 e 20 — Transações
+
+- [verificado] Transações e considerações de produção, incluindo o limite de vida da transação: https://www.mongodb.com/docs/manual/core/transactions-production-consideration/
+- [verificado] Transações (visão geral): https://www.mongodb.com/docs/manual/core/transactions/
+
+### Capítulo 10 — Segurança
+
+- [verificado] Criação de usuários e papéis por banco (`db.createUser`): https://www.mongodb.com/docs/manual/reference/method/db.createuser/
+- [indicado] Visão geral de segurança (autenticação, autorização, TLS, auditoria): documentação de *Security* em https://www.mongodb.com/docs/manual/security/
+- [indicado] Queryable Encryption, com os tipos de consulta suportados por versão: https://www.mongodb.com/docs/manual/core/queryable-encryption/reference/supported-operations/
+
+### Capítulo 11 — Backup e restauração
+
+- [verificado] `mongodump` (inclui `--oplog`, exclusivo de replica set, e incompatível com `--db`, `--collection` e `--query`): https://www.mongodb.com/docs/database-tools/mongodump/
+- [verificado] `mongorestore` (inclui `--dryRun`, que executa sem importar dados): https://www.mongodb.com/docs/database-tools/mongorestore/
+- [verificado] Backup e restauração com as ferramentas do MongoDB: https://www.mongodb.com/docs/manual/tutorial/backup-and-restore-tools/
+
+### Capítulo 12 — Operação, conexões e cache
+
+- [verificado] Pools de conexão no driver Node.js (`maxPoolSize` padrão 100, `waitQueueTimeoutMS` padrão 0): https://www.mongodb.com/docs/drivers/node/current/connect/connection-options/connection-pools/
+- [verificado] Motor WiredTiger e tamanho padrão do cache (maior entre 50% de (RAM − 1 GB) e 0,256 GB): https://www.mongodb.com/docs/manual/core/wiredtiger/
+- [indicado] `serverStatus` e métricas de conexão: https://www.mongodb.com/docs/manual/reference/command/serverstatus/
+
+### Capítulo 13 e 19 — Change streams
+
+- [verificado] Change streams (requer replica set ou cluster sharded, e retomada depende do oplog): https://www.mongodb.com/docs/manual/changestreams/
+- [verificado] `db.collection.watch()`: https://www.mongodb.com/docs/manual/reference/method/db.collection.watch/
+
+### Capítulo 21 — Consistência
+
+- [verificado] `readConcern` `local`: https://www.mongodb.com/docs/manual/reference/read-concern-local/
+- [verificado] `writeConcern` (padrão implícito `majority` a partir da versão 5.0): https://www.mongodb.com/docs/manual/reference/write-concern/
+- [verificado] Padrões por versão de read e write concern: https://www.mongodb.com/docs/manual/reference/mongodb-defaults/
+
+### Capítulo 22, 24 e 25 — Sharding, multi-tenancy e identificadores
+
+- [indicado] Sharding (chave de fragmentação, chaves monotônicas): manual de *Sharding* em https://www.mongodb.com/docs/manual/sharding/
+- [indicado] Tipos BSON, incluindo `Decimal128` e UUID: manual de *BSON Types* em https://www.mongodb.com/docs/manual/reference/bson-types/
+
+### Capítulo 23 — Busca dedicada
+
+- [indicado] Atlas Search e a comparação com outros motores: documentação do Atlas Search (ver capítulo 4)
+
+### Capítulo 30 — Ambiente gerenciado
+
+- [indicado] Atlas (backup, lista de acesso de IPs, Online Archive): documentação do Atlas em https://www.mongodb.com/docs/atlas/
+
+### Ambiente de laboratório
+
+- [verificado] Repositório oficial das imagens Docker do MongoDB (Dockerfile da linha 7.0 instala o pacote de shell; a partir da versão 6.0, a imagem oficial usa o `mongosh`): https://github.com/docker-library/mongo
+- [indicado] Instalação do `mongosh`: https://www.mongodb.com/docs/mongodb-shell/install/
+
+---
+
+## Livros e textos de arquitetura
+
+Estas obras embasam os temas de arquitetura. São indicações de leitura, não citações do guia, e estão marcadas como [indicado] porque não foram consultadas nesta revisão.
+
+- [indicado] KLEPPMANN, Martin. *Designing Data-Intensive Applications*. O'Reilly, 2017. Relevante para os capítulos 9, 19, 20, 21 e 22 (replicação, transações, consistência e particionamento).
+- [indicado] BRADSHAW, Shannon; BRAZIL, Eoin; CHODOROW, Kristina. *MongoDB: The Definitive Guide*. O'Reilly, 3ª edição, 2019. Relevante para os capítulos 1 a 8 e 12.
+- [indicado] NEWMAN, Sam. *Building Microservices*. O'Reilly, 2ª edição, 2021. Relevante para os capítulos 14 e 15.
+- [indicado] NYGARD, Michael T. *Release It!*. Pragmatic Bookshelf, 2ª edição, 2018. Relevante para os capítulos 12 e 20 (pools, falhas em cascata e retentativas).
+- [indicado] NYGARD, Michael T. "Documenting Architecture Decisions". Blog da Cognitect, 2011. Origem do formato ADR usado em `templates/adr-template.md`.
+- [indicado] Comunidade ADR: https://adr.github.io/ (formatos e exemplos de registros de decisão).
+- [indicado] GOOGLE. *Site Reliability Engineering*. O'Reilly, 2016, disponível em https://sre.google/books/ . Relevante para o capítulo 29 (SLI, SLO e orçamento de erro).
+- [indicado] Conceito de decisões de "portas de uma via e de duas vias", atribuído à carta anual aos acionistas da Amazon de 2015. Relevante para o capítulo 27.
+
+---
+
+## Como usar esta lista
+
+1. Antes de publicar um capítulo, confira cada item marcado como [indicado] e troque-o por um link verificado, se possível.
+2. Ao citar um comportamento, prefira a página da versão exata do MongoDB que o seu time usa.
+3. Se uma afirmação do guia não tiver fonte verificada, ela deve ser tratada como hipótese até ser checada.

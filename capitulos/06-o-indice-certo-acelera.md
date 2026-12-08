@@ -111,7 +111,7 @@ A consulta só usa esse índice se o filtro da consulta implicar a expressão pa
 // Uso acumulado desde o último restart (ou reset das estatísticas)
 db.pedidos.aggregate([{ $indexStats: {} }])
 
-// Oculta sem remover: reversível
+// Oculta sem remover: reversível (disponível desde a versão 4.4)
 db.pedidos.hideIndex("tenant_criado")
 
 // Se nada piorar no período de observação

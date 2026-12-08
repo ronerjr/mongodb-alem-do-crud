@@ -88,6 +88,7 @@ Os laboratórios usam Docker. O lab-01 roda um servidor simples, sem replica set
 - [Apêndice A — Certificações e trilhas de evolução](complementos/apendice-a-certificacoes-e-trilhas.md)
 - [Apêndice B — Referências rápidas (operadores, comandos `mongosh`, tipos de índice)](complementos/apendice-b-referencias-rapidas.md)
 - [Apêndice C — Templates prontos](complementos/apendice-c-templates.md)
+- [Referências bibliográficas, por capítulo](complementos/referencias.md)
 
 ---
 

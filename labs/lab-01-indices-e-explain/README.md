@@ -15,7 +15,7 @@ Medir, e não supor, o efeito de um índice composto. No fim, você deve consegu
 - Docker e Docker Compose
 - Porta 27017 livre
 
-Os comandos abaixo chamam `mongosh` dentro do container `mongo`. **Atenção:** as imagens oficiais mais recentes nem sempre incluem o `mongosh`. Se o comando `docker compose exec mongo mongosh` falhar com "not found", instale o `mongosh` no container ou use um container separado com o cliente instalado, apontado para `mongo:27017`. Este ponto ainda não foi validado em todas as versões.
+Os comandos abaixo chamam `mongosh` dentro do container `mongo`. **Atenção:** desde o MongoDB 6.0, a imagem oficial não traz mais o antigo shell `mongo`, substituído pelo `mongosh`. Não confirmamos nesta revisão que o `mongosh` está presente na imagem `mongo:7`. Antes de seguir, rode `docker compose exec mongo which mongosh`. Se não aparecer, use um container separado com o `mongosh` instalado, apontado para `mongo:27017`, ou instale o cliente no container. Este ponto ainda não foi validado em todas as versões.
 
 ## Passo a passo
 
