@@ -32,7 +32,8 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 ### Capítulo 4 — Busca
 
-- [indicado] Índices de texto (`$text`): documentação de *Text Indexes* em https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/
+- [verificado] Índices de texto, incluindo a regra de igualdade nos campos que precedem o campo de texto em índice composto, e a recomendação de MongoDB Search para novos projetos: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/
+- [verificado] Restrições de índices de texto: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/text-index-restrictions/
 - [indicado] Atlas Search (`$search`): documentação do Atlas Search em https://www.mongodb.com/docs/atlas/atlas-search/
 
 ### Capítulo 5 — Vetores
@@ -53,6 +54,7 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 - [verificado] Granularidade de coleções de série temporal (introduzidas na versão 5.0): https://www.mongodb.com/docs/manual/core/timeseries/timeseries-granularity/
 - [verificado] Remoção automática de séries temporais com TTL: https://www.mongodb.com/docs/v7.0/core/timeseries/timeseries-automatic-removal/
 - [verificado] Operador `$percentile`, introduzido na versão 7.0: https://www.mongodb.com/docs/manual/reference/operator/aggregation/percentile/
+- [verificado] Expressão `$dateTrunc`, introduzida na versão 5.0, com ancoragem de intervalos em 2000-01-01 (relevante para `binSize` diferente de uma unidade simples): https://www.mongodb.com/docs/manual/reference/operator/aggregation/dateTrunc/
 
 ### Capítulos 9 e 20 — Transações
 
@@ -75,7 +77,7 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 - [verificado] Pools de conexão no driver Node.js (`maxPoolSize` padrão 100, `waitQueueTimeoutMS` padrão 0): https://www.mongodb.com/docs/drivers/node/current/connect/connection-options/connection-pools/
 - [verificado] Motor WiredTiger e tamanho padrão do cache (maior entre 50% de (RAM − 1 GB) e 0,256 GB): https://www.mongodb.com/docs/manual/core/wiredtiger/
-- [indicado] `serverStatus` e métricas de conexão: https://www.mongodb.com/docs/manual/reference/command/serverstatus/
+- [verificado] `serverStatus`, campos `connections.current`, `available`, `totalCreated` e `rejected` (este a partir da 6.3): https://www.mongodb.com/docs/manual/reference/command/serverstatus/
 
 ### Capítulo 13 e 19 — Change streams
 
@@ -86,12 +88,14 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 - [verificado] `readConcern` `local`: https://www.mongodb.com/docs/manual/reference/read-concern-local/
 - [verificado] `writeConcern` (padrão implícito `majority` a partir da versão 5.0): https://www.mongodb.com/docs/manual/reference/write-concern/
+- [verificado] `$merge` com `whenMatched: "keepExisting"` e `whenNotMatched: "insert"` (usado na recomendação de não sobrescrever dados): https://www.mongodb.com/docs/manual/reference/operator/aggregation/merge/
 - [verificado] Padrões por versão de read e write concern: https://www.mongodb.com/docs/manual/reference/mongodb-defaults/
 
 ### Capítulo 22, 24 e 25 — Sharding, multi-tenancy e identificadores
 
 - [indicado] Sharding (chave de fragmentação, chaves monotônicas): manual de *Sharding* em https://www.mongodb.com/docs/manual/sharding/
-- [indicado] Tipos BSON, incluindo `Decimal128` e UUID: manual de *BSON Types* em https://www.mongodb.com/docs/manual/reference/bson-types/
+- [verificado] Tipos BSON, incluindo UUID (subtipo 4) e `Decimal128`: https://www.mongodb.com/docs/manual/reference/bson-types/
+- [indicado] RFC 9562, especificação de UUIDs, incluindo a versão 7 com ordenação por tempo: https://www.rfc-editor.org/rfc/rfc9562 . Não confirmamos nesta revisão o suporte a UUIDv7 nos drivers do MongoDB.
 
 ### Capítulo 23 — Busca dedicada
 

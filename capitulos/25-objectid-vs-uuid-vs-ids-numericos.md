@@ -18,7 +18,7 @@ Usar um ID numérico sequencial porque "é o que o banco relacional fazia", e cr
 - Há integração com sistemas externos que já usam UUID como padrão.
 - O identificador vai aparecer em URLs públicas e não deve revelar ordem de criação.
 
-Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. Se o driver e a versão suportarem, UUIDs ordenáveis por tempo (versão 7) reduzem a fragmentação do índice, porque as novas inserções caem no fim do índice.
+Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. UUIDs ordenáveis por tempo, como a versão 7 definida na RFC 9562, podem reduzir a fragmentação do índice, porque as novas inserções tendem a cair no fim dele. A documentação consultada nesta revisão não confirma o suporte explícito a UUIDv7 nos drivers nem a ordenação por tempo no formato binário. Antes de adotar, teste no seu driver e meça o tamanho e a fragmentação do índice.
 
 ### Use IDs numéricos quando
 
@@ -39,7 +39,7 @@ Se você precisa de sequência, guarde o número como campo, não como `_id`, e 
 |----------|------------------|----------------|------------------------|
 | 12 bytes, com tempo embutido | 16 bytes, aleatório | 16 bytes, ordenado por tempo | Pequeno, sequencial |
 | Gerado pelo driver, sem coordenação | Gerado em qualquer lugar | Gerado em qualquer lugar | Exige contador centralizado |
-| Índice compacto e localizado | Índice fragmenta com inserções aleatórias | Índice localizado, como ObjectId | Índice compacto e localizado |
+| Índice compacto e localizado | Índice fragmenta com inserções aleatórias | Índice mais localizado, se o formato for realmente ordenável | Índice compacto e localizado |
 | Não revela ordem exata | Não revela ordem | Revela ordem aproximada | Revela ordem e volume |
 | Padrão do ecossistema | Comum em integrações | Menos suportado por ferramentas antigas | Comum em sistemas legados |
 

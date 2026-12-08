@@ -39,6 +39,8 @@ Usar `$regex` com `i` em campos grandes, achando que é busca. Ou o caminho opos
 
 Para busca simples, o índice de texto com peso e um campo de igualdade na frente, como `tenantId`, costuma bastar. O filtro por tenant evita que uma busca de uma loja percorra o catálogo inteiro.
 
+Uma regra que pega muita gente: em um índice composto com campo de texto, os campos que vêm antes do campo `text` precisam aparecer na consulta com igualdade. Sem o `tenantId: "loja-42"` no filtro, o `$text` não usa esse índice e a consulta falha. Além disso, a documentação atual recomenda, para novos projetos, os índices do MongoDB Search em vez do índice de texto clássico. O índice de texto continua válido para o que foi mostrado aqui, mas avalie o Atlas Search antes de começar.
+
 ```javascript
 // tenantId como prefixo de igualdade; nome pesa mais que descrição
 db.produtos.createIndex(
