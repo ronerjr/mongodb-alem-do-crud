@@ -29,7 +29,7 @@ A MongoDB University oferece cursos gratuitos e certificações em formato de pr
 ## Sugestões de evolução
 
 1. **Pratique com os laboratórios.** Refaça o lab-01 com a versão que você usa em produção, e meça a diferença.
-2. **Leia a documentação da versão exata.** Os exemplos deste guia assumem MongoDB 7.0 ou superior. Recursos e nomes mudam entre versões.
+2. **Leia a documentação da versão exata.** Os exemplos deste guia foram revisados para MongoDB 9.0 (LTS atual), e os laboratórios rodam na 9.0.8. Recursos e nomes mudam entre versões.
 3. **Escreva um ADR real.** Aplique o template em uma decisão do seu time. O exercício vale mais que qualquer certificado.
 4. **Participe de revisões de schema.** Leia propostas de outros times e pergunte pelo padrão de acesso.
 5. **Acompanhe o ambiente gerenciado.** Confira as notas de versão do provedor que você usa, principalmente sobre recursos de busca e de análise.

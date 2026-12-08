@@ -8,14 +8,14 @@
 
 Usar `$regex` com `i` em campos grandes, achando que é busca. Ou o caminho oposto: adicionar um cluster de busca dedicado antes de ter clareza sobre o que o usuário precisa encontrar. Nos dois casos, o time troca um problema de consulta por um problema de operação.
 
-### Use quando o índice de texto do MongoDB basta
+### Use índice de texto do MongoDB quando ele basta
 
 - A busca é sobre um conjunto de campos textuais curtos: nome do produto, título, descrição breve.
 - Você precisa de relevância básica, com peso maior para o nome do que para a descrição.
 - O volume de documentos pesquisados cabe com folga no cluster que já existe.
 - A equipe quer evitar sincronização entre o banco e um motor externo.
 
-### Use quando Atlas Search faz sentido
+### Use Atlas Search quando ele faz sentido
 
 - Você precisa de busca com tolerância a erros de digitação, autocomplete, facetas e filtros combinados com texto.
 - A busca é parte central do produto e precisa de análise de idioma e de sinônimos mantidos com governança.

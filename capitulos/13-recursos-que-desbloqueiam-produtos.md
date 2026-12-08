@@ -10,7 +10,7 @@
 
 Adotar um recurso porque ele é novo ou porque apareceu em uma palestra, sem um produto que precise dele. O resultado é uma peça a mais para operar, com dono incerto e nenhuma métrica que mostre que valeu a pena. O erro inverso é reconstruir na aplicação, com polling e tabelas de controle, algo que o banco já sabe fazer.
 
-### Use quando (o recurso resolve um problema que você já tem)
+### Use recursos avançados quando resolvem um problema que você já tem
 
 - **Change streams:** a aplicação precisa reagir a mudanças de dados sem consultar a coleção em loop. Exemplos: atualizar um índice de busca, notificar outro serviço, invalidar um cache.
 - **Busca vetorial:** a funcionalidade exige similaridade semântica e precisa filtrar pelos mesmos documentos do catálogo (ver Capítulo 5).
@@ -52,6 +52,13 @@ while (fluxo.hasNext()) {
   // guarda evento._id como token para retomar depois
   guardarToken(evento._id)
 }
+
+// Ao reiniciar, abra o stream a partir do último token guardado
+// (o pipeline é o mesmo array de $match usado acima)
+const fluxoRetomado = db.pedidos.watch(
+  [{ $match: { operationType: { $in: ["insert", "update"] } } }],
+  { fullDocument: "updateLookup", resumeAfter: tokenGuardado }
+)
 ```
 
 Três pontos de atenção. Primeiro, o consumidor precisa ser idempotente, porque um reinício pode reentregar eventos. Segundo, o `$match` no pipeline reduz o tráfego e o trabalho do consumidor. Terceiro, o oplog tem tamanho limitado: se o consumidor ficar parado por tempo maior que a janela do oplog, o token deixa de ser válido e o consumidor precisa de uma recarga completa.

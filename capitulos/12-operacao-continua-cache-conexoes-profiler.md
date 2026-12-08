@@ -8,7 +8,7 @@
 
 Dimensionar o cluster uma vez e nunca mais olhar para as métricas. Ou olhar só a latência média, que esconde os picos, e só descobrir o problema quando a aplicação começa a receber erros de timeout. Também é comum configurar um pool de conexões gigante em cada instância, achando que mais conexões significam mais capacidade.
 
-### Use quando (o que monitorar em ordem)
+### Use estes sinais quando for operar em produção
 
 - **Conexões:** número de conexões ativas em relação ao limite, e a taxa de criação e descarte. Picos de conexões novas indicam pool mal configurado ou reinícios em cascata.
 - **Cache do WiredTiger:** quanto do working set cabe em memória. Quando o cache não cabe, leituras viram I/O de disco e a latência sobe de forma abrupta.
@@ -79,14 +79,14 @@ Em um replica set, o secundário precisa acompanhar o primário. O atraso aparec
 rs.printSecondaryReplicationInfo()
 
 // Estado geral dos membros
-rs.status().members.map(m => ({ nome: m.name, estado: m.stateStr, atrasoSeg: m.optimeDate }))
+rs.status().members.map(m => ({ nome: m.name, estado: m.stateStr, ultimaOperacao: m.optimeDate }))
 ```
 
-Leituras com preferência por secundário podem retornar dados atrasados. Se o produto não aceita isso, use a leitura no primário ou defina um `readConcern` apropriado (ver Capítulo 21).
+Leituras com preferência por secundário podem retornar dados atrasados. Se o produto não aceita isso, mantenha a `readPreference` no primário, que é o padrão. O `readConcern` controla outra coisa, a garantia da leitura, e é tratado no Capítulo 21.
 
 ### Cache do WiredTiger
 
-O WiredTiger, motor de armazenamento padrão, mantém em memória as páginas mais usadas. O tamanho padrão do cache é de cerca de metade da memória disponível, menos um gigabyte. Ajustar esse valor sem medir costuma piorar a situação, porque tira memória do sistema operacional e de outros processos. A regra prática é observar a taxa de leitura de disco e a ocupação do cache antes de qualquer mudança.
+O WiredTiger, motor de armazenamento padrão, mantém em memória as páginas mais usadas. Por padrão, o cache é o maior valor entre 50% da RAM menos 1 GB e 256 MB. Ajustar esse valor sem medir costuma piorar a situação, porque tira memória do sistema operacional e de outros processos. A regra prática é observar a taxa de leitura de disco e a ocupação do cache antes de qualquer mudança.
 
 ### Armadilhas
 

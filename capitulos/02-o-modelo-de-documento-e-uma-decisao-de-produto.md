@@ -8,7 +8,7 @@
 
 Embutir tudo porque "é mais rápido ler de uma vez" e descobrir, meses depois, que um documento de cliente cresceu com milhares de entradas de histórico e estourou o limite de 16 MB por documento, ou que cada atualização reescreve um array inteiro. O erro inverso também acontece: referenciar tudo, como se estivesse modelando tabelas, e transformar uma leitura simples em uma cascata de consultas.
 
-### Use quando embed (embutir)
+### Use embed (embutir) quando
 
 - Os dados são lidos quase sempre junto com o pai, e raramente isolados.
 - A cardinalidade é baixa e tem teto claro. Um pedido com poucos itens, um endereço de entrega, uma lista curta de tags.
@@ -16,14 +16,14 @@ Embutir tudo porque "é mais rápido ler de uma vez" e descobrir, meses depois, 
 - Você precisa de atomicidade natural. Uma atualização em um único documento é atômica sem transação multi-documento.
 - O dado é um *snapshot* histórico. Por exemplo, o preço que o cliente pagou, e não o preço atual do produto.
 
-### Use quando reference (referenciar)
+### Use reference (referenciar) quando
 
 - A cardinalidade é alta ou ilimitada. Histórico de eventos, logs de auditoria, mensagens de um chat.
 - O dado é compartilhado por muitos pais e muda com frequência. Um produto que aparece em milhares de pedidos.
 - Você precisa consultar o filho de forma independente, sem carregar o pai.
 - O documento pai tenderia a crescer sem limite, como um array de comentários que nunca para.
 
-### Não use quando embed
+### Não use embed quando
 
 - Um array pode crescer sem limite. Esse é o sinal mais perigoso: arrays não limitados transformam escritas simples em reescritas caras e aproximam o documento do limite de 16 MB.
 - O filho precisa ser atualizado em muitos lugares ao mesmo tempo. Você terá duplicação que ninguém sincroniza.

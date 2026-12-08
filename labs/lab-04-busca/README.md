@@ -20,7 +20,7 @@ O script cria 200 mil produtos em 100 lojas.
 |----------|-------|------------|
 | `regex /camiseta/i` sem índice | 178 ms | 20.000 |
 | `regex /^camiseta/` com índice em `nome` | 93 ms | 20.000 |
-| `$text` com `tenantId` (índice composto) | 22 ms | 20 (limitado) |
+| `$text` com `tenantId` (índice composto, `limit(20)` na consulta) | 22 ms | 20 |
 | `$text` sem `tenantId` | erro | — |
 | `$text` com "camisera" (erro de digitação) | 1 ms | 0 |
 | regex `/camisera/i` | 130 ms | 0 |

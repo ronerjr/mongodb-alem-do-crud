@@ -53,8 +53,9 @@ const usarNovoIndice = await flags.get("pedidos-novo-indice", { padrao: false })
 
 async function listarPedidos(tenantId) {
   if (usarNovoIndice) {
+    // caminho novo: força o índice composto que está em teste
     return db.pedidos.find({ tenantId, status: "pago" })
-      .sort({ criadoEm: -1 }).limit(20).toArray()
+      .sort({ criadoEm: -1 }).limit(20).hint("tenant_status_criado").toArray()
   }
   return db.pedidos.find({ tenantId, status: "pago" })
     .sort({ criadoEm: -1 }).limit(20).toArray()

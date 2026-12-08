@@ -6,7 +6,7 @@
 
 Habilitar autenticação, criar um usuário administrador e considerar o assunto encerrado. A aplicação usa esse mesmo usuário, com todos os privilégios, a partir de um servidor com porta aberta para a internet. Qualquer vazamento de variável de ambiente dá acesso total ao cluster.
 
-### Use quando (as camadas que você precisa)
+### Use cada camada de proteção quando o cenário exigir
 
 - **Identidade:** autenticação obrigatória, com usuários separados por aplicação e por pessoa.
 - **Privilégio:** papéis mínimos. A aplicação de pedidos não precisa de permissão para administrar o cluster.

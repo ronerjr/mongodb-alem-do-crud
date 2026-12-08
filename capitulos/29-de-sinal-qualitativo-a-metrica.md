@@ -15,7 +15,7 @@ Tomar decisões com base em reclamação, em impressão ou no último incidente.
 5. **Meça a linha de base** antes de qualquer mudança.
 6. **Defina o que acontece quando o objetivo não é cumprido**, com dono e ação.
 
-### Use percentil, não média
+### Use percentil quando a média esconder a cauda
 
 A média esconde a cauda. Uma consulta que responde em 20 ms para 95% das requisições e em 5 segundos para os outros 5% tem média aceitável e experiência ruim. Use p95 ou p99, conforme o produto, e mostre a distribuição.
 

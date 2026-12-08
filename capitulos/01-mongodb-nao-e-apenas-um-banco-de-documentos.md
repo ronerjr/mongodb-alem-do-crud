@@ -8,7 +8,7 @@
 
 Tratar o MongoDB como um lugar onde se joga JSON sem pensar. A equipe começa rápido, cada serviço cria suas próprias coleções, os campos mudam de tipo sem aviso, e meses depois ninguém sabe qual formato é o oficial. Ou o caminho inverso: descartar o MongoDB no primeiro problema de join, sem ter medido se o problema era de modelagem.
 
-### Use quando
+### Use MongoDB quando
 
 - O dado é naturalmente agregado: um pedido com seus itens, um perfil com preferências, um documento de configuração com seções aninhadas.
 - Os atributos variam bastante entre registros e o conjunto de campos não cabe bem em colunas fixas, como catálogos de produtos de diferentes categorias.
@@ -30,7 +30,7 @@ Tratar o MongoDB como um lugar onde se joga JSON sem pensar. A equipe começa r�
 | Modelagem próxima ao objeto da aplicação | Joins são possíveis via `$lookup`, mas caros se usados como padrão |
 | Evolução de campos sem migração bloqueante | A consistência do formato passa a depender de disciplina ou de validação |
 | Leitura de um agregado completo em uma operação | Duplicação de dados quando o modelo é desnormalizado |
-| Sharding nativo com chave de fragmentação | A escolha da chave é quase irreversível em termos práticos |
+| Sharding nativo com chave de fragmentação | A escolha da chave é difícil e cara de trocar depois |
 | Ecossistema: change streams, agregação, busca e vetores | Mais recursos significam mais superfície para operar e entender |
 
 O ponto central é que "flexível" não significa "sem regras". O que muda é onde a regra vive: no schema do banco, na aplicação ou em ambos.

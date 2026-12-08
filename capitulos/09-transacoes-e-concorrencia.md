@@ -10,7 +10,7 @@
 
 Achar que um documento é sempre atômico e que, por isso, qualquer fluxo com várias escritas está seguro. Ou o caminho oposto: envolver tudo em uma transação "por precaução", inclusive chamadas HTTP e processamento longo, e transformar um lock curto em uma fila de espera. Nos dois casos, a concorrência é tratada por intuição, não por desenho.
 
-### Use quando transação multi-documento é necessária
+### Use transação multi-documento quando ela é necessária
 
 - Uma regra de negócio precisa que duas ou mais escritas em documentos diferentes aconteçam juntas ou não aconteçam. Por exemplo, debitar o estoque e criar o pedido.
 - O invariante envolve mais de um documento e não cabe em um único documento embutido.

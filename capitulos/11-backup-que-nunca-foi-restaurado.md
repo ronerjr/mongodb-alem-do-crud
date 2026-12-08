@@ -8,7 +8,7 @@
 
 Configurar um job de `mongodump` que roda toda noite, verificar que o arquivo foi gerado e considerar o assunto resolvido. Nunca se testa a restauração, nunca se mede quanto tempo ela leva e nunca se confere se o arquivo está completo. Em um incidente, a equipe descobre que o dump está corrompido, que a retenção expirou ou que a restauração leva dez horas, quando o negócio aguenta duas.
 
-### Use quando cada estratégia
+### Use cada estratégia de backup quando ela couber
 
 - **Dump lógico (`mongodump` / `mongorestore`):** dados pequenos a médios, migração entre versões, backup seletivo por coleção. Ruim para volumes grandes, porque é lento para gerar e restaurar.
 - **Snapshot do sistema de arquivos:** volumes grandes, com suporte do armazenamento ou do provedor. Exige coordenação para garantir consistência, e a restauração depende da infraestrutura.
@@ -68,7 +68,7 @@ Um teste de restauração útil tem quatro partes, que devem ser registradas em 
 3. **Verificação de integridade**: contagens, amostras e uma consulta de negócio.
 4. **Resultado**: o tempo atende o RTO? Se não, qual o gargalo?
 
-Faça esse teste pelo menos uma vez por trimestre, e sempre depois de mudança de versão ou de volume significativo. Uma restauração que levava uma hora com dez gigabytes pode levar dez horas com quinhentos.
+Faça esse teste pelo menos uma vez por trimestre, e sempre depois de mudança de versão ou de volume significativo. O tempo de restauração não cresce só com o volume: índices, rede e disco entram na conta. Por isso, medir de novo é mais confiável do que estimar pela proporção de dados.
 
 ### Armadilhas
 

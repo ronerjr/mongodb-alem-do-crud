@@ -6,7 +6,7 @@
 
 Tratar todo dado como igualmente importante. Pedidos de dez anos ficam na mesma coleção que os de hoje, os índices crescem com eles e cada consulta do painel paga o custo do histórico inteiro. Quando a latência sobe, o time conclui que o MongoDB "não aguenta" e planeja uma migração para outro motor, sem ter medido o que realmente é lido com frequência.
 
-### Use quando a estratégia resolve
+### Use estratégias de ciclo de vida quando elas resolvem
 
 - Os dados têm uma janela de uso clara: o pedido é consultado com intensidade nos primeiros meses e raramente depois.
 - Os dados são eventos de série temporal: leituras de sensores, métricas, cliques, logs de aplicação.
@@ -27,7 +27,7 @@ Tratar todo dado como igualmente importante. Pedidos de dez anos ficam na mesma 
 | Coleção de arquivo (histórico separado) | Coleção quente pequena, índices menores | Consultas históricas exigem outra coleção ou outro caminho |
 | Coleções de série temporal | Compressão e otimização para escrita sequencial | Modelo menos flexível para atualizações e consultas arbitrárias |
 | Pré-agregação com `$merge` | Leitura de relatórios em milissegundos | Dado derivado pode ficar defasado, e precisa de reprocessamento |
-| Sharding | Escala horizontal real | Operação mais complexa e chave de fragmentação quase irreversível |
+| Sharding | Escala horizontal real | Operação mais complexa e troca de chave de fragmentação cara (possível desde a 5.0, com reshard) |
 
 A ordem de decisão importa. Antes de fragmentar, reduza o que precisa ficar quente. Antes de comprar capacidade, meça se o dado antigo ainda está ocupando índice e memória sem ser lido.
 

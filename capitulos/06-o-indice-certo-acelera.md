@@ -12,7 +12,7 @@ Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos
 
 O erro inverso também existe: nunca criar índice, esperar que o hardware resolva e descobrir que a latência cresce linearmente com o volume.
 
-### Use quando
+### Use índice quando
 
 - Uma consulta roda com frequência e filtra por campos específicos. Esse é o caso que justifica índice.
 - A consulta ordena resultados e você precisa de paginação estável com `limit`. Um índice que segue a ordenação evita o `SORT` em memória.
@@ -114,10 +114,10 @@ A consulta só usa esse índice se o filtro da consulta implicar a expressão pa
 db.pedidos.aggregate([{ $indexStats: {} }])
 
 // Oculta sem remover: reversível (disponível desde a versão 4.4)
-db.pedidos.hideIndex("tenant_criado")
+db.pedidos.hideIndex("tenant_status_criado")
 
 // Se nada piorar no período de observação
-db.pedidos.dropIndex("tenant_criado")
+db.pedidos.dropIndex("tenant_status_criado")
 ```
 
 Atenção: as estatísticas de `$indexStats` são zeradas a cada reinício do processo. Um índice com contador zero depois de um deploy não prova que ele não é usado. Observe por um ciclo completo de carga antes de decidir.

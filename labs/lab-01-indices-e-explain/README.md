@@ -72,6 +72,8 @@ No cenário C, o servidor não examina mais documentos, mas lê 5.050 entradas d
 
 ## Limpeza
 
+Este comando remove o cluster compartilhado e os dados de todos os laboratórios:
+
 ```bash
 docker compose -f labs/_infra/docker-compose.yml down -v
 ```

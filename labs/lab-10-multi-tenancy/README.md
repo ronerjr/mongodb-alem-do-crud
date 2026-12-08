@@ -43,7 +43,7 @@ N_BANCOS=100 labs/_infra/run.sh labs/lab-10-multi-tenancy/scripts/tenancy.js
 
 ## Limpeza
 
-O próprio script remove os bancos `tenant_*`. Para o banco principal:
+O próprio script remove os bancos `tenant_*` ao final. Se ele for interrompido, rode o limpador, que remove apenas os bancos `tenant_*` deste laboratório:
 
 ```bash
 labs/_infra/run.sh labs/lab-10-multi-tenancy/scripts/limpar.js

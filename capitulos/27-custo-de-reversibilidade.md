@@ -57,7 +57,7 @@ db.pedidos.updateMany(
 )
 ```
 
-Mudar a chave de sharding é o oposto. Não existe um comando simples de "trocar a chave": a coleção precisa ser redistribuída, com custo proporcional ao volume e com janela de operação. Esse custo deve aparecer no ADR, com o tempo estimado.
+Mudar a chave de sharding é o oposto. Desde a versão 5.0, existe o comando `reshardCollection`, mas ele redistribui a coleção inteira, com custo proporcional ao volume e com janela de operação. Esse custo deve aparecer no ADR, com o tempo estimado.
 
 ### Armadilhas
 

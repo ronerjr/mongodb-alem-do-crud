@@ -10,14 +10,14 @@
 
 Adicionar Redis assim que a primeira consulta fica lenta, sem medir se o gargalo era cache, índice ou modelagem. O resultado é um segundo sistema de dados com regras próprias de invalidação, monitoramento separado e uma pergunta que ninguém responde: "qual dos dois é a fonte da verdade?".
 
-### Use quando MongoDB resolve o cache
+### Use MongoDB como cache quando ele resolve
 
 - O dado é derivado e pode ser recalculado. Um cache de catálogo, um resumo de painel, uma resposta de API externa.
 - A carga é moderada e a latência de alguns milissegundos é aceitável para a leitura.
 - O time quer evitar mais uma peça de infraestrutura e já opera MongoDB com confiança.
 - A expiração pode ser aproximada. Um dado que sai do cache alguns segundos ou minutos depois do esperado não causa dano.
 
-### Não use quando MongoDB não resolve o cache
+### Não use MongoDB como cache quando ele não resolve
 
 - Você precisa de expiração precisa, em segundos exatos. O TTL do MongoDB remove documentos em background, sem garantia de horário.
 - A carga de leitura é de milhões de operações por segundo, com latência de microssegundos.

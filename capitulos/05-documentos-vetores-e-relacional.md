@@ -6,14 +6,14 @@
 
 Assumir que, porque o banco suporta vetores, agregação e transações, ele deve servir todas as cargas do produto. O resultado costuma ser um cluster em que a consulta analítica de um time derruba a latência de pedidos de outro, sem que ninguém tenha escolhido essa troca conscientemente.
 
-### Use quando o MongoDB é a escolha natural
+### Use MongoDB quando ele é a escolha natural
 
 - O agregado é um documento com estrutura variável, lido e escrito como uma unidade.
 - As consultas são previsíveis e indexáveis, e o padrão de acesso é conhecido.
 - A busca semântica por vetores é uma funcionalidade do produto e precisa filtrar por atributos do mesmo documento, como tenant ou categoria.
 - O volume de dados e a latência esperada cabem em um cluster bem dimensionado.
 
-### Use quando outra ferramenta é melhor
+### Use outra ferramenta quando ela é melhor
 
 - O dado tem relações densas e consultas ad hoc com muitas junções. Um banco relacional costuma ser mais barato de operar e de explicar.
 - A carga é analítica, com varreduras grandes para relatórios. Um armazém analítico ou um mecanismo colunar serve melhor.

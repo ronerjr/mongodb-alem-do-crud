@@ -63,20 +63,25 @@ O painel lê de `painelLojista`, com um índice por `_id`, e não executa a agre
 Para atualizar a leitura a cada pedido pago, um consumidor aplica a mudança sobre o documento do lojista. O incremento precisa ser idempotente, então o consumidor registra o identificador do evento já processado.
 
 ```javascript
+// Versão com marcador gravado antes da aplicação.
+// Pré-requisito: db.eventosProcessados tem índice único em _id (já garantido pelo próprio _id).
 async function aoPedidoPago(evento) {
-  const ja = await db.collection("eventosProcessados").findOne({ _id: evento.id })
-  if (ja) return // já aplicado
+  try {
+    await db.collection("eventosProcessados").insertOne({ _id: evento.id, em: new Date() })
+  } catch (erro) {
+    if (erro.code === 11000) return // outra réplica já registrou o evento
+    throw erro
+  }
 
   await db.collection("painelLojista").updateOne(
     { _id: evento.tenantId },
     { $inc: { receitaTotal: evento.total, pedidos: 1 } },
     { upsert: true }
   )
-  await db.collection("eventosProcessados").insertOne({ _id: evento.id, em: new Date() })
 }
 ```
 
-Esse código tem uma falha de concorrência: se duas réplicas processarem o mesmo evento ao mesmo tempo, o `findOne` e o `insertOne` podem correr juntos. Em produção, registre o evento e aplique a mudança na mesma transação, ou use um índice único em `eventosProcessados` para que a segunda inserção falhe. Esse é o tipo de detalhe que separa um protótipo de um sistema confiável.
+Essa versão evita a dupla contagem entre réplicas, porque só uma consegue inserir o marcador. Ela tem outra falha: se o processo cair depois de gravar o marcador e antes do `$inc`, o evento se perde. A solução completa é gravar o marcador e aplicar o incremento na mesma transação. Esse é o tipo de detalhe que separa um protótipo de um sistema confiável.
 
 ### Armadilhas
 

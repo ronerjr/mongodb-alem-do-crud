@@ -13,7 +13,7 @@ Para cada item, há três partes: o que adiar, o motivo, e o sinal que indica qu
 ### Lista do que adiar
 
 **1. Sharding.**
-- *Por que adiar:* fragmentar um cluster pequeno espalha o problema e torna a chave de fragmentação quase irreversível.
+- *Por que adiar:* fragmentar um cluster pequeno espalha o problema, e trocar a chave de fragmentação depois é caro.
 - *Sinal para reconsiderar:* o working set não cabe em um conjunto de réplicas bem dimensionado, mesmo após ciclo de vida e índices.
 
 **2. Microsserviços.**

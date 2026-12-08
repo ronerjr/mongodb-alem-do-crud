@@ -63,15 +63,21 @@ Quando o serviço de pedidos precisa exibir o nome do produto, ele pode manter u
 ```javascript
 // Serviço de pedidos: consumidor de eventos de produto
 async function aoProdutoAtualizado(evento) {
-  await db.collection("produtosLocais").updateOne(
-    { _id: evento.produtoId, versao: { $lt: evento.versao } },
-    { $set: { nome: evento.nome, versao: evento.versao } },
-    { upsert: true }
-  )
+  try {
+    await db.collection("produtosLocais").updateOne(
+      { _id: evento.produtoId, versao: { $lt: evento.versao } },
+      { $set: { nome: evento.nome, versao: evento.versao } },
+      { upsert: true }
+    )
+  } catch (erro) {
+    // Evento atrasado: o documento já existe com versão mais nova,
+    // então o upsert tenta inserir de novo e falha com chave duplicada.
+    if (erro.code !== 11000) throw erro
+  }
 }
 ```
 
-A condição `versao: { $lt }` impede que um evento atrasado sobrescreva uma atualização mais nova. É um detalhe pequeno que evita um erro difícil de achar depois.
+A condição `versao: { $lt }` impede que um evento atrasado sobrescreva uma atualização mais nova. Sem o tratamento do erro 11000, o evento atrasado derrubaria o consumidor, e isso é um erro difícil de achar depois.
 
 > **Caso contínuo — Aurora Marketplace.** Na Tração, o serviço de pagamentos sai do monólito e ganha banco próprio, com usuário dedicado. O catálogo mantém o cluster compartilhado com pedidos, mas com papéis separados. Pedidos guardam uma cópia de nome e preço do produto, atualizada por evento, e o histórico de compra nunca depende do catálogo atual.
 

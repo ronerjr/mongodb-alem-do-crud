@@ -35,7 +35,7 @@ Fragmentar o cluster para acelerar um relatório mensal, ou manter relatórios a
 | Sharding | Arquivamento | Banco analítico |
 |----------|--------------|-----------------|
 | Escala horizontal real | Reduz o caminho quente | Isola a carga analítica |
-| Chave de fragmentação quase irreversível | Exige processo de movimentação e verificação | Exige sincronização de dados |
+| Troca de chave de fragmentação cara (reshard, desde a 5.0) | Exige processo de movimentação e verificação | Exige sincronização de dados |
 | Operação mais complexa | Operação de job e de consulta histórica | Operação de pipeline e de segundo sistema |
 | Consultas sem a chave passam por todos os fragmentos | Consulta histórica pode ser mais lenta | Dado pode estar atrasado |
 
