@@ -56,6 +56,7 @@ Com um registro de custo mensal por tenant, é possível calcular o custo por un
 // Custo mensal do cluster dividido pelos tenants ativos
 const custoMensal = 12000 // valor da fatura, em reais
 const tenantsAtivos = db.tenants.countDocuments({ status: "ativo" })
+if (tenantsAtivos === 0) throw new Error("nenhum tenant ativo: não há base para dividir o custo")
 print(`custo por tenant ativo: R$ ${(custoMensal / tenantsAtivos).toFixed(2)}`)
 ```
 

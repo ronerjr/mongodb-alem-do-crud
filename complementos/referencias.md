@@ -114,16 +114,16 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 ## Livros e textos de arquitetura
 
-Estas obras embasam os temas de arquitetura. São indicações de leitura, não citações do guia, e estão marcadas como [indicado] porque não foram consultadas nesta revisão.
+Estas obras embasam os temas de arquitetura. São indicações de leitura, não citações do guia. A existência, a edição e a data de cada uma foram conferidas nas páginas do editor ou em catálogos; o conteúdo dos livros não foi lido.
 
-- [indicado] KLEPPMANN, Martin. *Designing Data-Intensive Applications*. O'Reilly, 2017. Relevante para os capítulos 9, 19, 20, 21 e 22 (replicação, transações, consistência e particionamento).
-- [indicado] BRADSHAW, Shannon; BRAZIL, Eoin; CHODOROW, Kristina. *MongoDB: The Definitive Guide*. O'Reilly, 3ª edição, 2019. Relevante para os capítulos 1 a 8 e 12.
-- [indicado] NEWMAN, Sam. *Building Microservices*. O'Reilly, 2ª edição, 2021. Relevante para os capítulos 14 e 15.
-- [indicado] NYGARD, Michael T. *Release It!*. Pragmatic Bookshelf, 2ª edição, 2018. Relevante para os capítulos 12 e 20 (pools, falhas em cascata e retentativas).
-- [indicado] NYGARD, Michael T. "Documenting Architecture Decisions". Blog da Cognitect, 2011. Origem do formato ADR usado em `templates/adr-template.md`.
+- [verificado] KLEPPMANN, Martin. *Designing Data-Intensive Applications*. O'Reilly, 1ª edição, 2017 (ISBN 978-1-4493-7332-0 em brochura e 978-1-4919-0308-7 em ebook). Existe uma 2ª edição, de Kleppmann e Riccomini; este guia cita a 1ª. Relevante para os capítulos 9, 19, 20, 21 e 22 (replicação, transações, consistência e particionamento). Confirmado na página do O'Reilly: https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/
+- [verificado] BRADSHAW, Shannon; BRAZIL, Eoin; CHODOROW, Kristina. *MongoDB: The Definitive Guide*. O'Reilly, 3ª edição, dezembro de 2019 (ISBN 9781491954454). O livro descreve o MongoDB 4.2, então as versões posteriores não estão cobertas. Relevante para os capítulos 1 a 8 e 12: https://www.oreilly.com/library/view/mongodb-the-definitive/9781491954454
+- [verificado] NEWMAN, Sam. *Building Microservices*. O'Reilly, 2ª edição, agosto de 2021, 612 páginas. Confirmado na página do O'Reilly: https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/ . Relevante para os capítulos 14 e 15.
+- [verificado] NYGARD, Michael T. *Release It!* Pragmatic Bookshelf, 2ª edição, janeiro de 2018. Confirmado nos metadados do O'Reilly, que lista a Pragmatic Bookshelf como editora: https://www.oreilly.com/library/view/release-it-2nd/9781680504552 . Relevante para os capítulos 12 e 20 (pools, falhas em cascata e retentativas).
+- [verificado] NYGARD, Michael T. "Documenting Architecture Decisions". Blog da Cognitect, 15 de novembro de 2011: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions . Origem do formato ADR usado em `templates/adr-template.md`. O texto integral foi conferido só pela introdução; o formato foi confirmado por fontes secundárias.
 - [verificado] Comunidade ADR (definição e propósito dos registros de decisão de arquitetura): https://adr.github.io/
 - [verificado] GOOGLE. *Site Reliability Engineering*. O'Reilly, 2016. Título confirmado na página oficial, que também lista a 2ª edição. Disponível em https://sre.google/books/ . Relevante para o capítulo 29 (SLI, SLO e orçamento de erro).
-- [indicado] Conceito de decisões de "portas de uma via e de duas vias", atribuído à carta anual aos acionistas da Amazon de 2015. Relevante para o capítulo 27.
+- [indicado] Distinção entre "portas de uma via" (irreversíveis) e "portas de duas vias" (reversíveis), atribuída à carta anual aos acionistas da Amazon de 2015. A ideia foi confirmada por fontes secundárias, mas a carta original não foi conferida. Relevante para o capítulo 27.
 
 ---
 

@@ -1,0 +1,51 @@
+# Índice remissivo
+
+Cada termo aponta para os capítulos que o citam. A lista é gerada por busca no texto: um termo pode aparecer em um capítulo sem ser central nele, e o glossário traz o capítulo principal.
+
+- **$indexStats**: 6, 31
+- **$merge**: 8, 18, 22
+- **$vectorSearch**: 5, 13, 30
+- **ADR**: 16, 22, 23, 25, 26, 27, 31, 32, 34
+- **Atlas Search**: 4, 13, 23, 26, 30
+- **Balanceador**: —
+- **Cache do WiredTiger**: 12
+- **Change stream**: 1, 13, 18, 19, 23, 26
+- **Chave de shard**: 1, 8, 22, 26, 27, 30
+- **Chunk**: —
+- **Coleção de série temporal**: 8
+- **Config server**: —
+- **Consistência eventual**: 4, 21, 23
+- **Decimal128**: 2, 28
+- **Embed**: 2, 5, 16, 27, 30
+- **ESR**: 6, 7
+- **executionStats**: 6, 7
+- **Expandir e contrair**: 28
+- **hideIndex**: 6
+- **Idempotência**: 8, 9, 13, 18, 19, 20, 26, 28
+- **mongodump / mongorestore**: 11, 30
+- **Mongos**: —
+- **Multi-tenancy**: 1, 2, 4, 5, 6, 7, 8, 12, 14, 15, 18, 21, 22, 23, 24, 25, 26, 27, 30, 31, 33, 34
+- **Online Archive**: —
+- **Oplog**: 11, 13
+- **Outbox**: 13, 19, 20
+- **Percentil**: 29, 34
+- **Profiler**: 7, 12
+- **Queryable Encryption**: 10, 13
+- **readConcern**: 9, 12, 21
+- **readPreference**: 12, 21
+- **Reference**: 2, 16, 27
+- **Replica set**: 9, 10, 11, 12, 13, 19, 30
+- **Resume token**: 13, 19
+- **RFC**: 25, 32, 34
+- **RPO e RTO**: 11, 30
+- **Shard**: 1, 8, 9, 13, 22, 25, 26, 27
+- **SLI e SLO**: 29, 34
+- **Transação**: 1, 2, 5, 9, 14, 15, 16, 18, 19, 20, 26
+- **UUID**: 25
+- **View**: 18
+- **View materializada**: 18
+- **WiredTiger**: 12
+- **Working set**: 6, 8, 12, 26, 33
+- **writeConcern**: 9, 21
+- **Índice parcial**: 6
+- **Índice TTL**: 3, 8, 17

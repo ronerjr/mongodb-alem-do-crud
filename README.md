@@ -89,6 +89,9 @@ Os laboratórios usam Docker. A maioria roda em replica set de três nós, porqu
 - [Apêndice B — Referências rápidas (operadores, comandos `mongosh`, tipos de índice)](complementos/apendice-b-referencias-rapidas.md)
 - [Apêndice C — Templates prontos](complementos/apendice-c-templates.md)
 - [Referências bibliográficas, por capítulo](complementos/referencias.md)
+- [Glossário](complementos/glossario.md)
+- [Índice remissivo](complementos/indice-remissivo.md)
+- [Mapa de leitura por perfil](complementos/mapa-de-leitura.md)
 
 ---
 
