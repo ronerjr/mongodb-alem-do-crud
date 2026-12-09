@@ -20,7 +20,8 @@ O guia é organizado em torno de **escolhas**, não de comandos. Cada capítulo 
 
 Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um estudo de caso contínuo: a **Aurora Marketplace**, um SaaS B2B multi-tenant.
 
-- 📄 **Versão em PDF:** em breve, na pasta `docs/`
+- 📄 **Versão em PDF:** [docs/MongoDB_Alem_do_CRUD.pdf](docs/MongoDB_Alem_do_CRUD.pdf), gerada por `python3 tools/gerar_pdf.py`
+- 🤖 **Para assistentes de IA:** o livro inteiro em Markdown em [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md), um índice com resumo por capítulo em [llms.txt](llms.txt) e instruções prontas para colar em [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md). Os dois primeiros são gerados por `python3 tools/gerar_ia.py`.
 - 🧪 **Laboratórios:** pasta `labs/`, todos rodando em Docker contra o mesmo replica set de três nós (MongoDB 9.0.8, LTS atual). Veja [labs/_infra](labs/_infra/README.md).
 
 ---

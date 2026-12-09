@@ -1,0 +1,57 @@
+# MongoDB Além do CRUD
+
+> Guia de decisão de arquitetura para quem usa MongoDB em produção: trade-offs de modelagem, índices, transações, consistência, escala, operação e custo. Versão de referência: MongoDB 9.0.8 (LTS).
+
+Livro único, para carregar inteiro em um assistente: [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md). Instruções sugeridas para o assistente: [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md).
+
+## Capítulos
+
+- [Capítulo 1 — MongoDB não é apenas um banco de documentos](capitulos/01-mongodb-nao-e-apenas-um-banco-de-documentos.md): MongoDB é frequentemente escolhido pela promessa de "sem schema" e depois abandonado pela falta de um modelo de decisão.
+- [Capítulo 2 — O modelo de documento é uma decisão de produto](capitulos/02-o-modelo-de-documento-e-uma-decisao-de-produto.md): Embed ou reference não é detalhe de implementação.
+- [Capítulo 3 — Antes de adicionar Redis, veja se você realmente precisa dele](capitulos/03-antes-de-adicionar-redis.md): Cache é a primeira peça de infraestrutura que quase todo time adiciona, e muitas vezes a última que deveria.
+- [Capítulo 4 — Busca inteligente sem Elasticsearch](capitulos/04-busca-inteligente-sem-elasticsearch.md): Busca textual costuma ser o primeiro motivo para trazer um motor externo.
+- [Capítulo 5 — Documentos, vetores e relacional — mas não tudo ao mesmo tempo](capitulos/05-documentos-vetores-e-relacional.md): O MongoDB faz muita coisa bem, e isso cria a tentação de colocar tudo nele: transações financeiras, busca semântica, relatórios analíticos e cache.
+- [Capítulo 6 — O índice certo acelera; o errado cobra juros](capitulos/06-o-indice-certo-acelera.md): Índice é a ferramenta de performance mais barata que existe, e também a mais mal usada.
+- [Capítulo 7 — Pare de adivinhar: use explain("executionStats")](capitulos/07-pare-de-adivinhar.md): Quase todo problema de performance em MongoDB começa com uma frase: "acho que é o índice".
+- [Capítulo 8 — Dados grandes não exigem banco novo, exigem estratégia](capitulos/08-dados-grandes-exigem-estrategia.md): Quando a coleção cresce, a reação comum é trocar de banco.
+- [Capítulo 9 — Transações e concorrência: o problema invisível até quebrar produção](capitulos/09-transacoes-e-concorrencia.md): Em um sistema de um usuário, quase tudo funciona.
+- [Capítulo 10 — Segurança não é apenas colocar senha no banco](capitulos/10-seguranca-nao-e-apenas-senha.md): Banco exposto é uma das falhas mais comuns em produção, e quase sempre tem a mesma origem: uma configuração que funcionou no ambiente de teste e foi copiada para produção sem…
+- [Capítulo 11 — Backup que nunca foi restaurado não é backup](capitulos/11-backup-que-nunca-foi-restaurado.md): Backup é uma hipótese.
+- [Capítulo 12 — Operação contínua: cache, conexões e profiler](capitulos/12-operacao-continua-cache-conexoes-profiler.md): Muitas quedas de performance não vêm de uma consulta ruim.
+- [Capítulo 13 — Recursos que desbloqueiam novos produtos](capitulos/13-recursos-que-desbloqueiam-produtos.md): Alguns recursos do MongoDB mudam o que o produto consegue fazer, não só como ele faz o que já faz.
+- [Capítulo 14 — Monólito modular vs. microsserviços](capitulos/14-monolito-modular-vs-microsservicos.md): Essa decisão parece sobre banco, mas quase sempre é sobre o time.
+- [Capítulo 15 — Banco compartilhado vs. banco por serviço](capitulos/15-banco-compartilhado-vs-banco-por-servico.md): Quando um sistema é dividido em serviços, a pergunta seguinte é onde cada um guarda seus dados.
+- [Capítulo 16 — Embed vs. reference: matriz de decisão](capitulos/16-embed-vs-reference-matriz.md): O capítulo 2 explicou o raciocínio por trás de embed e reference.
+- [Capítulo 17 — Cache local vs. TTL collection vs. Redis](capitulos/17-cache-local-ttl-redis.md): O capítulo 3 mostrou quando o MongoDB com TTL resolve o cache.
+- [Capítulo 18 — View vs. materialized view vs. coleção de leitura](capitulos/18-view-materialized-view-colecao-de-leitura.md): Quando uma consulta de leitura fica cara, a tentação é reescrever a agregação ou adicionar um índice.
+- [Capítulo 19 — Change streams vs. lógica na aplicação vs. fila assíncrona](capitulos/19-change-streams-logica-na-aplicacao-fila.md): Quando uma escrita precisa disparar outra ação, há três caminhos comuns: a própria aplicação chama o próximo passo, um change stream reage à alteração no banco, ou a escrita…
+- [Capítulo 20 — Transação síncrona vs. processamento assíncrono](capitulos/20-transacao-sincrona-vs-processamento-assincrono.md): Toda operação de negócio tem um trecho que precisa acontecer agora e um trecho que pode acontecer depois.
+- [Capítulo 21 — Consistência forte vs. consistência eventual](capitulos/21-consistencia-forte-vs-eventual.md): Consistência não é uma propriedade do banco inteiro.
+- [Capítulo 22 — Sharding vs. arquivamento vs. banco analítico](capitulos/22-sharding-vs-arquivamento-vs-banco-analitico.md): Quando o volume cresce, há três respostas diferentes: distribuir os dados em vários fragmentos, tirar do caminho quente o que não é mais consultado em tempo real, ou mover a…
+- [Capítulo 23 — Atlas Search vs. Elasticsearch/OpenSearch](capitulos/23-atlas-search-vs-elasticsearch.md): O capítulo 4 mostrou como fazer busca sem motor externo e quando o Atlas Search entra.
+- [Capítulo 24 — Multi-tenancy: filtro na aplicação vs. banco por tenant](capitulos/24-multi-tenancy-filtro-vs-banco-por-tenant.md): Em um SaaS, cada cliente é um tenant.
+- [Capítulo 25 — ObjectId vs. UUID vs. IDs numéricos](capitulos/25-objectid-vs-uuid-vs-ids-numericos.md): O identificador parece detalhe, mas ele entra em todo índice, em toda referência e em todo log.
+- [Capítulo 26 — Não faça ainda: o checklist do que evitar cedo demais](capitulos/26-nao-faca-ainda.md): Boa parte da complexidade que destrói um projeto de dados entra cedo demais.
+- [Capítulo 27 — Custo de reversibilidade](capitulos/27-custo-de-reversibilidade.md): Nem toda decisão de arquitetura pesa igual.
+- [Capítulo 28 — Evolução de schema sem downtime](capitulos/28-evolucao-de-schema-sem-downtime.md): Schema flexível não elimina a mudança de schema.
+- [Capítulo 29 — De sinal qualitativo a métrica](capitulos/29-de-sinal-qualitativo-a-metrica.md): "O banco está lento" é um sinal real, mas não é uma decisão.
+- [Capítulo 30 — O que muda em ambiente gerenciado](capitulos/30-o-que-muda-em-ambiente-gerenciado.md): Este guia usa mongosh, Docker e comandos de servidor porque são o caminho mais transparente para aprender.
+- [Capítulo 31 — Custo é arquitetura: FinOps para decisões de banco](capitulos/31-custo-e-arquitetura-finops.md): Custo não é um assunto separado da arquitetura.
+- [Capítulo 32 — Governança, ownership e ADRs](capitulos/32-governanca-ownership-e-adrs.md): Quase todo problema de dados em produção tem uma pergunta sem resposta por trás: quem é o dono disso?
+- [Capítulo 33 — Ambientes efêmeros e capacity planning](capitulos/33-ambientes-efemeros-e-capacity-planning.md): Testar com dado de produção é um risco de privacidade.
+- [Capítulo 34 — Da decisão à RFC](capitulos/34-da-decisao-a-rfc.md): Este guia termina onde as decisões começam a ter dono.
+
+## Complementos
+
+- [Mapa de leitura por perfil](complementos/mapa-de-leitura.md): Quais capítulos ler primeiro, por perfil: arquiteto, backend, DBA/SRE e produto.
+- [Checklist final — antes de mudar a arquitetura](complementos/checklist-final.md): Perguntas para responder antes de mudar a arquitetura.
+- [Apêndice A — Certificações e trilhas de evolução](complementos/apendice-a-certificacoes-e-trilhas.md): Certificações e trilhas de estudo oficiais e por tema.
+- [Apêndice B — Referências rápidas](complementos/apendice-b-referencias-rapidas.md): Operadores de consulta, comandos do mongosh, tipos de índice e convenção dos exemplos.
+- [Apêndice C — Templates prontos](complementos/apendice-c-templates.md): Modelos de ADR, RFC e checklists, e a ordem sugerida de uso.
+- [Glossário](complementos/glossario.md): 47 termos com o capítulo de referência de cada um.
+- [Índice remissivo](complementos/indice-remissivo.md): Termos e os capítulos em que aparecem.
+- [Referências bibliográficas](complementos/referencias.md): Documentação oficial e livros citados, por capítulo, com a versão verificada.
+
+## Laboratórios
+
+- [Infraestrutura compartilhada (Docker, replica set de três nós)](labs/_infra/README.md): roteiro para reproduzir os números medidos. Os labs 01 a 16 estão em `labs/`.
