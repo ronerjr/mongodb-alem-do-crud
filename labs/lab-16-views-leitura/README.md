@@ -44,6 +44,18 @@ O job da view materializada levou 52 ms para processar 100 mil pedidos.
 | View materializada, antes do job | 1.500 |
 | View materializada, depois do job | 2.080 |
 
+### Repetição
+
+Uma segunda execução, com o mesmo comando, manteve a ordem entre as formas:
+
+| Forma | p50 | p95 |
+|-------|-----|-----|
+| View comum | 2,25 | 3,28 |
+| View materializada | 0,40 | 0,51 |
+| Coleção por evento | 0,30 | 0,39 |
+
+Job da view materializada: 52 ms. Escrita com `insertOne`: 2.012 ms sem evento e 3.928 ms com atualização do painel. A defasagem se repetiu igual: 2.080 reais, 2.040 na coleção por evento, 1.500 na view materializada antes do job e 2.080 depois. Os valores absolutos de latência variaram entre execuções, mas a ordem entre as formas e a defasagem não mudaram.
+
 A diferença de 40 na coleção por evento vem dos 40 pedidos da mesma loja que o teste de custo gravou sem passar pelo caminho do evento. É exatamente o risco dessa forma: uma escrita que esquece de atualizar o painel deixa a leitura errada, sem erro visível.
 
 ## O que observar

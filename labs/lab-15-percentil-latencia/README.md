@@ -34,6 +34,26 @@ MongoDB 9.0.8 (replica set de três nós), 3.000 requisições.
 
 Das 3.000 requisições, 151 passaram de três vezes a mediana, e todas eram da loja grande.
 
+### Repetição
+
+Uma segunda execução, com o comando padrão (que recria os 300 mil pedidos), deu:
+
+| Métrica (todas as requisições) | ms |
+|-------------------------------|----|
+| Média | 2,7 |
+| p50 | 1 |
+| p95 | 3 |
+| p99 | 32 |
+
+| Tipo de loja | Requisições | Média | p95 |
+|--------------|-------------|-------|-----|
+| Loja pequena | 2.856 | 1,2 ms | 2 ms |
+| Loja grande | 144 | 31,5 ms | 33 ms |
+
+Nesta repetição, 144 requisições passaram de três vezes a mediana, todas da loja grande. A loja grande foi 4,8% das requisições, abaixo dos 5% da primeira execução.
+
+**Ponto de atenção:** a fatia da loja grande fica perto de 5% das requisições, que é exatamente o limite do p95. Por isso o p95 de todas as requisições saltou de 30 ms (primeira execução) para 3 ms (repetição): na segunda, o p95 caiu na faixa das lojas pequenas. O p99 e a comparação por tipo de loja são estáveis entre as duas execuções. Para comparar percentis entre execuções, aumente a proporção de requisições na loja grande ou meça por tipo de loja.
+
 ## O que observar
 
 - **A média fica perto da experiência típica.** Ela é dominada pelas lojas pequenas, que são maioria. A loja grande aparece pouco, mas pesa no p99.

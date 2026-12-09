@@ -61,6 +61,8 @@ MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` �
 
 Ao final, os três modos conferem 60.000 documentos.
 
+**Repetição:** uma segunda execução completa, do zero, reproduziu os mesmos números: maior fatia de 74% (monotônica), 78% (composta) e 50% (hash) no último lote, e consulta da `loja-7` direcionada a um shard só na chave composta.
+
 ## O que observar
 
 - **Roteamento é o efeito mais claro.** A chave composta com `tenantId` na frente manda a consulta da loja para um shard só. A chave por `criadoEm` e a por hash obrigam a consulta a passar por todos.
