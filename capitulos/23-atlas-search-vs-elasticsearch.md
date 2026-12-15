@@ -87,6 +87,7 @@ Documentos e facetas saem de estágios diferentes: `$search` para os resultados 
 Se a escolha for Elasticsearch, a sincronização precisa de um mecanismo explícito. Um change stream alimenta o índice, e um job periódico compara contagens para detectar divergência.
 
 ```javascript
+// Pressupõe `indice`, um cliente do motor externo já configurado, e `db`, o banco do driver.
 // Consumidor: aplica cada mudança no índice externo
 async function aplicarMudanca(evento) {
   if (evento.operationType === "delete") {

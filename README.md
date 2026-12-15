@@ -22,7 +22,7 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 - 📄 **Versão em PDF:** [docs/MongoDB_Alem_do_CRUD.pdf](docs/MongoDB_Alem_do_CRUD.pdf), gerada por `python3 tools/gerar_pdf.py`
 - 🤖 **Para assistentes de IA:** o livro inteiro em Markdown em [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md), um índice com resumo por capítulo em [llms.txt](llms.txt) e instruções prontas para colar em [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md). Os dois primeiros são gerados por `python3 tools/gerar_ia.py`.
-- 🧪 **Laboratórios:** pasta `labs/`, todos rodando em Docker contra o mesmo replica set de três nós (MongoDB 9.0.8, LTS atual). Veja [labs/_infra](labs/_infra/README.md).
+- 🧪 **Laboratórios:** pasta `labs/`, rodando em Docker com MongoDB 9.0.8 (LTS atual). A maioria usa o mesmo replica set de três nós; o lab 12 sobe um cluster sharded próprio. Veja [labs/_infra](labs/_infra/README.md).
 
 ---
 
@@ -98,7 +98,7 @@ Os laboratórios usam Docker. A maioria roda em replica set de três nós, porqu
 
 ## 🧪 Laboratórios
 
-Todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.md). Cada um tem um objetivo, um roteiro, resultados medidos e perguntas para discutir.
+Quase todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.md); o lab 12 tem o seu próprio, e os labs 13 e 14 somam Redis e RabbitMQ. Cada um tem um objetivo, um roteiro, resultados medidos e perguntas para discutir.
 
 | Lab | Tema | Capítulos relacionados |
 |-----|------|------------------------|
