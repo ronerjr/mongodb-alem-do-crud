@@ -59,6 +59,12 @@ Essa disciplina é barata e preserva a opção de extrair o módulo depois, quan
 
 > **Caso contínuo — Aurora Marketplace.** No MVP e na Tração, a Aurora é um monólito modular com módulos de catálogo, pedidos, pagamentos e busca, todos sobre o mesmo cluster MongoDB, com coleções próprias por módulo. A extração de um serviço só acontece quando o módulo de busca passa a ter carga, release e time independentes, e isso é tratado no capítulo 15.
 
+### Armadilhas
+
+- **Módulo que consulta a coleção de outro.** Dentro do monólito, a fronteira só vale se nenhum módulo lê ou escreve as coleções de outro. É o primeiro acordo que se quebra com pressa, e o custo aparece na extração.
+- **Fronteira só no nome da pasta.** Módulos sem interface explícita viram acoplamento de código. Quando for preciso extrair um serviço, o acoplamento acumulado é o que custa.
+- **Extração antes da hora.** Separar um módulo em serviço sem dono, sem métricas e sem plantão cria incidentes distribuídos, mais difíceis de diagnosticar que o problema original.
+
 ### Para salvar
 
 **"Divida pela fronteira do domínio e pela necessidade do time, não pela vontade de escalar. Um módulo bem separado é o melhor ponto de partida para um serviço."**

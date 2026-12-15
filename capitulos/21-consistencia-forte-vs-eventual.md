@@ -25,6 +25,18 @@ Usar a configuração padrão em todo lugar e assumir que ela é forte, ou confi
 - **Forte em tudo:** o time paga latência e disponibilidade sem necessidade. Leituras de catálogo raramente precisam do primário.
 - **Eventual em decisão:** leitura antiga para decidir uma escrita gera conflito silencioso. Esse caso exige leitura no primário ou verificação com condição na escrita.
 
+### Troca de arquitetura
+
+| Consistência forte (primário, `majority`) | Consistência eventual (secundários) |
+|-------------------------------------------|-------------------------------------|
+| A leitura reflete a escrita confirmada | A leitura pode devolver dado atrasado |
+| Latência maior, com leitura concentrada no primário | Latência menor, com leitura distribuída |
+| Depende do primário para leituras e escritas | Pode continuar lendo dos secundários durante uma eleição, se a preferência de leitura permitir |
+| Raciocínio simples sobre o estado | Exige compensação e idempotência nas escritas |
+| O custo é pago em cada operação | O custo aparece quando o atraso importa |
+
+A escolha raramente é global. Ela é feita por operação, e a mesma aplicação costuma misturar os dois caminhos.
+
 ### Os três controles
 
 | Controle | Valores comuns | Efeito |

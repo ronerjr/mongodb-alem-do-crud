@@ -63,8 +63,10 @@ A tarefa registrada no banco é o que permite reprocessar caso o envio falhe. Se
 Para operações que levam tempo, devolva um identificador e permita consulta de estado. O usuário sabe que a requisição foi aceita, mesmo sem resultado final.
 
 ```javascript
-// Resposta imediata ao cliente
-return { operacaoId: operacao._id, status: "processando" }
+// Resposta imediata ao cliente, dentro do handler da requisição
+function responderAceite(operacao) {
+  return { operacaoId: operacao._id, status: "processando" }
+}
 
 // Consulta posterior
 db.operacoes.findOne({ _id: operacaoId }, { status: 1, resultado: 1 })

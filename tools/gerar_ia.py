@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gerar_pdf import ANTES, CAPITULOS, COMPLEMENTOS, FINAIS, ler, separar_parte  # noqa: E402
+from livro import ANTES, CAPITULOS, COMPLEMENTOS, FINAIS, ler, separar_parte  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA_MD = RAIZ / "docs" / "MongoDB_Alem_do_CRUD.md"

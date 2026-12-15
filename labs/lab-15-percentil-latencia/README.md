@@ -16,7 +16,9 @@ O script cria 300 mil pedidos: metade de uma loja grande e o resto em 149 lojas 
 
 Para repetir a medição sem recriar os dados, use `SEED=nao`.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está na seção Repetição, no commit `91cd0e9`.
 
 MongoDB 9.0.8 (replica set de três nós), 3.000 requisições.
 

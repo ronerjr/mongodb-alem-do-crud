@@ -38,7 +38,9 @@ Os três modos:
 | `composta` | `{ tenantId: 1, criadoEm: 1 }` | Consulta por loja em um shard só |
 | `hash` | `{ _id: "hashed" }` | Escrita espalhada, consulta por loja vai para todos |
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está no trecho Repetição, no commit `91cd0e9`.
 
 MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` único. Chunk de 1 MB.
 

@@ -19,7 +19,9 @@ O roteiro é este:
 3. O consumidor é iniciado de novo, retoma do token salvo e processa o restante.
 4. A conferência compara pedidos inseridos com pedidos processados.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 - Execução 1: 120 eventos processados.
 - Execução 2: retomou do token e processou 180 eventos.

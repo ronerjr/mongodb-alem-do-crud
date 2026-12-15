@@ -94,6 +94,12 @@ Observe que a consulta tem o erro de digitação de propósito ("camisera"). O `
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora busca produtos com `$text` e um índice composto por tenant. Na Tração, o catálogo cresce e os lojistas pedem busca com erro de digitação e facetas por tamanho e cor. A Aurora migra apenas a busca para Atlas Search. Pedidos e pagamentos continuam fora dessa mudança.
 
+### Armadilhas
+
+- **Prefixo de igualdade esquecido.** Uma consulta com `$text` sem o `tenantId` do índice composto não usa o índice e falha, como mostrado acima. Teste a consulta com `explain` antes de publicar.
+- **Idioma padrão errado.** O idioma do índice muda a normalização de palavras. Um índice em português configurado como inglês trata plurais e radicais de outra forma, e a relevância muda sem aviso.
+- **Expectativa de leitura imediata.** No Atlas Search, um produto recém-criado pode demorar a aparecer nos resultados. Se a tela exige que a busca reflita a escrita do mesmo instante, a arquitetura precisa de outro caminho.
+
 ### Para salvar
 
 **"Antes de trazer um motor de busca, prove que o índice de texto não basta. A pergunta certa é sobre a busca que o usuário precisa, não sobre a ferramenta."**

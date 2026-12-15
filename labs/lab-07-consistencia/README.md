@@ -12,7 +12,9 @@ Medir o custo e o efeito de três escolhas de consistência: o nível de confirm
 labs/_infra/run.sh labs/lab-07-consistencia/scripts/consistencia.js
 ```
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 | Medição | Resultado |
 |---------|-----------|

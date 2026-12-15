@@ -17,7 +17,9 @@ labs/_infra/run.sh labs/lab-03-ttl-cache/scripts/ttl.js
 
 O script leva até cerca de 2,5 minutos, porque espera o processo de remoção.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 - Logo após a inserção: 20 documentos fisicamente presentes, dos quais 10 válidos pela leitura correta.
 - Após 25 segundos: 10 documentos físicos, todos válidos.

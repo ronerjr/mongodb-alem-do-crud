@@ -128,6 +128,12 @@ Com isso, os campos variáveis, como `atributos`, continuam livres dentro de um 
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora usa MongoDB para o catálogo, porque cada categoria de lojista tem atributos diferentes (tamanho para roupas, voltagem para eletrônicos, validade para alimentos). Pedidos e pagamentos ficam em outro banco, com transações mais estritas. A decisão não foi "Mongo ou não Mongo", e sim "qual dado precisa de qual garantia".
 
+### Armadilhas
+
+- **Validação só na aplicação.** Quando o formato vive apenas no código, o primeiro deploy com erro grava dado inválido, e o banco não impede nada.
+- **Schema "flexível" por omissão.** Um campo que muda de tipo sem aviso, como `preco` que passa de número para texto, vira bug de relatório meses depois.
+- **MongoDB para tudo.** Levar transações entre muitas entidades para um banco de documentos sem contar o custo de implementar a integridade na aplicação.
+
 ### Para salvar
 
 **"Document database não é sinônimo de schema livre. É um schema que você escolhe onde colocar."**
@@ -222,6 +228,12 @@ A alternativa é uma coleção `eventosPedido` com `pedidoId` indexado. O custo 
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora embute os itens do pedido e referencia produtos. Na Tração, o histórico de status migra para uma coleção própria, porque alguns lojistas grandes passaram a gerar milhares de eventos por pedido em campanhas. A mudança foi planejada como migração de schema, não como reescrita.
 
+### Armadilhas
+
+- **Array sem teto.** Um array que cresce sem limite começa pequeno nos testes e vira reescrita cara em produção. Defina o teto no código e, se possível, na validação do schema (capítulo 1).
+- **Referência sem índice.** Buscar os filhos por `pedidoId` sem índice nesse campo faz varredura da coleção inteira a cada leitura.
+- **Snapshot esquecido.** Mostrar o preço de um pedido antigo lendo o preço atual do produto troca o histórico pelo catálogo de hoje.
+
 ### Para salvar
 
 **"Embed quando o dado é parte do pai. Referencie quando ele tem vida própria. Se você não sabe o teto do array, você não pode embutir."**
@@ -300,6 +312,12 @@ db.cacheCatalogo.findOne({
 O ponto mais importante está na última consulta. O TTL do MongoDB não remove o documento no instante exato da expiração. A remoção acontece em um processo periódico, por isso a leitura precisa filtrar por `expiraEm` explicitamente. Sem esse filtro, a aplicação pode servir dados vencidos por mais tempo que o esperado.
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora usa uma coleção com TTL para o cache de catálogo. Na Tração, o cache passa a competir com pedidos pelo mesmo cluster, e o time mede a pressão: latência de leitura do catálogo sobe nos picos de campanha. A decisão de migrar para Redis só acontece depois de medir, e só para a parte do catálogo que é realmente quente.
+
+### Armadilhas
+
+- **Leitura sem filtro de validade.** Ler o cache só pelo `_id` devolve dado vencido enquanto o TTL ainda não removeu o documento. O filtro por `expiraEm` no exemplo acima é obrigatório.
+- **Expiração em massa.** Se muitas chaves foram gravadas no mesmo instante com a mesma validade, todas expiram juntas, e a origem recebe a carga inteira de uma vez. Espalhe a validade com uma pequena variação aleatória.
+- **Cache sem dono.** Sem uma regra clara de invalidação, o cache vira uma segunda fonte da verdade, que é exatamente o problema descrito no erro comum.
 
 ### Para salvar
 
@@ -403,6 +421,12 @@ Observe que a consulta tem o erro de digitação de propósito ("camisera"). O `
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora busca produtos com `$text` e um índice composto por tenant. Na Tração, o catálogo cresce e os lojistas pedem busca com erro de digitação e facetas por tamanho e cor. A Aurora migra apenas a busca para Atlas Search. Pedidos e pagamentos continuam fora dessa mudança.
 
+### Armadilhas
+
+- **Prefixo de igualdade esquecido.** Uma consulta com `$text` sem o `tenantId` do índice composto não usa o índice e falha, como mostrado acima. Teste a consulta com `explain` antes de publicar.
+- **Idioma padrão errado.** O idioma do índice muda a normalização de palavras. Um índice em português configurado como inglês trata plurais e radicais de outra forma, e a relevância muda sem aviso.
+- **Expectativa de leitura imediata.** No Atlas Search, um produto recém-criado pode demorar a aparecer nos resultados. Se a tela exige que a busca reflita a escrita do mesmo instante, a arquitetura precisa de outro caminho.
+
 ### Para salvar
 
 **"Antes de trazer um motor de busca, prove que o índice de texto não basta. A pergunta certa é sobre a busca que o usuário precisa, não sobre a ferramenta."**
@@ -475,6 +499,12 @@ db.produtos.aggregate([
 O campo `numCandidates` controla o equilíbrio entre precisão e custo. Mais candidatos melhoram a recall, mas aumentam o trabalho de comparação. Esse valor deve ser medido com consultas reais, não copiado de exemplo.
 
 > **Caso contínuo — Aurora Marketplace.** Na Tração, a Aurora quer recomendar produtos parecidos com o que o comprador viu. Ela gera embeddings dos produtos e usa busca vetorial com filtro por tenant, no mesmo cluster do catálogo. Quando a busca começa a competir com pedidos nos picos, a Aurora separa as leituras vetoriais em um cluster dedicado de leitura, mantendo as escritas de pedidos isoladas.
+
+### Armadilhas
+
+- **Filtro não declarado no índice vetorial.** Um campo usado em `filter` precisa estar no índice vetorial. Sem isso, o filtro vira pós-processamento e a consulta perde resultados ou fica lenta.
+- **`numCandidates` copiado de exemplo.** O valor depende do volume, da dimensão do vetor e da precisão desejada. Meça com consultas reais antes de fixar.
+- **Análise no cluster transacional.** Uma consulta analítica que varre a coleção de pedidos compete com o checkout pela memória e pelo cache. Use outro nó ou outro sistema, como descrito acima.
 
 ### Para salvar
 
@@ -608,6 +638,12 @@ Atenção: as estatísticas de `$indexStats` são zeradas a cada reinício do pr
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora cria índices para as três consultas principais do painel do lojista: pedidos por loja, por status e por data. Na Tração, as campanhas de fim de ano multiplicam as escritas de pedidos. O time descobre que oito índices sobrepostos dobram o tempo de inserção nos picos. A revisão remove os índices redundantes e mantém um índice parcial para pedidos abertos, que é o único caminho quente do painel.
 
+### Armadilhas
+
+- **Índice parcial que a consulta não implica.** O índice parcial só é usado quando o filtro da consulta implica a expressão parcial, como mostrado acima. Se a consulta não repete a condição do índice parcial, o banco o ignora, e a consulta cai para outro plano. Confira com `explain`.
+- **Ordem que quebra a ordenação.** Um índice que coloca o campo de igualdade depois do campo de ordenação não entrega os resultados já ordenados, e o `SORT` volta a aparecer no plano.
+- **Remover índice sem testar.** Antes de apagar, oculte o índice com `hideIndex` e meça as consultas. Remoção direta é irreversível para o plano que dependia dele.
+
 ### Para salvar
 
 **"Índice é uma aposta sobre uma consulta. Escolha a ordem dos campos pela consulta real, confira o plano com `explain` e pague o custo de escrita só para o que importa."**
@@ -708,6 +744,20 @@ db.system.profile.find({ millis: { $gt: 100 } })
 ```
 
 Comece com o limiar de 100 ms. Se o volume de registros for grande demais, suba o limiar em vez de deixar o profiler ligado com nível alto. Em ambiente gerenciado, o Atlas oferece análise de consultas lentas sem precisar mexer nesse nível (ver Capítulo 30).
+
+### Não use quando
+
+- **Você ainda não tem a consulta real.** O `explain` analisa uma consulta concreta. Sem ela, qualquer conclusão sobre índice é suposição.
+- **O problema está fora do banco.** `executionTimeMillis` mede só o servidor. Se a latência vem da rede, da serialização ou da fila de conexões, o `explain` não encontra a causa.
+
+### Troca de arquitetura
+
+| `explain` sob demanda | Profiler contínuo |
+|-----------------------|-------------------|
+| Mostra o plano de uma consulta escolhida | Registra as consultas lentas que acontecem em produção |
+| Uma execução, sob medida | Padrão ao longo do tempo |
+| Exige saber qual consulta investigar | Revela consultas que ninguém conhecia |
+| Custo baixo, sem efeito no tráfego | Escrita extra em `system.profile`; o nível 2 registra tudo e pesa mais |
 
 ### Armadilhas de medição
 
@@ -842,6 +892,12 @@ A comparação de contagem não substitui a verificação de conteúdo, mas pega
 Sharding resolve crescimento horizontal, não desorganização. Antes de fragmentar, confirme três coisas: o dado quente não cabe mais em um conjunto de réplicas bem dimensionado, a estratégia de ciclo de vida já foi aplicada e existe uma chave de fragmentação que distribui escrita e leitura sem concentrar tudo em um fragmento. Uma chave ruim, como data crescente, concentra escritas no último fragmento e cria um ponto quente permanente. O capítulo 22 trata a decisão de sharding com mais profundidade.
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a coleção de pedidos da Aurora cabe no cluster sem esforço. Na Tração, o histórico cresce junto com as campanhas de fim de ano, e a latência do painel sobe mesmo para consultas de hoje, porque os índices incluem anos de dados que ninguém lê. A Aurora não troca de banco. Ela cria um job de resumo diário, arquiva pedidos com mais de dois anos em uma coleção própria e mantém a coleção quente pequena. O sharding fica para depois, quando as medições mostrarem que a estratégia não basta.
+
+### Armadilhas
+
+- **Expirar antes de arquivar.** Um índice de TTL apaga o documento sem volta. Antes de ligar a expiração, confirme que existe cópia no arquivo ou no analítico, e que a restauração foi testada.
+- **Pré-agregação que falha em silêncio.** Se o job diário quebra, o painel continua mostrando o último resumo como se fosse atual. Monitore a idade do dado derivado, e não só o sucesso do job.
+- **Série temporal para dado que muda.** Uma coleção de série temporal é pensada para inserções. Atualizar eventos individuais com frequência anula o ganho de compressão e de escrita.
 
 ### Para salvar
 
@@ -988,8 +1044,7 @@ Habilitar autenticação, criar um usuário administrador e considerar o assunto
 A aplicação de pedidos precisa ler e escrever apenas no banco da loja. Um usuário com `readWrite` restrito a esse banco cumpre a função sem acesso administrativo.
 
 ```javascript
-use admin
-db.createUser({
+db.getSiblingDB("admin").createUser({
   user: "app-pedidos",
   pwd: passwordFromSecretManager, // vem do cofre de segredos, nunca do código
   roles: [{ role: "readWrite", db: "aurora" }]
@@ -1386,6 +1441,12 @@ Essa disciplina é barata e preserva a opção de extrair o módulo depois, quan
 
 > **Caso contínuo — Aurora Marketplace.** No MVP e na Tração, a Aurora é um monólito modular com módulos de catálogo, pedidos, pagamentos e busca, todos sobre o mesmo cluster MongoDB, com coleções próprias por módulo. A extração de um serviço só acontece quando o módulo de busca passa a ter carga, release e time independentes, e isso é tratado no capítulo 15.
 
+### Armadilhas
+
+- **Módulo que consulta a coleção de outro.** Dentro do monólito, a fronteira só vale se nenhum módulo lê ou escreve as coleções de outro. É o primeiro acordo que se quebra com pressa, e o custo aparece na extração.
+- **Fronteira só no nome da pasta.** Módulos sem interface explícita viram acoplamento de código. Quando for preciso extrair um serviço, o acoplamento acumulado é o que custa.
+- **Extração antes da hora.** Separar um módulo em serviço sem dono, sem métricas e sem plantão cria incidentes distribuídos, mais difíceis de diagnosticar que o problema original.
+
 ### Para salvar
 
 **"Divida pela fronteira do domínio e pela necessidade do time, não pela vontade de escalar. Um módulo bem separado é o melhor ponto de partida para um serviço."**
@@ -1434,14 +1495,14 @@ No MongoDB, há um meio-termo: bancos lógicos separados dentro do mesmo cluster
 ### Exemplo em código — isolamento por usuário e banco
 
 ```javascript
-use admin
-db.createUser({
+const admin = db.getSiblingDB("admin")
+admin.createUser({
   user: "svc-pagamentos",
   pwd: passwordFromSecretManager,
   roles: [{ role: "readWrite", db: "pagamentos" }]
 })
 
-db.createUser({
+admin.createUser({
   user: "svc-catalogo",
   pwd: passwordFromSecretManager,
   roles: [{ role: "readWrite", db: "catalogo" }]
@@ -1475,6 +1536,12 @@ A condição `versao: { $lt }` impede que um evento atrasado sobrescreva uma atu
 
 > **Caso contínuo — Aurora Marketplace.** Na Tração, o serviço de pagamentos sai do monólito e ganha banco próprio, com usuário dedicado. O catálogo mantém o cluster compartilhado com pedidos, mas com papéis separados. Pedidos guardam uma cópia de nome e preço do produto, atualizada por evento, e o histórico de compra nunca depende do catálogo atual.
 
+### Armadilhas
+
+- **Dois serviços, um usuário.** Usar a mesma credencial de banco em serviços diferentes anula o isolamento de acesso. O exemplo acima mostra um usuário por serviço, com papel restrito ao próprio banco.
+- **Cópia de dado sem contrato.** Um serviço que copia dados de outro, sem contrato versionado e sem dono da cópia, vira uma segunda fonte da verdade que diverge em silêncio.
+- **Cluster compartilhado sem limite.** Bancos lógicos separados ainda disputam memória, CPU e cache do mesmo cluster, como o capítulo 5 mostrou. Isolamento de acesso não é isolamento de recurso.
+
 ### Para salvar
 
 **"Dado tem dono. Compartilhar banco sem compartilhar dono gera acoplamento. Separar banco sem separar dono gera custo sem ganho."**
@@ -1506,6 +1573,11 @@ Responda as sete perguntas para cada relação entre duas entidades. Cada respos
 | 7 | Você precisa de atomicidade entre pai e filho em uma escrita? | E | R |
 
 Se o filho precisa ser lido sozinho com frequência, a pergunta 1 pode ser não e a resposta é R, mesmo que as outras apontem para E. Consultas independentes têm peso.
+
+### Não use quando
+
+- **O padrão de acesso ainda não está descrito.** Sem saber quais consultas a relação vai receber, as sete perguntas viram palpite. Mapeie as consultas primeiro.
+- **A resposta vem do hábito.** "Sempre embutimos" não é critério. Se as perguntas 4 ou 5 respondem sim, a relação pede reference, mesmo que as outras apontem para embed.
 
 ### Troca de arquitetura
 
@@ -1894,8 +1966,10 @@ A tarefa registrada no banco é o que permite reprocessar caso o envio falhe. Se
 Para operações que levam tempo, devolva um identificador e permita consulta de estado. O usuário sabe que a requisição foi aceita, mesmo sem resultado final.
 
 ```javascript
-// Resposta imediata ao cliente
-return { operacaoId: operacao._id, status: "processando" }
+// Resposta imediata ao cliente, dentro do handler da requisição
+function responderAceite(operacao) {
+  return { operacaoId: operacao._id, status: "processando" }
+}
 
 // Consulta posterior
 db.operacoes.findOne({ _id: operacaoId }, { status: 1, resultado: 1 })
@@ -1941,6 +2015,18 @@ Usar a configuração padrão em todo lugar e assumir que ela é forte, ou confi
 
 - **Forte em tudo:** o time paga latência e disponibilidade sem necessidade. Leituras de catálogo raramente precisam do primário.
 - **Eventual em decisão:** leitura antiga para decidir uma escrita gera conflito silencioso. Esse caso exige leitura no primário ou verificação com condição na escrita.
+
+### Troca de arquitetura
+
+| Consistência forte (primário, `majority`) | Consistência eventual (secundários) |
+|-------------------------------------------|-------------------------------------|
+| A leitura reflete a escrita confirmada | A leitura pode devolver dado atrasado |
+| Latência maior, com leitura concentrada no primário | Latência menor, com leitura distribuída |
+| Depende do primário para leituras e escritas | Pode continuar lendo dos secundários durante uma eleição, se a preferência de leitura permitir |
+| Raciocínio simples sobre o estado | Exige compensação e idempotência nas escritas |
+| O custo é pago em cada operação | O custo aparece quando o atraso importa |
+
+A escolha raramente é global. Ela é feita por operação, e a mesma aplicação costuma misturar os dois caminhos.
 
 ### Os três controles
 
@@ -2481,6 +2567,11 @@ Para cada item, há três partes: o que adiar, o motivo, e o sinal que indica qu
 - *Por que adiar:* replicação entre regiões aumenta latência de escrita e complexidade de failover.
 - *Sinal:* há requisito de disponibilidade ou de latência por região, com dado de usuários reais.
 
+### Não use quando
+
+- **A evidência já existe.** A lista serve para adiar decisões sem sinal. Se a métrica mostra o gargalo, a pergunta deixa de ser "devo adiar?" e passa a ser "qual é o menor passo que resolve?".
+- **O adiamento vira desculpa.** Quando "ainda não é hora" dura anos e o problema cresce, a lista deixou de ser uma ferramenta de decisão.
+
 ### Troca de arquitetura
 
 | Adiar | Fazer agora |
@@ -2850,6 +2941,20 @@ Alguns recursos deste guia dependem do serviço: índices do Atlas Search e de b
 //   ]
 // }
 ```
+
+### Não use quando
+
+- **Você acha que o serviço gerenciado elimina a necessidade de entender o banco.** Modelagem, índices e medição continuam sendo responsabilidade do time. O serviço muda quem opera a infraestrutura, não quem decide o modelo.
+- **O requisito exige controle que o serviço não oferece.** Versão, configuração de rede ou localização de dados fora das opções do provedor apontam para uma operação autogerenciada.
+
+### Troca de arquitetura
+
+| Autogerenciado | Gerenciado |
+|----------------|------------|
+| Patches, backups e failover são do time | Patches, backups e failover são do provedor, dentro das opções do serviço |
+| Custo de infraestrutura e de pessoas | Custo por uso ou por instância, com menos pessoas na operação |
+| Controle total de versão e de configuração | Configuração limitada ao que o serviço expõe |
+| Recursos que você instala e opera | Recursos que o provedor oferece, como busca e arquivamento, com preço e limites próprios |
 
 ### Armadilhas
 
@@ -3471,7 +3576,7 @@ Os capítulos 14, 15, 17, 18, 20, 23, 24 e 29 usam o segundo estilo.
 
 ## Comandos úteis do `mongosh`
 
-```javascript
+```mongosh
 show dbs                          // lista os bancos
 use aurora                        // troca de banco
 db.pedidos.getIndexes()           // lista índices da coleção

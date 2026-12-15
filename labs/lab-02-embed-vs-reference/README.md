@@ -14,7 +14,9 @@ labs/_infra/run.sh labs/lab-02-embed-vs-reference/scripts/medir.js
 
 O script cria 50 mil pedidos em cada modelo, mede a leitura e faz duas demonstrações: crescimento de um array e limite de tamanho de documento.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 | Medição | Resultado |
 |---------|-----------|

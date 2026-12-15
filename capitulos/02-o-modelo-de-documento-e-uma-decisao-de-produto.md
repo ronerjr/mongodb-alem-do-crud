@@ -86,6 +86,12 @@ A alternativa é uma coleção `eventosPedido` com `pedidoId` indexado. O custo 
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora embute os itens do pedido e referencia produtos. Na Tração, o histórico de status migra para uma coleção própria, porque alguns lojistas grandes passaram a gerar milhares de eventos por pedido em campanhas. A mudança foi planejada como migração de schema, não como reescrita.
 
+### Armadilhas
+
+- **Array sem teto.** Um array que cresce sem limite começa pequeno nos testes e vira reescrita cara em produção. Defina o teto no código e, se possível, na validação do schema (capítulo 1).
+- **Referência sem índice.** Buscar os filhos por `pedidoId` sem índice nesse campo faz varredura da coleção inteira a cada leitura.
+- **Snapshot esquecido.** Mostrar o preço de um pedido antigo lendo o preço atual do produto troca o histórico pelo catálogo de hoje.
+
 ### Para salvar
 
 **"Embed quando o dado é parte do pai. Referencie quando ele tem vida própria. Se você não sabe o teto do array, você não pode embutir."**

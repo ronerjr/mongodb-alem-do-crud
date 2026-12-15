@@ -26,7 +26,9 @@ O script roda seis fases em sequência. Cada uma é um processo separado, para q
 5. `consumir`: novo consumidor recebe o que o broker reentregou.
 6. `conferir`: compara pedidos, efeitos, mensagens processadas e fila.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `bd117b9` (2026-12-08).
 
 MongoDB 9.0.8 (replica set de três nós), RabbitMQ 3.13, fila durável com mensagens persistentes e confirmação do publicador.
 

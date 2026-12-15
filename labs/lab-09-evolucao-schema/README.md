@@ -17,7 +17,9 @@ FASE=migrar labs/_infra/run.sh labs/lab-09-evolucao-schema/scripts/migrar.js
 
 A última linha roda a migração de novo: ela deve encontrar zero documentos pendentes.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 - Seed: 20.000 produtos no formato antigo.
 - Migração: 20.000 documentos em 7 lotes de 3.000.

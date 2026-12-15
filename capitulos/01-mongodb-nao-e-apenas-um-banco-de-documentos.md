@@ -63,6 +63,12 @@ Com isso, os campos variáveis, como `atributos`, continuam livres dentro de um 
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora usa MongoDB para o catálogo, porque cada categoria de lojista tem atributos diferentes (tamanho para roupas, voltagem para eletrônicos, validade para alimentos). Pedidos e pagamentos ficam em outro banco, com transações mais estritas. A decisão não foi "Mongo ou não Mongo", e sim "qual dado precisa de qual garantia".
 
+### Armadilhas
+
+- **Validação só na aplicação.** Quando o formato vive apenas no código, o primeiro deploy com erro grava dado inválido, e o banco não impede nada.
+- **Schema "flexível" por omissão.** Um campo que muda de tipo sem aviso, como `preco` que passa de número para texto, vira bug de relatório meses depois.
+- **MongoDB para tudo.** Levar transações entre muitas entidades para um banco de documentos sem contar o custo de implementar a integridade na aplicação.
+
 ### Para salvar
 
 **"Document database não é sinônimo de schema livre. É um schema que você escolhe onde colocar."**

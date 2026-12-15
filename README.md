@@ -123,6 +123,18 @@ Quase todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.
 
 ---
 
+## 🔎 Verificação
+
+Antes de commitar mudanças nos capítulos, nos complementos ou nos labs, rode:
+
+```bash
+python3 tools/verificar.py
+```
+
+O script confere os links, a sintaxe dos blocos JavaScript e dos scripts dos labs, os arquivos do Docker Compose, e se o livro em Markdown, o PDF e o `llms.txt` estão em dia com os capítulos. Com `--labs`, ele também sobe o cluster e roda o lab-01 como teste de fumaça.
+
+---
+
 ## 📋 Templates Práticos
 
 - 🏛️ [ADR (Architecture Decision Record)](templates/adr-template.md)
@@ -134,7 +146,9 @@ Quase todos os laboratórios usam o cluster de [labs/_infra](labs/_infra/README.
 
 ## ⚖️ Licença
 
-Distribuído sob a licença [CC BY-NC-SA 4.0](LICENSE) (Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional).
+O **texto** do livro (capítulos, complementos, templates e este README) é distribuído sob a licença [CC BY-NC-SA 4.0](LICENSE) (Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional).
+
+O **código** (scripts e configurações dos laboratórios em `labs/`, e as ferramentas em `tools/`) é distribuído sob a [licença MIT](LICENSE-CODE).
 
 ---
 

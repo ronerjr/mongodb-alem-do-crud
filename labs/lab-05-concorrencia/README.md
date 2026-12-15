@@ -17,7 +17,9 @@ labs/lab-05-concorrencia/rodar.sh tx 4 300
 
 O script zera o contador, roda 4 processos em paralelo, cada um somando 300 vezes, e compara o valor final com o esperado (1.200).
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 | Modo | Valor final | Conflitos de versão | Tempo (ms) |
 |------|-------------|---------------------|-----------|

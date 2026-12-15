@@ -60,6 +60,11 @@ Para cada item, há três partes: o que adiar, o motivo, e o sinal que indica qu
 - *Por que adiar:* replicação entre regiões aumenta latência de escrita e complexidade de failover.
 - *Sinal:* há requisito de disponibilidade ou de latência por região, com dado de usuários reais.
 
+### Não use quando
+
+- **A evidência já existe.** A lista serve para adiar decisões sem sinal. Se a métrica mostra o gargalo, a pergunta deixa de ser "devo adiar?" e passa a ser "qual é o menor passo que resolve?".
+- **O adiamento vira desculpa.** Quando "ainda não é hora" dura anos e o problema cresce, a lista deixou de ser uma ferramenta de decisão.
+
 ### Troca de arquitetura
 
 | Adiar | Fazer agora |

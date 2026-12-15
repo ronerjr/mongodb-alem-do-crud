@@ -19,7 +19,9 @@ labs/lab-13-cache-redis/rodar.sh
 
 O script sobe o Redis, instala as dependências num container Node.js e roda o benchmark. Leva cerca de um minuto.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `bd117b9` (2026-12-08).
 
 MongoDB 9.0.8 (replica set de três nós), Redis 7, Node.js 22, um processo cliente. Catálogo de 1.000 produtos.
 

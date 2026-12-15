@@ -14,7 +14,9 @@ labs/_infra/run.sh labs/lab-16-views-leitura/scripts/views.js
 
 O script cria 100 mil pedidos em 50 lojas, monta as três formas e mede. Leva cerca de um minuto.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está na seção Repetição, no commit `91cd0e9`.
 
 MongoDB 9.0.8 (replica set de três nós), 100.000 pedidos, 50 lojas.
 

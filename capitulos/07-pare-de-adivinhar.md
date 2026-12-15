@@ -93,6 +93,20 @@ db.system.profile.find({ millis: { $gt: 100 } })
 
 Comece com o limiar de 100 ms. Se o volume de registros for grande demais, suba o limiar em vez de deixar o profiler ligado com nível alto. Em ambiente gerenciado, o Atlas oferece análise de consultas lentas sem precisar mexer nesse nível (ver Capítulo 30).
 
+### Não use quando
+
+- **Você ainda não tem a consulta real.** O `explain` analisa uma consulta concreta. Sem ela, qualquer conclusão sobre índice é suposição.
+- **O problema está fora do banco.** `executionTimeMillis` mede só o servidor. Se a latência vem da rede, da serialização ou da fila de conexões, o `explain` não encontra a causa.
+
+### Troca de arquitetura
+
+| `explain` sob demanda | Profiler contínuo |
+|-----------------------|-------------------|
+| Mostra o plano de uma consulta escolhida | Registra as consultas lentas que acontecem em produção |
+| Uma execução, sob medida | Padrão ao longo do tempo |
+| Exige saber qual consulta investigar | Revela consultas que ninguém conhecia |
+| Custo baixo, sem efeito no tráfego | Escrita extra em `system.profile`; o nível 2 registra tudo e pesa mais |
+
 ### Armadilhas de medição
 
 - **Cache quente engana.** A primeira execução lê do disco, as seguintes lêem da memória. Meça mais de uma vez e compare o cenário frio e o quente, se importar.

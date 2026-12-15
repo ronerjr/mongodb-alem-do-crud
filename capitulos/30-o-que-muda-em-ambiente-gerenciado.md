@@ -63,6 +63,20 @@ Alguns recursos deste guia dependem do serviço: índices do Atlas Search e de b
 // }
 ```
 
+### Não use quando
+
+- **Você acha que o serviço gerenciado elimina a necessidade de entender o banco.** Modelagem, índices e medição continuam sendo responsabilidade do time. O serviço muda quem opera a infraestrutura, não quem decide o modelo.
+- **O requisito exige controle que o serviço não oferece.** Versão, configuração de rede ou localização de dados fora das opções do provedor apontam para uma operação autogerenciada.
+
+### Troca de arquitetura
+
+| Autogerenciado | Gerenciado |
+|----------------|------------|
+| Patches, backups e failover são do time | Patches, backups e failover são do provedor, dentro das opções do serviço |
+| Custo de infraestrutura e de pessoas | Custo por uso ou por instância, com menos pessoas na operação |
+| Controle total de versão e de configuração | Configuração limitada ao que o serviço expõe |
+| Recursos que você instala e opera | Recursos que o provedor oferece, como busca e arquivamento, com preço e limites próprios |
+
 ### Armadilhas
 
 - **Assumir paridade de versão.** O serviço pode estar em uma versão diferente da que você testou no lab. Valide.

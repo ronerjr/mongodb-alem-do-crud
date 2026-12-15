@@ -124,6 +124,12 @@ Atenção: as estatísticas de `$indexStats` são zeradas a cada reinício do pr
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora cria índices para as três consultas principais do painel do lojista: pedidos por loja, por status e por data. Na Tração, as campanhas de fim de ano multiplicam as escritas de pedidos. O time descobre que oito índices sobrepostos dobram o tempo de inserção nos picos. A revisão remove os índices redundantes e mantém um índice parcial para pedidos abertos, que é o único caminho quente do painel.
 
+### Armadilhas
+
+- **Índice parcial que a consulta não implica.** O índice parcial só é usado quando o filtro da consulta implica a expressão parcial, como mostrado acima. Se a consulta não repete a condição do índice parcial, o banco o ignora, e a consulta cai para outro plano. Confira com `explain`.
+- **Ordem que quebra a ordenação.** Um índice que coloca o campo de igualdade depois do campo de ordenação não entrega os resultados já ordenados, e o `SORT` volta a aparecer no plano.
+- **Remover índice sem testar.** Antes de apagar, oculte o índice com `hideIndex` e meça as consultas. Remoção direta é irreversível para o plano que dependia dele.
+
 ### Para salvar
 
 **"Índice é uma aposta sobre uma consulta. Escolha a ordem dos campos pela consulta real, confira o plano com `explain` e pague o custo de escrita só para o que importa."**

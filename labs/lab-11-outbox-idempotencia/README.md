@@ -17,7 +17,9 @@ FASE=consumir labs/_infra/run.sh labs/lab-11-outbox-idempotencia/scripts/outbox.
 FASE=conferir labs/_infra/run.sh labs/lab-11-outbox-idempotencia/scripts/outbox.js
 ```
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `bd117b9` (2026-12-08).
 
 - Criação: 500 tentativas, 50 falhas simuladas depois das escritas. Resultado: 450 pedidos e 450 eventos. As falhas desfizeram pedido e evento juntos.
 - Publicação: 450 eventos enviados à fila, com 20 reentregas (470 mensagens).

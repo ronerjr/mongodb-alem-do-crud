@@ -4,3 +4,4 @@ Thumbs.db
 *.bak
 ~$*.docx
 labs/lab-08-backup-restauracao/out/
+__pycache__/

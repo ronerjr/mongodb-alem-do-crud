@@ -18,7 +18,9 @@ Por padrão, o script cria 40 bancos de tenant de exemplo e os remove ao final. 
 N_BANCOS=100 labs/_infra/run.sh labs/lab-10-multi-tenancy/scripts/tenancy.js
 ```
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
 
 | Medição | Resultado |
 |---------|-----------|

@@ -14,7 +14,9 @@ labs/_infra/run.sh labs/lab-04-busca/scripts/busca.js
 
 O script cria 200 mil produtos em 100 lojas.
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
 
 | Consulta | Tempo | Resultados |
 |----------|-------|------------|

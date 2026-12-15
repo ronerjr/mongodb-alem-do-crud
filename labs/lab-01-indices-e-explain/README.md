@@ -46,7 +46,9 @@ labs/_infra/run.sh labs/lab-01-indices-e-explain/scripts/explain.js
 | C. Mesma consulta, mas sem `status` | o mesmo índice | prefixo `tenantId` ajuda, mas `SORT` em memória reaparece |
 | D. Índice `{ tenantId, criadoEm }` criado para o cenário C | índice ajustado | ordenação volta a ser pelo índice |
 
-### Resultado medido nesta execução
+### Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
 
 MongoDB 9.0.8, um replica set de três nós, cache de 0,5 GB por nó, 16 vCPUs. Os números absolutos variam com a máquina; compare a ordem de grandeza e o tipo de estágio.
 

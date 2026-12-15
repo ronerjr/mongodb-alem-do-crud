@@ -117,6 +117,12 @@ Sharding resolve crescimento horizontal, não desorganização. Antes de fragmen
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a coleção de pedidos da Aurora cabe no cluster sem esforço. Na Tração, o histórico cresce junto com as campanhas de fim de ano, e a latência do painel sobe mesmo para consultas de hoje, porque os índices incluem anos de dados que ninguém lê. A Aurora não troca de banco. Ela cria um job de resumo diário, arquiva pedidos com mais de dois anos em uma coleção própria e mantém a coleção quente pequena. O sharding fica para depois, quando as medições mostrarem que a estratégia não basta.
 
+### Armadilhas
+
+- **Expirar antes de arquivar.** Um índice de TTL apaga o documento sem volta. Antes de ligar a expiração, confirme que existe cópia no arquivo ou no analítico, e que a restauração foi testada.
+- **Pré-agregação que falha em silêncio.** Se o job diário quebra, o painel continua mostrando o último resumo como se fosse atual. Monitore a idade do dado derivado, e não só o sucesso do job.
+- **Série temporal para dado que muda.** Uma coleção de série temporal é pensada para inserções. Atualizar eventos individuais com frequência anula o ganho de compressão e de escrita.
+
 ### Para salvar
 
 **"Dado antigo ocupando índice e memória é custo de arquitetura. Antes de trocar de banco, descubra o que realmente precisa ser quente."**

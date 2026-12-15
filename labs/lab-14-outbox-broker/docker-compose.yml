@@ -4,7 +4,7 @@ name: aurora-broker
 
 services:
   rabbitmq:
-    image: rabbitmq:3.13-alpine
+    image: rabbitmq:3.13.7-alpine
     container_name: aurora-rabbitmq
     restart: unless-stopped
     networks: [aurora]

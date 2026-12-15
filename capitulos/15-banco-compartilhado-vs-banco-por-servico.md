@@ -40,14 +40,14 @@ No MongoDB, há um meio-termo: bancos lógicos separados dentro do mesmo cluster
 ### Exemplo em código — isolamento por usuário e banco
 
 ```javascript
-use admin
-db.createUser({
+const admin = db.getSiblingDB("admin")
+admin.createUser({
   user: "svc-pagamentos",
   pwd: passwordFromSecretManager,
   roles: [{ role: "readWrite", db: "pagamentos" }]
 })
 
-db.createUser({
+admin.createUser({
   user: "svc-catalogo",
   pwd: passwordFromSecretManager,
   roles: [{ role: "readWrite", db: "catalogo" }]
@@ -80,6 +80,12 @@ async function aoProdutoAtualizado(evento) {
 A condição `versao: { $lt }` impede que um evento atrasado sobrescreva uma atualização mais nova. Sem o tratamento do erro 11000, o evento atrasado derrubaria o consumidor, e isso é um erro difícil de achar depois.
 
 > **Caso contínuo — Aurora Marketplace.** Na Tração, o serviço de pagamentos sai do monólito e ganha banco próprio, com usuário dedicado. O catálogo mantém o cluster compartilhado com pedidos, mas com papéis separados. Pedidos guardam uma cópia de nome e preço do produto, atualizada por evento, e o histórico de compra nunca depende do catálogo atual.
+
+### Armadilhas
+
+- **Dois serviços, um usuário.** Usar a mesma credencial de banco em serviços diferentes anula o isolamento de acesso. O exemplo acima mostra um usuário por serviço, com papel restrito ao próprio banco.
+- **Cópia de dado sem contrato.** Um serviço que copia dados de outro, sem contrato versionado e sem dono da cópia, vira uma segunda fonte da verdade que diverge em silêncio.
+- **Cluster compartilhado sem limite.** Bancos lógicos separados ainda disputam memória, CPU e cache do mesmo cluster, como o capítulo 5 mostrou. Isolamento de acesso não é isolamento de recurso.
 
 ### Para salvar
 

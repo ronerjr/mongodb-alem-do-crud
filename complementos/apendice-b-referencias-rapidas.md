@@ -70,7 +70,7 @@ Os capítulos 14, 15, 17, 18, 20, 23, 24 e 29 usam o segundo estilo.
 
 ## Comandos úteis do `mongosh`
 
-```javascript
+```mongosh
 show dbs                          // lista os bancos
 use aurora                        // troca de banco
 db.pedidos.getIndexes()           // lista índices da coleção

@@ -24,6 +24,11 @@ Responda as sete perguntas para cada relação entre duas entidades. Cada respos
 
 Se o filho precisa ser lido sozinho com frequência, a pergunta 1 pode ser não e a resposta é R, mesmo que as outras apontem para E. Consultas independentes têm peso.
 
+### Não use quando
+
+- **O padrão de acesso ainda não está descrito.** Sem saber quais consultas a relação vai receber, as sete perguntas viram palpite. Mapeie as consultas primeiro.
+- **A resposta vem do hábito.** "Sempre embutimos" não é critério. Se as perguntas 4 ou 5 respondem sim, a relação pede reference, mesmo que as outras apontem para embed.
+
 ### Troca de arquitetura
 
 | Embed | Reference |

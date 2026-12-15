@@ -14,7 +14,9 @@ labs/lab-08-backup-restauracao/backup.sh
 
 O script usa as ferramentas `mongodump` e `mongorestore` que vêm na imagem do MongoDB 9.0.8. O arquivo de backup fica em `labs/lab-08-backup-restauracao/out/` (fora do versionamento).
 
-## Resultado medido nesta execução
+## Resultado medido
+
+Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
 
 - Dados de origem: 50.000 pedidos e um índice composto.
 - Dump com `--oplog` e compressão: 25 MB em cerca de 2,6 segundos. O dump cobre todos os bancos do cluster, porque `--oplog` não aceita filtro por banco.

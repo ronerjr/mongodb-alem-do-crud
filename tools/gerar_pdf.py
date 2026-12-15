@@ -18,23 +18,9 @@ from pathlib import Path
 
 import markdown
 
-RAIZ = Path(__file__).resolve().parents[1]
-CAPITULOS = RAIZ / "capitulos"
-COMPLEMENTOS = RAIZ / "complementos"
-SAIDA_PDF = RAIZ / "docs" / "MongoDB_Alem_do_CRUD.pdf"
+from livro import ANTES, CAPITULOS, COMPLEMENTOS, FINAIS, RAIZ, ler, separar_parte  # noqa: E402
 
-# Ordem dos complementos no livro. "Antes de começar" fica depois do sumário;
-# o restante vem ao final, na ordem listada.
-ANTES = ["mapa-de-leitura.md"]
-FINAIS = [
-    "checklist-final.md",
-    "apendice-a-certificacoes-e-trilhas.md",
-    "apendice-b-referencias-rapidas.md",
-    "apendice-c-templates.md",
-    "glossario.md",
-    "indice-remissivo.md",
-    "referencias.md",
-]
+SAIDA_PDF = RAIZ / "docs" / "MongoDB_Alem_do_CRUD.pdf"
 
 CSS = """
 @page {
@@ -338,23 +324,6 @@ hr { border: none; border-top: 1px solid var(--linha); margin: 1.6em 0; }
 /* links viram texto no PDF, sem cor de navegação */
 .complemento a, .capitulo a { color: inherit; }
 """
-
-
-def ler(arquivo: Path) -> str:
-    """Lê o Markdown e remove comentários HTML (notas de revisão)."""
-    texto = arquivo.read_text(encoding="utf-8")
-    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
-    # Links para arquivos do repositório não funcionam no PDF: mantém só o texto.
-    texto = re.sub(r"\[([^\]]+)\]\((?!https?://|#)[^)]+\)", r"\1", texto)
-    return texto
-
-
-def separar_parte(texto: str):
-    """Tira a linha '# PARTE N — ...' do início do arquivo, se houver."""
-    m = re.search(r"^# (PARTE \d+ — .+)$", texto, flags=re.M)
-    if not m:
-        return None, texto
-    return m.group(1), texto[: m.start()] + texto[m.end():]
 
 
 def para_html(texto: str) -> str:

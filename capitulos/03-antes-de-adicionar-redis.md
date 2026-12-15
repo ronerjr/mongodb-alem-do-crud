@@ -71,6 +71,12 @@ O ponto mais importante está na última consulta. O TTL do MongoDB não remove 
 
 > **Caso contínuo — Aurora Marketplace.** No MVP, a Aurora usa uma coleção com TTL para o cache de catálogo. Na Tração, o cache passa a competir com pedidos pelo mesmo cluster, e o time mede a pressão: latência de leitura do catálogo sobe nos picos de campanha. A decisão de migrar para Redis só acontece depois de medir, e só para a parte do catálogo que é realmente quente.
 
+### Armadilhas
+
+- **Leitura sem filtro de validade.** Ler o cache só pelo `_id` devolve dado vencido enquanto o TTL ainda não removeu o documento. O filtro por `expiraEm` no exemplo acima é obrigatório.
+- **Expiração em massa.** Se muitas chaves foram gravadas no mesmo instante com a mesma validade, todas expiram juntas, e a origem recebe a carga inteira de uma vez. Espalhe a validade com uma pequena variação aleatória.
+- **Cache sem dono.** Sem uma regra clara de invalidação, o cache vira uma segunda fonte da verdade, que é exatamente o problema descrito no erro comum.
+
 ### Para salvar
 
 **"Cache é uma decisão de latência e de operação. Antes de criar um segundo sistema de dados, prove que o primeiro não resolve."**
