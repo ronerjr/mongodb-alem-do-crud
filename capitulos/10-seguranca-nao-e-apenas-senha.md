@@ -35,6 +35,8 @@ Habilitar autenticação, criar um usuário administrador e considerar o assunto
 A aplicação de pedidos precisa ler e escrever apenas no banco da loja. Um usuário com `readWrite` restrito a esse banco cumpre a função sem acesso administrativo.
 
 ```javascript
+// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
+const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
 db.getSiblingDB("admin").createUser({
   user: "app-pedidos",
   pwd: passwordFromSecretManager, // vem do cofre de segredos, nunca do código

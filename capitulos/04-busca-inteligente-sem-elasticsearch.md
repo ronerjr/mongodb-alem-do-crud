@@ -67,6 +67,7 @@ Dois detalhes que costumam surpreender. Primeiro, uma coleção aceita apenas um
 Quando a busca precisa tolerar erros de digitação, o caminho é o Atlas Search, usando um estágio `$search` no pipeline de agregação. A definição do índice fica no Atlas, não no `mongosh`.
 
 ```javascript
+// Requer MongoDB Search: no Atlas, ou na imagem local mongodb-atlas-local.
 db.produtos.aggregate([
   {
     $search: {

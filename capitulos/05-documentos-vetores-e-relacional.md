@@ -39,6 +39,9 @@ Assumir que, porque o banco suporta vetores, agregação e transações, ele dev
 No Atlas, o estágio `$vectorSearch` procura documentos parecidos com um vetor de consulta. Os campos usados no filtro precisam estar declarados no índice vetorial, senão o filtro não é aplicado de forma eficiente.
 
 ```javascript
+// Requer busca vetorial: no Atlas, ou na imagem local mongodb-atlas-local.
+// vetor de exemplo; um embedding real tem centenas de dimensões
+const queryVector = [0.12, -0.03, 0.91]
 // Pipeline de busca semântica: o filtro por tenant reduz o espaço antes da comparação vetorial
 db.produtos.aggregate([
   {

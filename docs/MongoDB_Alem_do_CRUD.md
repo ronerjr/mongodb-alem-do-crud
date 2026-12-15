@@ -217,6 +217,8 @@ Repare que o pedido não consulta o produto para mostrar o preço pago. Isso é 
 Um anti-padrão comum é guardar todo o histórico de status dentro do pedido. Funciona nos testes e quebra em produção.
 
 ```javascript
+// id de exemplo de um pedido já existente
+const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70001")
 // Anti-padrão: array sem limite, cresce a cada evento
 db.pedidos.updateOne(
   { _id: pedidoId },
@@ -394,6 +396,7 @@ Dois detalhes que costumam surpreender. Primeiro, uma coleção aceita apenas um
 Quando a busca precisa tolerar erros de digitação, o caminho é o Atlas Search, usando um estágio `$search` no pipeline de agregação. A definição do índice fica no Atlas, não no `mongosh`.
 
 ```javascript
+// Requer MongoDB Search: no Atlas, ou na imagem local mongodb-atlas-local.
 db.produtos.aggregate([
   {
     $search: {
@@ -474,6 +477,9 @@ Assumir que, porque o banco suporta vetores, agregação e transações, ele dev
 No Atlas, o estágio `$vectorSearch` procura documentos parecidos com um vetor de consulta. Os campos usados no filtro precisam estar declarados no índice vetorial, senão o filtro não é aplicado de forma eficiente.
 
 ```javascript
+// Requer busca vetorial: no Atlas, ou na imagem local mongodb-atlas-local.
+// vetor de exemplo; um embedding real tem centenas de dimensões
+const queryVector = [0.12, -0.03, 0.91]
 // Pipeline de busca semântica: o filtro por tenant reduz o espaço antes da comparação vetorial
 db.produtos.aggregate([
   {
@@ -836,6 +842,9 @@ O `metaField` guarda o que identifica a série, e o `timeField` é o eixo do tem
 Um painel que mostra vendas por dia não precisa percorrer todos os pedidos a cada carregamento. Um job diário calcula o resumo e grava em uma coleção própria.
 
 ```javascript
+// janela de exemplo: o dia anterior até hoje
+const hoje = new Date()
+const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
 db.pedidos.aggregate([
   {
     $match: {
@@ -945,6 +954,8 @@ Transação não substitui modelagem. Se o invariante cabe em um documento, mode
 O driver oficial oferece `withTransaction`, que repete o bloco quando há conflito transitório. O bloco precisa ser idempotente, porque pode executar mais de uma vez.
 
 ```javascript
+// estoque de exemplo para o produto, no banco da loja (cria se não existir)
+db.getSiblingDB("aurora").produtos.updateOne({ _id: "prod-123" }, { $set: { estoque: 5 } }, { upsert: true })
 const sessao = db.getMongo().startSession()
 
 sessao.withTransaction(() => {
@@ -976,6 +987,9 @@ Repare que a condição `estoque: { $gte: 2 }` está no próprio filtro. A verif
 Para muitos casos, não é preciso transação. Um campo de versão no documento impede que uma escrita atrasada sobrescreva outra mais recente.
 
 ```javascript
+// pedido de exemplo, com versão inicial (cria se não existir)
+const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70003")
+db.pedidos.updateOne({ _id: pedidoId }, { $setOnInsert: { status: "pago", versao: 1 } }, { upsert: true })
 // Leitura guarda a versão atual
 const pedido = db.pedidos.findOne({ _id: pedidoId })
 
@@ -1044,6 +1058,8 @@ Habilitar autenticação, criar um usuário administrador e considerar o assunto
 A aplicação de pedidos precisa ler e escrever apenas no banco da loja. Um usuário com `readWrite` restrito a esse banco cumpre a função sem acesso administrativo.
 
 ```javascript
+// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
+const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
 db.getSiblingDB("admin").createUser({
   user: "app-pedidos",
   pwd: passwordFromSecretManager, // vem do cofre de segredos, nunca do código
@@ -1224,6 +1240,7 @@ Os drivers mantêm um pool por processo. O limite máximo precisa caber no total
 
 ```javascript
 // Node.js (driver oficial)
+const { MongoClient } = require("mongodb")
 const cliente = new MongoClient(uri, {
   maxPoolSize: 20,          // máximo por instância
   minPoolSize: 2,           // mantém algumas conexões quentes
@@ -1328,6 +1345,12 @@ Adotar um recurso porque ele é novo ou porque apareceu em uma palestra, sem um 
 Um consumidor que reage a mudanças de pedidos precisa guardar o token de retomada, para continuar de onde parou depois de uma queda. Sem isso, reinícios geram lacunas.
 
 ```javascript
+// stubs de exemplo: `processar` e `guardarToken` são do seu sistema,
+// e `tokenGuardado` vem do armazenamento onde o token foi salvo
+const processar = (evento) => print(`processado: ${evento.operationType}`)
+const guardarToken = (token) => {}
+const tokenGuardado = null
+
 const fluxo = db.pedidos.watch(
   [
     { $match: { operationType: { $in: ["insert", "update"] } } }
@@ -1495,6 +1518,8 @@ No MongoDB, há um meio-termo: bancos lógicos separados dentro do mesmo cluster
 ### Exemplo em código — isolamento por usuário e banco
 
 ```javascript
+// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
+const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
 const admin = db.getSiblingDB("admin")
 admin.createUser({
   user: "svc-pagamentos",
@@ -1966,6 +1991,8 @@ A tarefa registrada no banco é o que permite reprocessar caso o envio falhe. Se
 Para operações que levam tempo, devolva um identificador e permita consulta de estado. O usuário sabe que a requisição foi aceita, mesmo sem resultado final.
 
 ```javascript
+// id de exemplo de uma operação já aceita
+const operacaoId = ObjectId("6650a1f0c3d2e4b5a6f70004")
 // Resposta imediata ao cliente, dentro do handler da requisição
 function responderAceite(operacao) {
   return { operacaoId: operacao._id, status: "processando" }
@@ -2043,6 +2070,9 @@ A partir do MongoDB 5.0, o `writeConcern` implícito, quando nada é especificad
 ### Exemplo em código — saldo com leitura e escrita fortes
 
 ```javascript
+// conta e valor de exemplo
+const contaId = "conta-1"
+const valor = 100
 // Leitura do saldo no primário, com confirmação da maioria
 const saldo = db.contas.find({ _id: contaId })
   .readPref("primary")
@@ -2138,9 +2168,10 @@ Uma chave baseada apenas em data cria um fragmento quente, porque todas as escri
 
 ```javascript
 // Ruim para escrita contínua: todas as inserções de hoje vão para o mesmo intervalo
-sh.shardCollection("aurora.pedidos", { criadoEm: 1 })
+sh.shardCollection("aurora.pedidosPorData", { criadoEm: 1 })
 
 // Melhor para este padrão: tenant primeiro, depois data
+// (cada coleção é fragmentada uma vez; aqui os dois exemplos usam nomes diferentes)
 sh.shardCollection("aurora.pedidos", { tenantId: 1, criadoEm: 1 })
 ```
 
@@ -2151,6 +2182,9 @@ A chave composta ajuda as consultas do lojista, que incluem `tenantId`. Uma cons
 Um relatório mensal de receita por categoria roda contra uma cópia dos dados, em horário de baixa carga, e grava o resultado em uma coleção pequena. O checkout não sente o custo.
 
 ```javascript
+// mês corrente, como exemplo
+const inicioDoMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+const inicioDoProximoMes = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1)
 db.pedidos.aggregate([
   { $match: { criadoEm: { $gte: inicioDoMes, $lt: inicioDoProximoMes }, status: "entregue" } },
   { $group: { _id: "$categoria", receita: { $sum: "$total" } } },
@@ -2223,6 +2257,7 @@ Note que as duas opções são eventualmente consistentes com o dado de origem. 
 Uma busca de produtos com facetas por tamanho, filtrada por tenant. A definição do índice fica no Atlas, e a consulta usa o estágio `$searchMeta` para as contagens de faceta.
 
 ```javascript
+// Requer MongoDB Search: no Atlas, ou na imagem local mongodb-atlas-local.
 // Documentos da busca, com tolerância a erro de digitação
 db.produtos.aggregate([
   {
@@ -2460,11 +2495,11 @@ Se você precisa de sequência, guarde o número como campo, não como `_id`, e 
 
 ```javascript
 // ObjectId gerado pelo banco
-db.pedidos.insertOne({ tenantId: "loja-42", total: NumberDecimal("159.80") })
+await db.collection("pedidos").insertOne({ tenantId: "loja-42", total: NumberDecimal("159.80") })
 
 // UUID binário (subtipo 4) gerado pela aplicação
 const { UUID } = require("bson")
-db.pedidos.insertOne({ _id: new UUID(), tenantId: "loja-42", total: NumberDecimal("159.80") })
+await db.collection("pedidos").insertOne({ _id: new UUID(), tenantId: "loja-42", total: NumberDecimal("159.80") })
 ```
 
 Misturar tipos de ID na mesma coleção é um erro de consulta esperando para acontecer. Uma consulta por `_id` com string onde o tipo é binário não retorna nada e não dá erro. Defina o tipo por coleção e valide no schema.
@@ -2855,6 +2890,9 @@ Gravar uma métrica por requisição tem custo de escrita. Em volume alto, agreg
 ### Exemplo em código — percentil de uma janela
 
 ```javascript
+// janela de exemplo: o dia anterior até hoje
+const hoje = new Date()
+const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
 db.metricas.aggregate([
   { $match: { operacao: "painel-lojista", em: { $gte: ontem } } },
   { $group: { _id: null, p95: { $percentile: { input: "$duracaoMs", p: [0.95], method: "approximate" } } } }
@@ -2919,6 +2957,7 @@ O Atlas exige TLS e autenticação. A string de conexão contém o usuário, por
 
 ```javascript
 const uri = process.env.MONGODB_URI // vem do cofre de segredos
+const { MongoClient } = require("mongodb")
 const cliente = new MongoClient(uri, {
   tls: true,
   maxPoolSize: 20,
@@ -3291,9 +3330,8 @@ O template está em templates/adr-template.md.
 Toda mudança de dados precisa de um critério de volta atrás definido antes. Um exemplo simples é uma flag que controla qual caminho de leitura é usado, com métrica de comparação.
 
 ```javascript
-const usarNovoIndice = await flags.get("pedidos-novo-indice", { padrao: false })
-
 async function listarPedidos(tenantId) {
+  const usarNovoIndice = await flags.get("pedidos-novo-indice", { padrao: false })
   if (usarNovoIndice) {
     // caminho novo: força o índice composto que está em teste
     return db.pedidos.find({ tenantId, status: "pago" })

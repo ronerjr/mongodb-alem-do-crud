@@ -40,6 +40,7 @@ O Atlas exige TLS e autenticação. A string de conexão contém o usuário, por
 
 ```javascript
 const uri = process.env.MONGODB_URI // vem do cofre de segredos
+const { MongoClient } = require("mongodb")
 const cliente = new MongoClient(uri, {
   tls: true,
   maxPoolSize: 20,

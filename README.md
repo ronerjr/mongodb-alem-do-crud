@@ -133,6 +133,15 @@ python3 tools/verificar.py
 
 O script confere os links, a sintaxe dos blocos JavaScript e dos scripts dos labs, os arquivos do Docker Compose, e se o livro em Markdown, o PDF e o `llms.txt` estão em dia com os capítulos. Com `--labs`, ele também sobe o cluster e roda o lab-01 como teste de fumaça.
 
+Para executar os testes de verdade, com Docker em funcionamento:
+
+```bash
+python3 tools/testar_labs.py              # roda os comandos de cada lab, na ordem do README
+python3 tools/testar_exemplos.py          # roda os blocos de código dos capítulos e complementos
+```
+
+O `testar_exemplos.py` sobe sozinho os clusters e as imagens que cada exemplo precisa. Os exemplos de busca usam a imagem `mongodb/mongodb-atlas-local:9.0.9`, que traz o serviço de busca do Atlas para rodar localmente. Os relatórios ficam em `labs-resultados/`, fora do Git.
+
 ---
 
 ## 📋 Templates Práticos

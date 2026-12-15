@@ -46,6 +46,7 @@ Note que as duas opções são eventualmente consistentes com o dado de origem. 
 Uma busca de produtos com facetas por tamanho, filtrada por tenant. A definição do índice fica no Atlas, e a consulta usa o estágio `$searchMeta` para as contagens de faceta.
 
 ```javascript
+// Requer MongoDB Search: no Atlas, ou na imagem local mongodb-atlas-local.
 // Documentos da busca, com tolerância a erro de digitação
 db.produtos.aggregate([
   {

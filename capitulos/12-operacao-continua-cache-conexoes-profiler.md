@@ -39,6 +39,7 @@ Os drivers mantêm um pool por processo. O limite máximo precisa caber no total
 
 ```javascript
 // Node.js (driver oficial)
+const { MongoClient } = require("mongodb")
 const cliente = new MongoClient(uri, {
   maxPoolSize: 20,          // máximo por instância
   minPoolSize: 2,           // mantém algumas conexões quentes

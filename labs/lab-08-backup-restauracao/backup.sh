@@ -25,8 +25,8 @@ docker run --rm --network aurora-labs --user "$(id -u):$(id -g)" \
   --nsInclude 'aurora_lab08.*' --nsFrom 'aurora_lab08.*' --nsTo 'aurora_restore.*' --dryRun --verbose 2>&1 | tail -3
 
 echo "--- 4. restauração real para aurora_restore (ambiente de teste)"
-mongosh_drop() { "${RUN}" "${HERE}/scripts/limpar.js"; }
-mongosh_drop
+# Remove só o destino da restauração; a origem precisa existir para a conferência.
+"${RUN}" "${HERE}/scripts/limpar-restauracao.js"
 time docker run --rm --network aurora-labs --user "$(id -u):$(id -g)" \
   -v "${OUT}:/backup" "${IMAGE}" \
   mongorestore --uri "${URI}" --gzip --archive=/backup/dump.gz \

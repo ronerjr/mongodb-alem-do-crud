@@ -40,6 +40,8 @@ No MongoDB, há um meio-termo: bancos lógicos separados dentro do mesmo cluster
 ### Exemplo em código — isolamento por usuário e banco
 
 ```javascript
+// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
+const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
 const admin = db.getSiblingDB("admin")
 admin.createUser({
   user: "svc-pagamentos",

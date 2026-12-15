@@ -38,6 +38,8 @@ Transação não substitui modelagem. Se o invariante cabe em um documento, mode
 O driver oficial oferece `withTransaction`, que repete o bloco quando há conflito transitório. O bloco precisa ser idempotente, porque pode executar mais de uma vez.
 
 ```javascript
+// estoque de exemplo para o produto, no banco da loja (cria se não existir)
+db.getSiblingDB("aurora").produtos.updateOne({ _id: "prod-123" }, { $set: { estoque: 5 } }, { upsert: true })
 const sessao = db.getMongo().startSession()
 
 sessao.withTransaction(() => {
@@ -69,6 +71,9 @@ Repare que a condição `estoque: { $gte: 2 }` está no próprio filtro. A verif
 Para muitos casos, não é preciso transação. Um campo de versão no documento impede que uma escrita atrasada sobrescreva outra mais recente.
 
 ```javascript
+// pedido de exemplo, com versão inicial (cria se não existir)
+const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70003")
+db.pedidos.updateOne({ _id: pedidoId }, { $setOnInsert: { status: "pago", versao: 1 } }, { upsert: true })
 // Leitura guarda a versão atual
 const pedido = db.pedidos.findOne({ _id: pedidoId })
 

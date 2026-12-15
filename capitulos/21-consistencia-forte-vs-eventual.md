@@ -52,6 +52,9 @@ A partir do MongoDB 5.0, o `writeConcern` implícito, quando nada é especificad
 ### Exemplo em código — saldo com leitura e escrita fortes
 
 ```javascript
+// conta e valor de exemplo
+const contaId = "conta-1"
+const valor = 100
 // Leitura do saldo no primário, com confirmação da maioria
 const saldo = db.contas.find({ _id: contaId })
   .readPref("primary")

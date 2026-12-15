@@ -75,6 +75,8 @@ Repare que o pedido não consulta o produto para mostrar o preço pago. Isso é 
 Um anti-padrão comum é guardar todo o histórico de status dentro do pedido. Funciona nos testes e quebra em produção.
 
 ```javascript
+// id de exemplo de um pedido já existente
+const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70001")
 // Anti-padrão: array sem limite, cresce a cada evento
 db.pedidos.updateOne(
   { _id: pedidoId },

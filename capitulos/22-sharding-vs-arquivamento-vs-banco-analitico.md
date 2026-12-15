@@ -47,9 +47,10 @@ Uma chave baseada apenas em data cria um fragmento quente, porque todas as escri
 
 ```javascript
 // Ruim para escrita contínua: todas as inserções de hoje vão para o mesmo intervalo
-sh.shardCollection("aurora.pedidos", { criadoEm: 1 })
+sh.shardCollection("aurora.pedidosPorData", { criadoEm: 1 })
 
 // Melhor para este padrão: tenant primeiro, depois data
+// (cada coleção é fragmentada uma vez; aqui os dois exemplos usam nomes diferentes)
 sh.shardCollection("aurora.pedidos", { tenantId: 1, criadoEm: 1 })
 ```
 
@@ -60,6 +61,9 @@ A chave composta ajuda as consultas do lojista, que incluem `tenantId`. Uma cons
 Um relatório mensal de receita por categoria roda contra uma cópia dos dados, em horário de baixa carga, e grava o resultado em uma coleção pequena. O checkout não sente o custo.
 
 ```javascript
+// mês corrente, como exemplo
+const inicioDoMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+const inicioDoProximoMes = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1)
 db.pedidos.aggregate([
   { $match: { criadoEm: { $gte: inicioDoMes, $lt: inicioDoProximoMes }, status: "entregue" } },
   { $group: { _id: "$categoria", receita: { $sum: "$total" } } },

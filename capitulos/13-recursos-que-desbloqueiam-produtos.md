@@ -38,6 +38,12 @@ Adotar um recurso porque ele é novo ou porque apareceu em uma palestra, sem um 
 Um consumidor que reage a mudanças de pedidos precisa guardar o token de retomada, para continuar de onde parou depois de uma queda. Sem isso, reinícios geram lacunas.
 
 ```javascript
+// stubs de exemplo: `processar` e `guardarToken` são do seu sistema,
+// e `tokenGuardado` vem do armazenamento onde o token foi salvo
+const processar = (evento) => print(`processado: ${evento.operationType}`)
+const guardarToken = (token) => {}
+const tokenGuardado = null
+
 const fluxo = db.pedidos.watch(
   [
     { $match: { operationType: { $in: ["insert", "update"] } } }

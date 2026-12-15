@@ -47,11 +47,11 @@ Se você precisa de sequência, guarde o número como campo, não como `_id`, e 
 
 ```javascript
 // ObjectId gerado pelo banco
-db.pedidos.insertOne({ tenantId: "loja-42", total: NumberDecimal("159.80") })
+await db.collection("pedidos").insertOne({ tenantId: "loja-42", total: NumberDecimal("159.80") })
 
 // UUID binário (subtipo 4) gerado pela aplicação
 const { UUID } = require("bson")
-db.pedidos.insertOne({ _id: new UUID(), tenantId: "loja-42", total: NumberDecimal("159.80") })
+await db.collection("pedidos").insertOne({ _id: new UUID(), tenantId: "loja-42", total: NumberDecimal("159.80") })
 ```
 
 Misturar tipos de ID na mesma coleção é um erro de consulta esperando para acontecer. Uma consulta por `_id` com string onde o tipo é binário não retorna nada e não dá erro. Defina o tipo por coleção e valide no schema.

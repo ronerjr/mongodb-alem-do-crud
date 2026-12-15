@@ -60,6 +60,9 @@ O `metaField` guarda o que identifica a série, e o `timeField` é o eixo do tem
 Um painel que mostra vendas por dia não precisa percorrer todos os pedidos a cada carregamento. Um job diário calcula o resumo e grava em uma coleção própria.
 
 ```javascript
+// janela de exemplo: o dia anterior até hoje
+const hoje = new Date()
+const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
 db.pedidos.aggregate([
   {
     $match: {

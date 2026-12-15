@@ -49,9 +49,8 @@ O template está em [templates/adr-template.md](../templates/adr-template.md).
 Toda mudança de dados precisa de um critério de volta atrás definido antes. Um exemplo simples é uma flag que controla qual caminho de leitura é usado, com métrica de comparação.
 
 ```javascript
-const usarNovoIndice = await flags.get("pedidos-novo-indice", { padrao: false })
-
 async function listarPedidos(tenantId) {
+  const usarNovoIndice = await flags.get("pedidos-novo-indice", { padrao: false })
   if (usarNovoIndice) {
     // caminho novo: força o índice composto que está em teste
     return db.pedidos.find({ tenantId, status: "pago" })
