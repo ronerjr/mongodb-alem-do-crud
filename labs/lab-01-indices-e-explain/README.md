@@ -48,18 +48,18 @@ labs/_infra/run.sh labs/lab-01-indices-e-explain/scripts/explain.js
 
 ### Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 MongoDB 9.0.8, um replica set de três nós, cache de 0,5 GB por nó, 16 vCPUs. Os números absolutos variam com a máquina; compare a ordem de grandeza e o tipo de estágio.
 
 | Cenário | Plano | Docs examinados | Chaves lidas | Tempo |
 |---------|-------|-----------------|--------------|-------|
-| A | `SORT > COLLSCAN` | 1.000.000 | 0 | 362 ms |
-| B | `LIMIT > FETCH > IXSCAN` | 20 | 20 | 0 ms |
-| C | `FETCH > SORT > IXSCAN` | 20 | 5.050 | 4 ms |
+| A | `SORT > COLLSCAN` | 1.000.000 | 0 | 456 ms |
+| B | `LIMIT > FETCH > IXSCAN` | 20 | 20 | 1 ms |
+| C | `FETCH > SORT > IXSCAN` | 20 | 4.964 | 6 ms |
 | D | `LIMIT > FETCH > IXSCAN` | 20 | 20 | 1 ms |
 
-No cenário C, o servidor não examina mais documentos, mas lê 5.050 entradas de índice e ordena em memória. Esse é o custo que o plano esconde.
+No cenário C, o servidor não examina mais documentos, mas lê 4.964 entradas de índice e ordena em memória. Esse é o custo que o plano esconde.
 
 ## Perguntas para discutir
 

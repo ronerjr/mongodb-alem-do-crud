@@ -14,16 +14,16 @@ labs/_infra/run.sh labs/lab-07-consistencia/scripts/consistencia.js
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 | Medição | Resultado |
 |---------|-----------|
-| Escrita com `w:1` | 1,34 ms por escrita |
-| Escrita com `w:majority` | 1,88 ms por escrita |
-| Leitura em secundário após escrita `w:1` com `readConcern: local` | 8 de 200 não encontrados |
+| Escrita com `w:1` | 1,17 ms por escrita |
+| Escrita com `w:majority` | 2,50 ms por escrita |
+| Leitura em secundário após escrita `w:1` com `readConcern: local` | 7 de 200 não encontrados |
 | Leitura em secundário após escrita `w:majority` com `readConcern: majority` | 0 de 200 não encontrados |
-| Troca de primário (`replSetStepDown` de 10 s) | primário mudou de mongo1 para mongo2 |
-| Primeira escrita bem-sucedida após a renúncia | 10,8 s |
+| Troca de primário (`replSetStepDown` de 10 s) | primário continuou em mongo2 depois da renúncia nesta execução |
+| Primeira escrita bem-sucedida após a renúncia | 10,5 s |
 
 ## O que observar
 

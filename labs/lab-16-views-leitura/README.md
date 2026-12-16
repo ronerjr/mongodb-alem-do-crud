@@ -16,26 +16,24 @@ O script cria 100 mil pedidos em 50 lojas, monta as três formas e mede. Leva ce
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está na seção Repetição, no commit `91cd0e9`.
-
-MongoDB 9.0.8 (replica set de três nós), 100.000 pedidos, 50 lojas.
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`. 100.000 pedidos, 50 lojas.
 
 **Leitura do painel de uma loja, 300 leituras (ms):**
 
 | Forma | p50 | p95 |
 |-------|-----|-----|
-| View comum | 3,34 | 6,84 |
-| View materializada | 0,41 | 0,59 |
-| Coleção por evento | 0,33 | 0,46 |
+| View comum | 3,64 | 8,52 |
+| View materializada | 0,56 | 0,78 |
+| Coleção por evento | 0,49 | 0,61 |
 
-O job da view materializada levou 52 ms para processar 100 mil pedidos.
+O job da view materializada levou 66 ms para processar 100 mil pedidos.
 
 **Custo de escrita, 2.000 pedidos com `insertOne`:**
 
 | Operação | Tempo |
 |----------|-------|
-| Só o pedido | 2.245 ms |
-| Pedido mais atualização do painel por evento | 4.297 ms |
+| Só o pedido | 3.270 ms |
+| Pedido mais atualização do painel por evento | 6.798 ms |
 
 **Defasagem logo após 500 pedidos novos para uma loja:**
 
@@ -46,20 +44,9 @@ O job da view materializada levou 52 ms para processar 100 mil pedidos.
 | View materializada, antes do job | 1.500 |
 | View materializada, depois do job | 2.080 |
 
-### Repetição
+A diferença de 40 na coleção por evento vem dos pedidos da mesma loja gravados pelo teste de custo sem passar pelo caminho do evento. É o risco dessa forma: uma escrita que esquece de atualizar o painel deixa a leitura errada, sem erro visível.
 
-Uma segunda execução, com o mesmo comando, manteve a ordem entre as formas:
-
-| Forma | p50 | p95 |
-|-------|-----|-----|
-| View comum | 2,25 | 3,28 |
-| View materializada | 0,40 | 0,51 |
-| Coleção por evento | 0,30 | 0,39 |
-
-Job da view materializada: 52 ms. Escrita com `insertOne`: 2.012 ms sem evento e 3.928 ms com atualização do painel. A defasagem se repetiu igual: 2.080 reais, 2.040 na coleção por evento, 1.500 na view materializada antes do job e 2.080 depois. Os valores absolutos de latência variaram entre execuções, mas a ordem entre as formas e a defasagem não mudaram.
-
-A diferença de 40 na coleção por evento vem dos 40 pedidos da mesma loja que o teste de custo gravou sem passar pelo caminho do evento. É exatamente o risco dessa forma: uma escrita que esquece de atualizar o painel deixa a leitura errada, sem erro visível.
-
+Os valores absolutos de latência variam de uma execução para outra (a view comum ficou em 3,34 ms de p50 na primeira execução e em 3,64 ms nesta). A ordem entre as formas e a defasagem se repetiram.
 ## O que observar
 
 - **View comum lê como uma agregação.** Cada leitura percorre os pedidos. Ela não guarda nada, então não acelera a leitura.

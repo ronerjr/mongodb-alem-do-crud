@@ -40,7 +40,7 @@ Os três modos:
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está no trecho Repetição, no commit `91cd0e9`.
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` único. Chunk de 1 MB.
 

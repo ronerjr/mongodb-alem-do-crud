@@ -18,44 +18,25 @@ Para repetir a medição sem recriar os dados, use `SEED=nao`.
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data da primeira execução não ficou registrada; a segunda execução, em 2026-12-09, está na seção Repetição, no commit `91cd0e9`.
-
-MongoDB 9.0.8 (replica set de três nós), 3.000 requisições.
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`. Três mil requisições, com o mesmo comando.
 
 | Métrica (todas as requisições) | ms |
 |-------------------------------|----|
-| Média | 3,2 |
+| Média | 4,1 |
 | p50 | 2 |
-| p95 | 30 |
-| p99 | 35 |
+| p95 | 37 |
+| p99 | 42 |
 
 | Tipo de loja | Requisições | Média | p95 |
 |--------------|-------------|-------|-----|
-| Loja pequena | 2.849 | 1,6 ms | 3 ms |
-| Loja grande | 151 | 33,7 ms | 41 ms |
+| Loja pequena | 2.839 | 2,1 ms | 3 ms |
+| Loja grande | 161 | 39,8 ms | 44 ms |
 
-Das 3.000 requisições, 151 passaram de três vezes a mediana, e todas eram da loja grande.
+Das 3.000 requisições, 161 passaram de três vezes a mediana, e todas eram da loja grande.
 
-### Repetição
+### Variação entre execuções
 
-Uma segunda execução, com o comando padrão (que recria os 300 mil pedidos), deu:
-
-| Métrica (todas as requisições) | ms |
-|-------------------------------|----|
-| Média | 2,7 |
-| p50 | 1 |
-| p95 | 3 |
-| p99 | 32 |
-
-| Tipo de loja | Requisições | Média | p95 |
-|--------------|-------------|-------|-----|
-| Loja pequena | 2.856 | 1,2 ms | 2 ms |
-| Loja grande | 144 | 31,5 ms | 33 ms |
-
-Nesta repetição, 144 requisições passaram de três vezes a mediana, todas da loja grande. A loja grande foi 4,8% das requisições, abaixo dos 5% da primeira execução.
-
-**Ponto de atenção:** a fatia da loja grande fica perto de 5% das requisições, que é exatamente o limite do p95. Por isso o p95 de todas as requisições saltou de 30 ms (primeira execução) para 3 ms (repetição): na segunda, o p95 caiu na faixa das lojas pequenas. O p99 e a comparação por tipo de loja são estáveis entre as duas execuções. Para comparar percentis entre execuções, aumente a proporção de requisições na loja grande ou meça por tipo de loja.
-
+Em três execuções com o mesmo comando, o p95 de todas as requisições ficou em 30, 3 e 37 ms. A loja grande responde por cerca de 5% das requisições, exatamente o limite do p95. Quando ela fica um pouco acima de 5%, o p95 cai na faixa da loja grande; quando fica abaixo, cai na faixa das lojas pequenas. Por isso o p95 de todas as requisições é instável neste cenário. O p99 ficou entre 32 e 42 ms, e a comparação por tipo de loja se mantém. Para comparar execuções, leia o p95 por tipo de loja ou aumente a fatia da loja grande.
 ## O que observar
 
 - **A média fica perto da experiência típica.** Ela é dominada pelas lojas pequenas, que são maioria. A loja grande aparece pouco, mas pesa no p99.

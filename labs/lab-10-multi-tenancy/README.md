@@ -20,14 +20,14 @@ N_BANCOS=100 labs/_infra/run.sh labs/lab-10-multi-tenancy/scripts/tenancy.js
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 | Medição | Resultado |
 |---------|-----------|
 | Consulta sem filtro de tenant | 3.000 pedidos de 30 lojas diferentes |
 | Repositório para `loja-7` | 100 pedidos, 1 loja |
 | Repositório sem tenant | recusa a consulta |
-| 40 bancos de tenant, criados com índice | 961 ms |
+| 40 bancos de tenant, criados com índice | 1.500 ms |
 
 ## O que observar
 

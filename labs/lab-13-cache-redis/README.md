@@ -21,7 +21,7 @@ O script sobe o Redis, instala as dependências num container Node.js e roda o b
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `bd117b9` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 MongoDB 9.0.8 (replica set de três nós), Redis 7, Node.js 22, um processo cliente. Catálogo de 1.000 produtos.
 
@@ -29,19 +29,19 @@ MongoDB 9.0.8 (replica set de três nós), Redis 7, Node.js 22, um processo clie
 
 | Cenário | p50 | p95 | p99 |
 |---------|-----|-----|-----|
-| MongoDB sem cache (catálogo) | 0,244 | 0,406 | 0,699 |
-| Cache TTL no MongoDB | 0,235 | 0,388 | 0,583 |
-| Redis | 0,082 | 0,143 | 0,259 |
+| MongoDB sem cache (catálogo) | 0,443 | 0,661 | 1,133 |
+| Cache TTL no MongoDB | 0,448 | 0,680 | 1,094 |
+| Redis | 0,151 | 0,238 | 0,425 |
 | Cache local (Map) | 0,000 | 0,001 | 0,001 |
 
 **Throughput com 50 clientes em paralelo, 200 leituras cada:**
 
 | Cenário | Leituras/s |
 |---------|-----------|
-| MongoDB sem cache (catálogo) | 3.540 |
-| Redis | 85.470 |
+| MongoDB sem cache (catálogo) | 3.477 |
+| Redis | 102.041 |
 
-**Precisão da expiração no Redis:** uma chave com `PX 1000` sumiu após 1.009 ms.
+**Precisão da expiração no Redis:** uma chave com `PX 1000` sumiu após 1.008 ms.
 
 ## O que observar
 

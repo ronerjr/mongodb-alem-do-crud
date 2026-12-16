@@ -16,16 +16,16 @@ O script cria 200 mil produtos em 100 lojas.
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `8be3b25` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 | Consulta | Tempo | Resultados |
 |----------|-------|------------|
-| `regex /camiseta/i` sem índice | 178 ms | 20.000 |
-| `regex /^camiseta/` com índice em `nome` | 93 ms | 20.000 |
-| `$text` com `tenantId` (índice composto, `limit(20)` na consulta) | 22 ms | 20 |
+| `regex /camiseta/i` sem índice | 267 ms | 20.000 |
+| `regex /^camiseta/` com índice em `nome` | 110 ms | 20.000 |
+| `$text` com `tenantId` (índice composto, `limit(20)` na consulta) | 21 ms | 20 |
 | `$text` sem `tenantId` | erro | — |
-| `$text` com "camisera" (erro de digitação) | 1 ms | 0 |
-| regex `/camisera/i` | 130 ms | 0 |
+| `$text` com "camisera" (erro de digitação) | 2 ms | 0 |
+| regex `/camisera/i` | 186 ms | 0 |
 
 ## O que observar
 

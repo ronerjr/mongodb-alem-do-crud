@@ -21,7 +21,7 @@ O roteiro é este:
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 - Execução 1: 120 eventos processados.
 - Execução 2: retomou do token e processou 180 eventos.

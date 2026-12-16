@@ -19,14 +19,14 @@ O script zera o contador, roda 4 processos em paralelo, cada um somando 300 veze
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8. A data exata da execução não ficou registrada; último commit deste arquivo: `459420f` (2026-12-08).
+Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
 
 | Modo | Valor final | Conflitos de versão | Tempo (ms) |
 |------|-------------|---------------------|-----------|
-| `lost` (ler, calcular, escrever) | 352 de 1.200 | não se aplica | 946 |
-| `inc` (`$inc`) | 1.200 | não se aplica | 758 |
-| `versao` (condição por versão + nova tentativa) | 1.200 | 791 | 2.882 |
-| `tx` (transação com `withTransaction`) | 1.200 | não se aplica | 3.075 |
+| `lost` (ler, calcular, escrever) | 324 de 1.200 | não se aplica | 1.386 |
+| `inc` (`$inc`) | 1.200 | não se aplica | 1.207 |
+| `versao` (condição por versão + nova tentativa) | 1.200 | 759 (714 a 799) | 4.535 |
+| `tx` (transação com `withTransaction`) | 1.200 | não se aplica | 4.830 |
 
 ## O que observar
 
