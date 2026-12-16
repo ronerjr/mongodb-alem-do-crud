@@ -19,7 +19,7 @@ labs/lab-14-outbox-broker/rodar.sh
 
 O script roda seis fases em sequência. Cada uma é um processo separado, para que as quedas sejam reais entre uma etapa e outra:
 
-1. `criar`: 500 tentativas de pedido, com transação. Metade das falhas acontece depois das escritas, e a transação desfaz as duas.
+1. `criar`: 500 tentativas de pedido, com transação. Todas as falhas simuladas (10% das tentativas) acontecem depois das escritas, e a transação desfaz as duas.
 2. `publicar`: envia os eventos ao RabbitMQ com confirmação do broker. Simula uma queda antes de marcar 1 em cada 23 como publicado.
 3. `publicar`: segunda passagem, que reenvia os eventos ainda sem marca.
 4. `consumir`: o consumidor processa 100 mensagens e cai depois de processar a 101ª, sem confirmá-la.

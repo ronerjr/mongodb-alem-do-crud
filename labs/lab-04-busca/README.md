@@ -31,11 +31,11 @@ Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - Regex sem âncora é varredura. Regex ancorada consegue usar índice, mas só se o índice existir.
 - O índice de texto composto exige o campo de igualdade (`tenantId`) na consulta. Sem ele, o servidor recusa a consulta.
-- Nenhuma das duas formas tolera erro de digitação. Essa capacidade vem do Atlas Search, que não roda em um `mongod` local.
+- Nenhuma das duas formas tolera erro de digitação. Essa capacidade vem do MongoDB Search (antigo Atlas Search), que não roda em um `mongod` comum.
 
 ## Fora do escopo local
 
-Tolerância a erro, autocomplete e facetas dependem do Atlas Search. Para testar, crie um cluster no Atlas com o índice de busca definido. Este lab não automatiza essa parte.
+Tolerância a erro, autocomplete e facetas dependem do MongoDB Search. Para testar, use um cluster no Atlas com o índice de busca definido, ou a imagem local `mongodb/mongodb-atlas-local`, que oferece o serviço em um container. Este lab não automatiza essa parte; os exemplos do capítulo 4 são testados com a imagem local fora deste lab.
 
 ## Limpeza
 

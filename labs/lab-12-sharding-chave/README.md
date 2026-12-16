@@ -63,7 +63,7 @@ MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` �
 
 Ao final, os três modos conferem 60.000 documentos.
 
-**Repetição:** uma segunda execução completa, do zero, reproduziu os mesmos números: maior fatia de 74% (monotônica), 78% (composta) e 50% (hash) no último lote, e consulta da `loja-7` direcionada a um shard só na chave composta.
+**Repetição:** nesta rodada de 2026-12-16 e em outra execução completa, do zero, os números se repetiram: maior fatia de 74% (monotônica), 78% (composta) e 50% (hash) no último lote, e consulta da `loja-7` direcionada a um shard só na chave composta.
 
 ## O que observar
 

@@ -24,7 +24,7 @@ Cada termo aponta para os capítulos que o citam. A lista é gerada por busca no
 - **Idempotência**: 8, 9, 13, 18, 19, 20, 26, 28
 - **mongodump / mongorestore**: 11, 30
 - **Mongos**: —
-- **Multi-tenancy**: 1, 2, 4, 5, 6, 7, 8, 12, 14, 18, 21, 22, 23, 24, 25, 26, 27, 30, 31, 33, 34
+- **Multi-tenancy**: 24, 27
 - **Online Archive**: —
 - **Oplog**: 11, 13
 - **Outbox**: 13, 19, 20

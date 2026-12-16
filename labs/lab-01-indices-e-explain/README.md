@@ -25,7 +25,7 @@ docker compose -f labs/_infra/docker-compose.yml up -d
 MONGO_URI="mongodb://mongo1:27017/?directConnection=true" labs/_infra/run.sh labs/_infra/scripts/init-rs.js
 ```
 
-Gere os dados (1 milhão de pedidos; leva cerca de 20 segundos com 16 vCPUs):
+Gere os dados (1 milhão de pedidos; leva cerca de 30 segundos com 16 vCPUs):
 
 ```bash
 labs/_infra/run.sh labs/lab-01-indices-e-explain/scripts/seed.js

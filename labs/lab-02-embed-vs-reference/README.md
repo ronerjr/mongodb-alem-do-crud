@@ -31,7 +31,7 @@ Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - A leitura embutida é mais rápida porque evita uma consulta a mais. A diferença é pequena com um índice bem escolhido; o ganho cresce quando a leitura do filho é a mais cara.
 - O documento embutido cresce a cada evento e cada atualização reescreve mais dados. Na referência, cada evento é um documento pequeno e a escrita tem custo constante.
-- O limite de 16 MiB é aplicado pelo driver antes do envio. O erro que aparece é um `RangeError` do cliente, não uma resposta do servidor. A regra de negócio é a mesma.
+- O documento de 17 MiB não chega ao servidor: o cliente falha antes do envio, com um `RangeError` de Node.js, e não com uma resposta do servidor. A regra do servidor é a mesma de 16 MiB, mas este lab não a testa diretamente.
 
 ## Perguntas para discutir
 
