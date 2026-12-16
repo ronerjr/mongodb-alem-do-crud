@@ -65,6 +65,7 @@ Para operações que levam tempo, devolva um identificador e permita consulta de
 ```javascript
 // id de exemplo de uma operação já aceita
 const operacaoId = ObjectId("6650a1f0c3d2e4b5a6f70004")
+
 // Resposta imediata ao cliente, dentro do handler da requisição
 function responderAceite(operacao) {
   return { operacaoId: operacao._id, status: "processando" }

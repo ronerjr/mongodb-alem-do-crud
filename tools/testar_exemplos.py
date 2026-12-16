@@ -44,7 +44,7 @@ def executar(banco: str, codigo: str) -> subprocess.CompletedProcess:
     """
     try:
         return subprocess.run(
-            ["docker", "exec", "-i", CONTAINER, "sh", "-c",
+            ["docker", "exec", "-i", "-e", "SENHA_DE_TESTE=senha-de-teste-apenas-no-laboratorio", CONTAINER, "sh", "-c",
              f'cat > /tmp/bloco-exemplo.js && mongosh "{uri(banco)}" --quiet --file /tmp/bloco-exemplo.js'],
             input=codigo, capture_output=True, text=True, timeout=TIMEOUT_S,
         )

@@ -40,6 +40,7 @@ O driver oficial oferece `withTransaction`, que repete o bloco quando há confli
 ```javascript
 // estoque de exemplo para o produto, no banco da loja (cria se não existir)
 db.getSiblingDB("aurora").produtos.updateOne({ _id: "prod-123" }, { $set: { estoque: 5 } }, { upsert: true })
+
 const sessao = db.getMongo().startSession()
 
 sessao.withTransaction(() => {
@@ -74,6 +75,7 @@ Para muitos casos, não é preciso transação. Um campo de versão no documento
 // pedido de exemplo, com versão inicial (cria se não existir)
 const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70003")
 db.pedidos.updateOne({ _id: pedidoId }, { $setOnInsert: { status: "pago", versao: 1 } }, { upsert: true })
+
 // Leitura guarda a versão atual
 const pedido = db.pedidos.findOne({ _id: pedidoId })
 

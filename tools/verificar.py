@@ -140,10 +140,12 @@ def checar_sincronia() -> None:
         "docs/MongoDB_Alem_do_CRUD.pdf": "gerar_pdf.py",
     }
     antes = {}
+    bytes_antes = {}
     for arq in gerados:
         caminho = RAIZ / arq
         antes[arq] = texto_pdf(caminho) if arq.endswith(".pdf") else (
             caminho.read_bytes() if caminho.exists() else None)
+        bytes_antes[arq] = caminho.read_bytes() if caminho.exists() else None
 
     for script in sorted(set(gerados.values())):
         r = subprocess.run([sys.executable, str(RAIZ / "tools" / script)], capture_output=True, text=True)
@@ -156,6 +158,11 @@ def checar_sincronia() -> None:
         depois = texto_pdf(caminho) if arq.endswith(".pdf") else caminho.read_bytes()
         if antes[arq] != depois:
             desatualizados.append(arq)
+    # Se só mudaram os bytes do PDF (o carimbo de geração), o arquivo original é mantido,
+    # para o Git não registrar uma versão nova a cada verificação.
+    pdf = "docs/MongoDB_Alem_do_CRUD.pdf"
+    if pdf not in desatualizados and bytes_antes.get(pdf) is not None:
+        (RAIZ / pdf).write_bytes(bytes_antes[pdf])
     if desatualizados:
         falha("arquivos gerados estavam desatualizados em relação aos capítulos e foram regenerados: "
               + ", ".join(desatualizados) + ". Rode a verificação de novo e commite os arquivos gerados.")

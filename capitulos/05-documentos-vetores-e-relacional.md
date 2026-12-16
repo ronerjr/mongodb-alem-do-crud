@@ -42,6 +42,7 @@ No Atlas, o estágio `$vectorSearch` procura documentos parecidos com um vetor d
 // Requer busca vetorial: no Atlas, ou na imagem local mongodb-atlas-local.
 // vetor de exemplo; um embedding real tem centenas de dimensões
 const queryVector = [0.12, -0.03, 0.91]
+
 // Pipeline de busca semântica: o filtro por tenant reduz o espaço antes da comparação vetorial
 db.produtos.aggregate([
   {

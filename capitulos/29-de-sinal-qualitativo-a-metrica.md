@@ -67,6 +67,7 @@ Gravar uma métrica por requisição tem custo de escrita. Em volume alto, agreg
 // janela de exemplo: o dia anterior até hoje
 const hoje = new Date()
 const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
+
 db.metricas.aggregate([
   { $match: { operacao: "painel-lojista", em: { $gte: ontem } } },
   { $group: { _id: null, p95: { $percentile: { input: "$duracaoMs", p: [0.95], method: "approximate" } } } }

@@ -63,6 +63,7 @@ Um painel que mostra vendas por dia não precisa percorrer todos os pedidos a ca
 // janela de exemplo: o dia anterior até hoje
 const hoje = new Date()
 const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
+
 db.pedidos.aggregate([
   {
     $match: {

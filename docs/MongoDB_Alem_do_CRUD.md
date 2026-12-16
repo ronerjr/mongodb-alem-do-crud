@@ -219,6 +219,7 @@ Um anti-padrão comum é guardar todo o histórico de status dentro do pedido. F
 ```javascript
 // id de exemplo de um pedido já existente
 const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70001")
+
 // Anti-padrão: array sem limite, cresce a cada evento
 db.pedidos.updateOne(
   { _id: pedidoId },
@@ -480,6 +481,7 @@ No Atlas, o estágio `$vectorSearch` procura documentos parecidos com um vetor d
 // Requer busca vetorial: no Atlas, ou na imagem local mongodb-atlas-local.
 // vetor de exemplo; um embedding real tem centenas de dimensões
 const queryVector = [0.12, -0.03, 0.91]
+
 // Pipeline de busca semântica: o filtro por tenant reduz o espaço antes da comparação vetorial
 db.produtos.aggregate([
   {
@@ -845,6 +847,7 @@ Um painel que mostra vendas por dia não precisa percorrer todos os pedidos a ca
 // janela de exemplo: o dia anterior até hoje
 const hoje = new Date()
 const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
+
 db.pedidos.aggregate([
   {
     $match: {
@@ -956,6 +959,7 @@ O driver oficial oferece `withTransaction`, que repete o bloco quando há confli
 ```javascript
 // estoque de exemplo para o produto, no banco da loja (cria se não existir)
 db.getSiblingDB("aurora").produtos.updateOne({ _id: "prod-123" }, { $set: { estoque: 5 } }, { upsert: true })
+
 const sessao = db.getMongo().startSession()
 
 sessao.withTransaction(() => {
@@ -990,6 +994,7 @@ Para muitos casos, não é preciso transação. Um campo de versão no documento
 // pedido de exemplo, com versão inicial (cria se não existir)
 const pedidoId = ObjectId("6650a1f0c3d2e4b5a6f70003")
 db.pedidos.updateOne({ _id: pedidoId }, { $setOnInsert: { status: "pago", versao: 1 } }, { upsert: true })
+
 // Leitura guarda a versão atual
 const pedido = db.pedidos.findOne({ _id: pedidoId })
 
@@ -1058,8 +1063,9 @@ Habilitar autenticação, criar um usuário administrador e considerar o assunto
 A aplicação de pedidos precisa ler e escrever apenas no banco da loja. Um usuário com `readWrite` restrito a esse banco cumpre a função sem acesso administrativo.
 
 ```javascript
-// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
-const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
+// a senha nunca fica no código: em produção, vem do cofre de segredos; no laboratório, de uma variável de ambiente
+const passwordFromSecretManager = process.env.SENHA_DE_TESTE
+
 db.getSiblingDB("admin").createUser({
   user: "app-pedidos",
   pwd: passwordFromSecretManager, // vem do cofre de segredos, nunca do código
@@ -1518,8 +1524,9 @@ No MongoDB, há um meio-termo: bancos lógicos separados dentro do mesmo cluster
 ### Exemplo em código — isolamento por usuário e banco
 
 ```javascript
-// no exemplo, a senha vem do cofre de segredos; aqui, um valor de teste do laboratório
-const passwordFromSecretManager = "senha-de-teste-apenas-no-laboratorio"
+// a senha nunca fica no código: em produção, vem do cofre de segredos; no laboratório, de uma variável de ambiente
+const passwordFromSecretManager = process.env.SENHA_DE_TESTE
+
 const admin = db.getSiblingDB("admin")
 admin.createUser({
   user: "svc-pagamentos",
@@ -1993,6 +2000,7 @@ Para operações que levam tempo, devolva um identificador e permita consulta de
 ```javascript
 // id de exemplo de uma operação já aceita
 const operacaoId = ObjectId("6650a1f0c3d2e4b5a6f70004")
+
 // Resposta imediata ao cliente, dentro do handler da requisição
 function responderAceite(operacao) {
   return { operacaoId: operacao._id, status: "processando" }
@@ -2073,6 +2081,7 @@ A partir do MongoDB 5.0, o `writeConcern` implícito, quando nada é especificad
 // conta e valor de exemplo
 const contaId = "conta-1"
 const valor = 100
+
 // Leitura do saldo no primário, com confirmação da maioria
 const saldo = db.contas.find({ _id: contaId })
   .readPref("primary")
@@ -2185,6 +2194,7 @@ Um relatório mensal de receita por categoria roda contra uma cópia dos dados, 
 // mês corrente, como exemplo
 const inicioDoMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
 const inicioDoProximoMes = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1)
+
 db.pedidos.aggregate([
   { $match: { criadoEm: { $gte: inicioDoMes, $lt: inicioDoProximoMes }, status: "entregue" } },
   { $group: { _id: "$categoria", receita: { $sum: "$total" } } },
@@ -2893,6 +2903,7 @@ Gravar uma métrica por requisição tem custo de escrita. Em volume alto, agreg
 // janela de exemplo: o dia anterior até hoje
 const hoje = new Date()
 const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000)
+
 db.metricas.aggregate([
   { $match: { operacao: "painel-lojista", em: { $gte: ontem } } },
   { $group: { _id: null, p95: { $percentile: { input: "$duracaoMs", p: [0.95], method: "approximate" } } } }

@@ -64,6 +64,7 @@ Um relatório mensal de receita por categoria roda contra uma cópia dos dados, 
 // mês corrente, como exemplo
 const inicioDoMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1)
 const inicioDoProximoMes = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1)
+
 db.pedidos.aggregate([
   { $match: { criadoEm: { $gte: inicioDoMes, $lt: inicioDoProximoMes }, status: "entregue" } },
   { $group: { _id: "$categoria", receita: { $sum: "$total" } } },
