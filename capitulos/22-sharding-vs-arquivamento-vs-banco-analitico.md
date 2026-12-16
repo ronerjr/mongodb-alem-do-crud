@@ -43,7 +43,7 @@ Fragmentar o cluster para acelerar um relatório mensal, ou manter relatórios a
 
 ### Exemplo em código — chave de fragmentação com e sem distribuição
 
-Uma chave baseada apenas em data cria um fragmento quente, porque todas as escritas de hoje caem no mesmo intervalo. Uma chave composta com o tenant distribui a escrita e mantém as consultas do lojista localizadas.
+Uma chave baseada apenas em data cria um fragmento quente, porque todas as escritas de hoje caem no mesmo intervalo. Uma chave composta com o tenant tende a espalhar a escrita entre tenants diferentes e mantém as consultas do lojista em um fragmento. Esse efeito depende de haver tenants suficientes e de o balanceador ter fatias para distribuir: no lab 12, com volume pequeno e lojas em ordem circular, a escrita continuou concentrada em um fragmento por boa parte da carga.
 
 ```javascript
 // Ruim para escrita contínua: todas as inserções de hoje vão para o mesmo intervalo

@@ -2175,7 +2175,7 @@ Fragmentar o cluster para acelerar um relatório mensal, ou manter relatórios a
 
 ### Exemplo em código — chave de fragmentação com e sem distribuição
 
-Uma chave baseada apenas em data cria um fragmento quente, porque todas as escritas de hoje caem no mesmo intervalo. Uma chave composta com o tenant distribui a escrita e mantém as consultas do lojista localizadas.
+Uma chave baseada apenas em data cria um fragmento quente, porque todas as escritas de hoje caem no mesmo intervalo. Uma chave composta com o tenant tende a espalhar a escrita entre tenants diferentes e mantém as consultas do lojista em um fragmento. Esse efeito depende de haver tenants suficientes e de o balanceador ter fatias para distribuir: no lab 12, com volume pequeno e lojas em ordem circular, a escrita continuou concentrada em um fragmento por boa parte da carga.
 
 ```javascript
 // Ruim para escrita contínua: todas as inserções de hoje vão para o mesmo intervalo
@@ -2634,7 +2634,7 @@ Adiar não significa ignorar. Registre a decisão em ADR (`templates/adr-templat
 Um job simples pode medir os sinais que justificam reconsiderar uma decisão adiada. O objetivo é tornar a revisão rotineira e baseada em número.
 
 ```javascript
-// Exemplo: working set aproximado e pico de conexões, para revisão de sharding
+// Exemplo: uso de conexões em relação ao limite, um dos sinais para revisar a decisão de sharding
 const stats = db.serverStatus()
 const conexoesEmUso = stats.connections.current
 const limite = stats.connections.available + conexoesEmUso
@@ -3660,7 +3660,7 @@ Os blocos têm dois estilos, e o estilo indica o ambiente:
 - **`mongosh`:** `db.pedidos.find(...)`, `db.createIndex(...)`, `use admin`. Rodam no shell e nos laboratórios.
 - **Driver Node.js:** dentro de funções `async`, com `await` e `db.collection("pedidos")`. É a forma de acessar uma coleção pelo driver. No `mongosh`, a mesma coleção é `db.getCollection("pedidos")` ou `db.pedidos`.
 
-Os capítulos 14, 15, 17, 18, 20, 23, 24 e 29 usam o segundo estilo.
+Os capítulos 12, 14, 15, 17, 18, 20, 23, 24, 25, 29, 30 e 34 usam o segundo estilo.
 
 ## Operadores de consulta
 

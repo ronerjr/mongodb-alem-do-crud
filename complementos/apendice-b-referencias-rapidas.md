@@ -9,7 +9,7 @@ Os blocos têm dois estilos, e o estilo indica o ambiente:
 - **`mongosh`:** `db.pedidos.find(...)`, `db.createIndex(...)`, `use admin`. Rodam no shell e nos laboratórios.
 - **Driver Node.js:** dentro de funções `async`, com `await` e `db.collection("pedidos")`. É a forma de acessar uma coleção pelo driver. No `mongosh`, a mesma coleção é `db.getCollection("pedidos")` ou `db.pedidos`.
 
-Os capítulos 14, 15, 17, 18, 20, 23, 24 e 29 usam o segundo estilo.
+Os capítulos 12, 14, 15, 17, 18, 20, 23, 24, 25, 29, 30 e 34 usam o segundo estilo.
 
 ## Operadores de consulta
 

@@ -80,7 +80,7 @@ Adiar não significa ignorar. Registre a decisão em ADR (`templates/adr-templat
 Um job simples pode medir os sinais que justificam reconsiderar uma decisão adiada. O objetivo é tornar a revisão rotineira e baseada em número.
 
 ```javascript
-// Exemplo: working set aproximado e pico de conexões, para revisão de sharding
+// Exemplo: uso de conexões em relação ao limite, um dos sinais para revisar a decisão de sharding
 const stats = db.serverStatus()
 const conexoesEmUso = stats.connections.current
 const limite = stats.connections.available + conexoesEmUso
