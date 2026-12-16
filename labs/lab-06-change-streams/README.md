@@ -36,7 +36,7 @@ Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 ## Limitações
 
 - Nó único de consumo, sem paralelismo.
-- A janela do oplog neste cluster é pequena; em produção, dimensione-a para a maior parada tolerável.
+- A janela do oplog depende do tamanho configurado. Neste cluster de laboratório, o oplog tem cerca de 10 GB; em produção, dimensione-o para a maior parada tolerável.
 
 ## Limpeza
 
