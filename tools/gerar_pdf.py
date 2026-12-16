@@ -407,7 +407,7 @@ def montar() -> str:
     # Sumário: antes, partes com capítulos, depois os complementos finais.
     sumario = ['<section class="sumario"><h1>Sumário</h1>']
     for ident, _ in antes:
-        sumario.append(f'<ol><li><span class="n">—</span><a href="#{ident}">Antes de começar</a></li></ol>')
+        sumario.append(f'<ol><li><span class="n">—</span><a href="#{ident}">{nome_complemento(ident)}</a></li></ol>')
     for parte, caps in sumario_partes:
         sumario.append(f"<h2>{parte}</h2><ol>")
         for num, titulo, ident in caps:

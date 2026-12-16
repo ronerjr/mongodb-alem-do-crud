@@ -53,11 +53,13 @@
   - Capítulo 33 — Ambientes efêmeros e capacity planning
   - Capítulo 34 — Da decisão à RFC
 - **Complementos**
+  - Capítulo 0 — Relacional ou documento: como decidir
   - Mapa de leitura por perfil
   - Checklist final — antes de mudar a arquitetura
   - Apêndice A — Certificações e trilhas de evolução
   - Apêndice B — Referências rápidas
   - Apêndice C — Templates prontos
+  - Apêndice D — Matriz de decisão rápida
   - Glossário
   - Índice remissivo
   - Referências bibliográficas
@@ -3387,6 +3389,98 @@ O campo `sinalDeRevisao` é o que transforma a revisão em ação. Sem ele, a da
 
 ---
 
+# Capítulo 0 — Relacional ou documento: como decidir
+
+> A pergunta "SQL ou NoSQL?" é mal formulada. Os dois modelos resolvem bem problemas diferentes, e a maioria dos sistemas de sucesso usa os dois. Este capítulo compara os modelos de forma justa, mostra onde cada um ganha e dá um caminho para decidir sem torcer por nenhum.
+
+Este capítulo vem antes do capítulo 1 de propósito. Se você chegou aqui vindo de um banco relacional, ele é o ponto de partida. Se já usa MongoDB, use-o para testar a escolha que fez.
+
+## O erro comum
+
+Escolher o modelo por moda, por familiaridade ou por uma frase de blog. Quem escolhe "SQL porque sempre usamos" pode modelar um catálogo com centenas de atributos variáveis em colunas esparsas. Quem escolhe "documento porque é flexível" pode acabar com pedidos e pagamentos sem integridade, com a regra de negócio espalhada pela aplicação. Nos dois casos, o problema não era o modelo, mas a falta de uma pergunta antes da escolha.
+
+## Use relacional quando
+
+- As entidades têm relações densas e o padrão de consulta é ad hoc: relatórios que cruzam muitas tabelas, em formatos que mudam toda semana.
+- Integridade referencial e restrições precisam ser garantidas pelo próprio banco: chaves estrangeiras, unicidade, regras de check, para todos os clientes do banco, não só para a aplicação que você controla.
+- O time já domina SQL, as ferramentas de migração, backup, BI e auditoria, e a equipe é pequena. Esse conhecimento tem valor real.
+- O volume cabe em uma instância bem dimensionada, com réplicas de leitura, e a escala horizontal não é prioridade agora.
+
+## Use documento quando
+
+- O dado é lido e escrito como um agregado: um pedido com seus itens, um perfil com preferências, um documento de configuração.
+- O schema varia bastante entre registros, como catálogos com atributos específicos por categoria.
+- O produto muda o formato dos dados com frequência, e você quer evoluir o schema por versão, sem uma migração global bloqueante (capítulo 28).
+- A escala horizontal por uma chave bem escolhida é um requisito real, e não um desejo para o futuro (capítulo 22).
+
+## Não use quando
+
+- **Documento:** o problema é, na prática, relacional, com muitas entidades que se relacionam de forma cruzada e consultas que mudam a cada semana. Usar `$lookup` como padrão é um sinal de que o modelo não é de documento.
+- **Relacional:** o agregado é lido inteiro, em milhares de requisições por segundo, e o time precisa de escala horizontal por chave desde o começo. Forçar esse padrão em um modelo de tabelas costuma gerar joins caros e particionamento manual.
+
+## Troca de arquitetura
+
+| Relacional | Documento |
+|------------|-----------|
+| Integridade garantida pelo banco, com chaves estrangeiras e restrições | Integridade pela validação do schema e pela aplicação (capítulo 1) |
+| Joins são o caminho natural, com um otimizador maduro | Joins existem (`$lookup`), mas são caros como padrão; o modelo é o agregado |
+| Mudança de schema costuma exigir migração, com cuidado com bloqueios | Schema evolui por versão, com documentos antigos e novos convivendo (capítulo 28) |
+| Escala horizontal exige particionamento, com ferramentas específicas | Sharding é um recurso do próprio banco, com chave escolhida pelo time |
+| Ecossistema enorme: BI, ORMs, ferramentas de migração, know-how disponível | Ecossistema forte para aplicações, mas com menos ferramentas para análise tradicional |
+| Transações entre tabelas são o modo natural de operar | Transações entre documentos existem em replica set e em sharding, com custo maior que a escrita em um documento só |
+
+Duas linhas dessa tabela são mais importantes que as outras: a de integridade e a de mudança de schema. Quase todo arrependimento que o livro descreve começa em uma delas.
+
+## Exemplo em código — o mesmo pedido, nos dois modelos
+
+Um pedido tem cabeçalho, itens e um pagamento. No modelo relacional, cada parte vira tabela, e a integridade é garantida pelo banco:
+
+```sql
+CREATE TABLE pedidos (
+  id          bigint PRIMARY KEY,
+  loja_id     bigint NOT NULL REFERENCES lojas (id),
+  status      text   NOT NULL CHECK (status IN ('pago', 'enviado', 'entregue')),
+  total       numeric(12, 2) NOT NULL
+);
+
+CREATE TABLE pedido_itens (
+  pedido_id   bigint NOT NULL REFERENCES pedidos (id),
+  produto_id  bigint NOT NULL REFERENCES produtos (id),
+  quantidade  integer NOT NULL CHECK (quantidade > 0),
+  preco_unit  numeric(12, 2) NOT NULL,
+  PRIMARY KEY (pedido_id, produto_id)
+);
+```
+
+No modelo de documento, o pedido é lido e escrito como uma unidade, e os itens fazem parte dele:
+
+```javascript
+db.pedidos.insertOne({
+  lojaId: "loja-42",
+  status: "pago",
+  total: NumberDecimal("159.80"),
+  itens: [
+    { produtoId: "prod-1", nome: "Camiseta preta M", precoUnit: NumberDecimal("79.90"), quantidade: 2 }
+  ]
+})
+```
+
+O relacional garante que um item não aponte para um produto inexistente, e que a quantidade seja positiva. O documento entrega o pedido inteiro em uma leitura, e o nome e o preço ficam como registro do momento da compra. Nenhum dos dois é mais correto. Eles fazem perguntas diferentes: "essa referência é válida?" e "qual era o pedido inteiro?".
+
+## Armadilhas
+
+- **Tratar o documento como tabela.** Criar uma coleção para cada entidade, com referências em todo lugar, reproduz o modelo relacional com um custo maior e sem as garantias dele.
+- **Tratar a tabela como depósito de JSON.** Colunas JSON existem no PostgreSQL e em outros bancos. Se tudo vira um campo JSON, o banco não ajuda mais na integridade, e o relacional perde a vantagem.
+- **Decidir pelo caso de hoje.** O modelo precisa servir ao padrão de acesso dos próximos anos. Escolha com as consultas que você consegue descrever, e registre a decisão em um ADR (capítulo 32).
+
+> **Caso contínuo — Aurora Marketplace.** Na fase inicial, a Aurora modela pedidos e pagamentos em um banco relacional, porque a integridade entre pedido, pagamento e estoque é a regra mais importante do produto. O catálogo, com atributos que variam por categoria de lojista, fica em MongoDB. Quando o volume de campanhas cresce, a Aurora revisa a decisão com dados, e não com preferência: o que muda é a carga, e não o modelo de quem já está funcionando.
+
+## Para salvar
+
+**"Relacional garante a relação entre os dados. Documento entrega o agregado inteiro. Escolha pela pergunta que o produto mais faz."**
+
+---
+
 # Mapa de leitura por perfil
 
 O guia tem 34 capítulos e foi escrito para ser lido em ordem. Quem tem pouco tempo pode seguir uma trilha pelo seu papel. Os capítulos dentro de cada trilha estão na ordem sugerida.
@@ -3395,7 +3489,7 @@ O guia tem 34 capítulos e foi escrito para ser lido em ordem. Quem tem pouco te
 
 Quer decidir o modelo, a topologia e o custo, e registrar essas decisões.
 
-1. Cap. 1: o que o MongoDB resolve bem
+1. Cap. 0 e cap. 1: relacional ou documento, e o que o MongoDB resolve bem
 2. Cap. 2 e cap. 16: embed x reference
 3. Cap. 5 e cap. 24: cargas separadas e multi-tenancy
 4. Cap. 14 e cap. 15: monólito, microsserviços e dono do dado
@@ -3687,6 +3781,35 @@ Os modelos abaixo ficam na pasta `templates/` do repositório. Eles foram feitos
 ```
 
 Manter o mesmo cabeçalho em todos os documentos facilita buscar decisões por status e por data de revisão.
+
+---
+
+# Apêndice D — Matriz de decisão rápida
+
+Uma linha por decisão que o livro discute. Use para encontrar o capítulo certo rapidamente, e depois leia o capítulo antes de decidir: a matriz resume, não substitui o raciocínio.
+
+| Decisão | Pergunta que a orienta | Caminho quando a resposta é sim | Caminho quando a resposta é não | Capítulo | Laboratório |
+|---------|------------------------|---------------------------------|---------------------------------|----------|-------------|
+| Modelo do banco | O problema é um agregado lido inteiro, ou um conjunto de relações cruzadas? | Documento | Relacional | 0, 1, 5 | — |
+| Embed ou reference | O filho é lido com o pai e tem teto de tamanho? | Embed | Reference | 2, 16 | lab-02 |
+| Índice | Existe uma consulta real que o índice serve? | Criar o índice, na ordem ESR, e conferir com `explain` | Não criar; medir antes | 6, 7 | lab-01 |
+| Medir antes de otimizar | Há uma medição de documentos examinados contra devolvidos? | Otimizar com o plano na mão | Medir antes de qualquer mudança | 7, 29 | lab-01, lab-15 |
+| Redis | O cache do MongoDB com TTL resolve, com latência de milissegundos? | Cache no MongoDB | Redis, com o custo de operar mais um sistema | 3, 17 | lab-03, lab-13 |
+| Busca | Um índice de texto basta? | Índice de texto do MongoDB | Atlas Search ou motor externo | 4, 23 | lab-04 |
+| Dado grande | O dado antigo ainda é lido com frequência? | Arquivamento ou série temporal | Estratégia de ciclo de vida não resolve; avaliar capacidade | 8 | — |
+| Transação | A operação precisa ser atômica entre documentos? | Transação, com custo medido | Escrita em um documento só, ou processo assíncrono | 9, 20 | lab-05 |
+| Assíncrono | O passo pode acontecer depois sem prejudicar o usuário? | Outbox e processamento assíncrono | Transação síncrona | 19, 20 | lab-11, lab-14 |
+| Consistência | A leitura precisa refletir a escrita mais recente? | Leitura no primário, com `majority` | Leitura em secundário, com consistência eventual | 21 | lab-07 |
+| Change stream | Outro sistema precisa reagir a mudanças no banco? | Change stream com token guardado | Chamada direta, se a aplicação é a única interessada | 13, 19 | lab-06 |
+| View ou materializar | A consulta é cara e o atraso de minutos é aceitável? | View materializada por job | View comum, se a consulta é barata | 18 | lab-16 |
+| Sharding | O volume de escrita não cabe em um conjunto de réplicas, e há uma chave que distribui? | Sharding com chave composta, se houver tenant | Otimizar índices e ciclo de vida antes | 22, 26 | lab-12 |
+| Multi-tenancy | Os tenants precisam de isolamento forte? | Banco por tenant, com custo medido | Filtro obrigatório na aplicação, com teste de vazamento | 24 | lab-10 |
+| Identificador | Os IDs precisam ser ordenáveis ou gerados fora do banco? | ObjectId ou UUID ordenável, conforme o caso | ObjectId padrão | 25 | — |
+| Backup | A restauração já foi testada em ambiente isolado? | Backup com restauração testada | Backup sem teste não é backup | 11 | lab-08 |
+| Mudança de schema | A mudança pode acontecer em lotes e com leitura compatível? | Migração em lotes, retomável | Mudança em um deploy só, com janela de manutenção | 28 | lab-09 |
+| Ambiente gerenciado | O serviço cobre a operação que o time não quer ter? | Serviço gerenciado, com os limites dele registrados | Autogerenciado, com equipe de operação | 30 | — |
+| Custo | O custo por tenant ou por operação é conhecido? | Acompanhar custo por unidade de negócio | Decisão sem número de custo | 31 | — |
+| Governança | A decisão tem dono e registro? | ADR com dono e data de revisão | Decisão sem registro, que ninguém consegue reverter | 32, 34 | — |
 
 ---
 

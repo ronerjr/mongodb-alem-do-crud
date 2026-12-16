@@ -34,6 +34,18 @@ Os laboratórios usam Docker. A maioria roda em replica set de três nós, porqu
 
 ---
 
+## 🧭 Por onde começar
+
+Escolha a pergunta que você tem agora:
+
+- **"Vou escolher entre SQL e MongoDB?"** Leia o [Capítulo 0](complementos/antes-relacional-ou-documento.md), depois o capítulo 1 e o capítulo 5.
+- **"A consulta está lenta."** Capítulos 6 e 7, e o [lab-01](labs/lab-01-indices-e-explain). Antes de mudar qualquer coisa, meça.
+- **"Preciso de Redis?"** Capítulo 3, com o [lab-03](labs/lab-03-ttl-cache) e o [lab-13](labs/lab-13-cache-redis).
+- **"Como modelo meu documento: embed ou reference?"** Capítulo 2 e o capítulo 16, com a matriz de decisão.
+- **"Vou para produção e preciso de um guia de decisões."** A [matriz de decisão rápida](complementos/apendice-d-matriz-de-decisao.md) e o [mapa de leitura por perfil](complementos/mapa-de-leitura.md).
+
+---
+
 ## 📚 Sumário do Guia
 
 ### Parte 1 — Pensar MongoDB além dos documentos
@@ -92,7 +104,9 @@ Os laboratórios usam Docker. A maioria roda em replica set de três nós, porqu
 - [Referências bibliográficas, por capítulo](complementos/referencias.md)
 - [Glossário](complementos/glossario.md)
 - [Índice remissivo](complementos/indice-remissivo.md)
+- [Capítulo 0 — Relacional ou documento: como decidir](complementos/antes-relacional-ou-documento.md)
 - [Mapa de leitura por perfil](complementos/mapa-de-leitura.md)
+- [Apêndice D — Matriz de decisão rápida](complementos/apendice-d-matriz-de-decisao.md)
 
 ---
 

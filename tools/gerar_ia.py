@@ -36,7 +36,9 @@ CABECALHO = """# MongoDB Além do CRUD
 
 # Resumos dos complementos, escritos à mão (o título sozinho não diz o que tem dentro).
 RESUMO_COMPLEMENTO = {
+    "antes-relacional-ou-documento.md": "Capítulo 0: como comparar o modelo relacional e o de documento, com onde cada um ganha.",
     "mapa-de-leitura.md": "Quais capítulos ler primeiro, por perfil: arquiteto, backend, DBA/SRE e produto.",
+    "apendice-d-matriz-de-decisao.md": "Uma linha por decisão do livro, com a pergunta, o capítulo e o laboratório.",
     "checklist-final.md": "Perguntas para responder antes de mudar a arquitetura.",
     "apendice-a-certificacoes-e-trilhas.md": "Certificações e trilhas de estudo oficiais e por tema.",
     "apendice-b-referencias-rapidas.md": "Operadores de consulta, comandos do mongosh, tipos de índice e convenção dos exemplos.",

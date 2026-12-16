@@ -12,12 +12,13 @@ COMPLEMENTOS = RAIZ / "complementos"
 
 # Ordem dos complementos no livro. "Antes de começar" fica depois do sumário;
 # o restante vem ao final, na ordem listada.
-ANTES = ["mapa-de-leitura.md"]
+ANTES = ["antes-relacional-ou-documento.md", "mapa-de-leitura.md"]
 FINAIS = [
     "checklist-final.md",
     "apendice-a-certificacoes-e-trilhas.md",
     "apendice-b-referencias-rapidas.md",
     "apendice-c-templates.md",
+    "apendice-d-matriz-de-decisao.md",
     "glossario.md",
     "indice-remissivo.md",
     "referencias.md",

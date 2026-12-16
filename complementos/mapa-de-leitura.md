@@ -6,7 +6,7 @@ O guia tem 34 capítulos e foi escrito para ser lido em ordem. Quem tem pouco te
 
 Quer decidir o modelo, a topologia e o custo, e registrar essas decisões.
 
-1. Cap. 1: o que o MongoDB resolve bem
+1. Cap. 0 e cap. 1: relacional ou documento, e o que o MongoDB resolve bem
 2. Cap. 2 e cap. 16: embed x reference
 3. Cap. 5 e cap. 24: cargas separadas e multi-tenancy
 4. Cap. 14 e cap. 15: monólito, microsserviços e dono do dado

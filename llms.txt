@@ -43,11 +43,13 @@ Livro único, para carregar inteiro em um assistente: [docs/MongoDB_Alem_do_CRUD
 
 ## Complementos
 
+- [Capítulo 0 — Relacional ou documento: como decidir](complementos/antes-relacional-ou-documento.md): Capítulo 0: como comparar o modelo relacional e o de documento, com onde cada um ganha.
 - [Mapa de leitura por perfil](complementos/mapa-de-leitura.md): Quais capítulos ler primeiro, por perfil: arquiteto, backend, DBA/SRE e produto.
 - [Checklist final — antes de mudar a arquitetura](complementos/checklist-final.md): Perguntas para responder antes de mudar a arquitetura.
 - [Apêndice A — Certificações e trilhas de evolução](complementos/apendice-a-certificacoes-e-trilhas.md): Certificações e trilhas de estudo oficiais e por tema.
 - [Apêndice B — Referências rápidas](complementos/apendice-b-referencias-rapidas.md): Operadores de consulta, comandos do mongosh, tipos de índice e convenção dos exemplos.
 - [Apêndice C — Templates prontos](complementos/apendice-c-templates.md): Modelos de ADR, RFC e checklists, e a ordem sugerida de uso.
+- [Apêndice D — Matriz de decisão rápida](complementos/apendice-d-matriz-de-decisao.md): Uma linha por decisão do livro, com a pergunta, o capítulo e o laboratório.
 - [Glossário](complementos/glossario.md): 47 termos com o capítulo de referência de cada um.
 - [Índice remissivo](complementos/indice-remissivo.md): Termos e os capítulos em que aparecem.
 - [Referências bibliográficas](complementos/referencias.md): Documentação oficial e livros citados, por capítulo, com a versão verificada.
