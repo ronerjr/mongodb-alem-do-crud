@@ -36,7 +36,7 @@ Trazer um cluster de Elasticsearch porque "busca precisa de Elasticsearch", sem 
 | Gerenciado junto com o cluster | Operação de um cluster de busca separado |
 | Consulta em pipeline de agregação | Linguagem de consulta própria |
 | Menor flexibilidade de analisadores | Controle amplo de analisadores e pipelines |
-| Consistência eventual com o dado de origem | Consistência eventual com o dado de origem |
+| Atualização do índice feita pelo próprio cluster | Atualização do índice por pipeline de ingestão que o time constrói e opera |
 | Custo vinculado ao cluster Atlas | Custo de infraestrutura e de equipe de operação |
 
 Note que as duas opções são eventualmente consistentes com o dado de origem. A diferença não está na atualidade, e sim em quanto custa manter o índice correto ao longo do tempo.
@@ -88,7 +88,7 @@ Documentos e facetas saem de estágios diferentes: `$search` para os resultados 
 Se a escolha for Elasticsearch, a sincronização precisa de um mecanismo explícito. Um change stream alimenta o índice, e um job periódico compara contagens para detectar divergência.
 
 ```javascript
-// Pressupõe `indice`, um cliente do motor externo já configurado, e `db`, o banco do driver.
+// Pressupõe `indice`, um cliente do motor externo já configurado; `db`, o banco do driver; e `registrarDivergencia`, que grava a divergência em log ou alerta.
 // Consumidor: aplica cada mudança no índice externo
 async function aplicarMudanca(evento) {
   if (evento.operationType === "delete") {

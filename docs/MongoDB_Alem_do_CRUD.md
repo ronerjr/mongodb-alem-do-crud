@@ -2259,7 +2259,7 @@ Trazer um cluster de Elasticsearch porque "busca precisa de Elasticsearch", sem 
 | Gerenciado junto com o cluster | Operação de um cluster de busca separado |
 | Consulta em pipeline de agregação | Linguagem de consulta própria |
 | Menor flexibilidade de analisadores | Controle amplo de analisadores e pipelines |
-| Consistência eventual com o dado de origem | Consistência eventual com o dado de origem |
+| Atualização do índice feita pelo próprio cluster | Atualização do índice por pipeline de ingestão que o time constrói e opera |
 | Custo vinculado ao cluster Atlas | Custo de infraestrutura e de equipe de operação |
 
 Note que as duas opções são eventualmente consistentes com o dado de origem. A diferença não está na atualidade, e sim em quanto custa manter o índice correto ao longo do tempo.
@@ -2311,7 +2311,7 @@ Documentos e facetas saem de estágios diferentes: `$search` para os resultados 
 Se a escolha for Elasticsearch, a sincronização precisa de um mecanismo explícito. Um change stream alimenta o índice, e um job periódico compara contagens para detectar divergência.
 
 ```javascript
-// Pressupõe `indice`, um cliente do motor externo já configurado, e `db`, o banco do driver.
+// Pressupõe `indice`, um cliente do motor externo já configurado; `db`, o banco do driver; e `registrarDivergencia`, que grava a divergência em log ou alerta.
 // Consumidor: aplica cada mudança no índice externo
 async function aplicarMudanca(evento) {
   if (evento.operationType === "delete") {
@@ -3437,20 +3437,22 @@ Um pedido tem cabeçalho, itens e um pagamento. No modelo relacional, cada parte
 
 ```sql
 CREATE TABLE pedidos (
-  id          bigint PRIMARY KEY,
-  loja_id     bigint NOT NULL REFERENCES lojas (id),
-  status      text   NOT NULL CHECK (status IN ('pago', 'enviado', 'entregue')),
+  id          text PRIMARY KEY,
+  loja_id     text NOT NULL REFERENCES lojas (id),
+  status      text NOT NULL CHECK (status IN ('pago', 'enviado', 'entregue')),
   total       numeric(12, 2) NOT NULL
 );
 
 CREATE TABLE pedido_itens (
-  pedido_id   bigint NOT NULL REFERENCES pedidos (id),
-  produto_id  bigint NOT NULL REFERENCES produtos (id),
+  pedido_id   text NOT NULL REFERENCES pedidos (id),
+  produto_id  text NOT NULL REFERENCES produtos (id),
   quantidade  integer NOT NULL CHECK (quantidade > 0),
   preco_unit  numeric(12, 2) NOT NULL,
   PRIMARY KEY (pedido_id, produto_id)
 );
 ```
+
+As tabelas `lojas` e `produtos` são omitidas; cada uma tem uma chave `id text`. O mesmo identificador de texto aparece nos dois modelos, para que os exemplos sejam comparáveis.
 
 No modelo de documento, o pedido é lido e escrito como uma unidade, e os itens fazem parte dele:
 
@@ -3473,7 +3475,7 @@ O relacional garante que um item não aponte para um produto inexistente, e que 
 - **Tratar a tabela como depósito de JSON.** Colunas JSON existem no PostgreSQL e em outros bancos. Se tudo vira um campo JSON, o banco não ajuda mais na integridade, e o relacional perde a vantagem.
 - **Decidir pelo caso de hoje.** O modelo precisa servir ao padrão de acesso dos próximos anos. Escolha com as consultas que você consegue descrever, e registre a decisão em um ADR (capítulo 32).
 
-> **Caso contínuo — Aurora Marketplace.** Na fase inicial, a Aurora modela pedidos e pagamentos em um banco relacional, porque a integridade entre pedido, pagamento e estoque é a regra mais importante do produto. O catálogo, com atributos que variam por categoria de lojista, fica em MongoDB. Quando o volume de campanhas cresce, a Aurora revisa a decisão com dados, e não com preferência: o que muda é a carga, e não o modelo de quem já está funcionando.
+> **Caso contínuo — Aurora Marketplace.** A Aurora é um marketplace com lojistas externos, e o livro acompanha a empresa por três fases: o MVP (a primeira versão em produção), a Tração (a fase em que o uso é recorrente) e a escala. Na fase inicial, a Aurora modela pedidos e pagamentos em um banco relacional, porque a integridade entre pedido, pagamento e estoque é a regra mais importante do produto. O catálogo, com atributos que variam por categoria de lojista, fica em MongoDB. Quando o volume de campanhas cresce, a Aurora revisa a decisão com medições de carga, e não com preferência. Os pedidos continuam relacionais porque a regra de integridade não mudou; o que muda é a escala.
 
 ## Para salvar
 
@@ -3792,7 +3794,7 @@ Uma linha por decisão que o livro discute. Use para encontrar o capítulo certo
 |---------|------------------------|---------------------------------|---------------------------------|----------|-------------|
 | Modelo do banco | O problema é um agregado lido inteiro, ou um conjunto de relações cruzadas? | Documento | Relacional | 0, 1, 5 | — |
 | Embed ou reference | O filho é lido com o pai e tem teto de tamanho? | Embed | Reference | 2, 16 | lab-02 |
-| Índice | Existe uma consulta real que o índice serve? | Criar o índice, na ordem ESR, e conferir com `explain` | Não criar; medir antes | 6, 7 | lab-01 |
+| Índice | Existe uma consulta real que o índice serve? | Criar o índice na ordem ESR (igualdade, ordenação, intervalo) e conferir com `explain` | Não criar; medir antes | 6, 7 | lab-01 |
 | Medir antes de otimizar | Há uma medição de documentos examinados contra devolvidos? | Otimizar com o plano na mão | Medir antes de qualquer mudança | 7, 29 | lab-01, lab-15 |
 | Redis | O cache do MongoDB com TTL resolve, com latência de milissegundos? | Cache no MongoDB | Redis, com o custo de operar mais um sistema | 3, 17 | lab-03, lab-13 |
 | Busca | Um índice de texto basta? | Índice de texto do MongoDB | Atlas Search ou motor externo | 4, 23 | lab-04 |
@@ -3802,7 +3804,7 @@ Uma linha por decisão que o livro discute. Use para encontrar o capítulo certo
 | Consistência | A leitura precisa refletir a escrita mais recente? | Leitura no primário, com `majority` | Leitura em secundário, com consistência eventual | 21 | lab-07 |
 | Change stream | Outro sistema precisa reagir a mudanças no banco? | Change stream com token guardado | Chamada direta, se a aplicação é a única interessada | 13, 19 | lab-06 |
 | View ou materializar | A consulta é cara e o atraso de minutos é aceitável? | View materializada por job | View comum, se a consulta é barata | 18 | lab-16 |
-| Sharding | O volume de escrita não cabe em um conjunto de réplicas, e há uma chave que distribui? | Sharding com chave composta, se houver tenant | Otimizar índices e ciclo de vida antes | 22, 26 | lab-12 |
+| Sharding | O volume de escrita não cabe em um conjunto de réplicas, e há uma chave que distribui? | Sharding com uma chave que distribui bem (com tenant, quando houver) | Otimizar índices e ciclo de vida antes | 22, 26 | lab-12 |
 | Multi-tenancy | Os tenants precisam de isolamento forte? | Banco por tenant, com custo medido | Filtro obrigatório na aplicação, com teste de vazamento | 24 | lab-10 |
 | Identificador | Os IDs precisam ser ordenáveis ou gerados fora do banco? | ObjectId ou UUID ordenável, conforme o caso | ObjectId padrão | 25 | — |
 | Backup | A restauração já foi testada em ambiente isolado? | Backup com restauração testada | Backup sem teste não é backup | 11 | lab-08 |

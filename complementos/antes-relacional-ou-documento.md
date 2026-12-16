@@ -46,20 +46,22 @@ Um pedido tem cabeçalho, itens e um pagamento. No modelo relacional, cada parte
 
 ```sql
 CREATE TABLE pedidos (
-  id          bigint PRIMARY KEY,
-  loja_id     bigint NOT NULL REFERENCES lojas (id),
-  status      text   NOT NULL CHECK (status IN ('pago', 'enviado', 'entregue')),
+  id          text PRIMARY KEY,
+  loja_id     text NOT NULL REFERENCES lojas (id),
+  status      text NOT NULL CHECK (status IN ('pago', 'enviado', 'entregue')),
   total       numeric(12, 2) NOT NULL
 );
 
 CREATE TABLE pedido_itens (
-  pedido_id   bigint NOT NULL REFERENCES pedidos (id),
-  produto_id  bigint NOT NULL REFERENCES produtos (id),
+  pedido_id   text NOT NULL REFERENCES pedidos (id),
+  produto_id  text NOT NULL REFERENCES produtos (id),
   quantidade  integer NOT NULL CHECK (quantidade > 0),
   preco_unit  numeric(12, 2) NOT NULL,
   PRIMARY KEY (pedido_id, produto_id)
 );
 ```
+
+As tabelas `lojas` e `produtos` são omitidas; cada uma tem uma chave `id text`. O mesmo identificador de texto aparece nos dois modelos, para que os exemplos sejam comparáveis.
 
 No modelo de documento, o pedido é lido e escrito como uma unidade, e os itens fazem parte dele:
 
@@ -82,7 +84,7 @@ O relacional garante que um item não aponte para um produto inexistente, e que 
 - **Tratar a tabela como depósito de JSON.** Colunas JSON existem no PostgreSQL e em outros bancos. Se tudo vira um campo JSON, o banco não ajuda mais na integridade, e o relacional perde a vantagem.
 - **Decidir pelo caso de hoje.** O modelo precisa servir ao padrão de acesso dos próximos anos. Escolha com as consultas que você consegue descrever, e registre a decisão em um ADR (capítulo 32).
 
-> **Caso contínuo — Aurora Marketplace.** Na fase inicial, a Aurora modela pedidos e pagamentos em um banco relacional, porque a integridade entre pedido, pagamento e estoque é a regra mais importante do produto. O catálogo, com atributos que variam por categoria de lojista, fica em MongoDB. Quando o volume de campanhas cresce, a Aurora revisa a decisão com dados, e não com preferência: o que muda é a carga, e não o modelo de quem já está funcionando.
+> **Caso contínuo — Aurora Marketplace.** A Aurora é um marketplace com lojistas externos, e o livro acompanha a empresa por três fases: o MVP (a primeira versão em produção), a Tração (a fase em que o uso é recorrente) e a escala. Na fase inicial, a Aurora modela pedidos e pagamentos em um banco relacional, porque a integridade entre pedido, pagamento e estoque é a regra mais importante do produto. O catálogo, com atributos que variam por categoria de lojista, fica em MongoDB. Quando o volume de campanhas cresce, a Aurora revisa a decisão com medições de carga, e não com preferência. Os pedidos continuam relacionais porque a regra de integridade não mudou; o que muda é a escala.
 
 ## Para salvar
 
