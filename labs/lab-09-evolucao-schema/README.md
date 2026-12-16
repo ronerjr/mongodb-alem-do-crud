@@ -19,7 +19,7 @@ A última linha roda a migração de novo: ela deve encontrar zero documentos pe
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - Seed: 20.000 produtos no formato antigo.
 - Migração: 20.000 documentos em 7 lotes de 3.000.

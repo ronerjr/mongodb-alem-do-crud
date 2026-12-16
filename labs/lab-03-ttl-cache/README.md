@@ -19,12 +19,12 @@ O script leva até cerca de 2,5 minutos, porque espera o processo de remoção.
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - Logo após a inserção: 20 documentos fisicamente presentes, dos quais 10 válidos pela leitura correta.
-- Após 40 segundos: 10 documentos físicos, todos válidos.
+- Após 20 segundos: 10 documentos físicos, todos válidos.
 
-A documentação do MongoDB indica que o processo roda a cada 60 segundos. Nesta execução, a remoção ocorreu em cerca de 40 segundos. Não trate esse número como garantia: o intervalo é aproximado e pode variar conforme a carga.
+A documentação do MongoDB indica que o processo roda a cada 60 segundos. Nesta execução, a remoção ocorreu em cerca de 20 segundos; em uma execução anterior, foi em cerca de 40. Não trate esse número como garantia: o intervalo é aproximado e pode variar conforme a carga.
 
 ## O que observar
 

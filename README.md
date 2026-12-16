@@ -22,13 +22,13 @@ Para acompanhar o raciocínio de um produto do zero até a escala, o guia usa um
 
 - 📄 **Versão em PDF:** [docs/MongoDB_Alem_do_CRUD.pdf](docs/MongoDB_Alem_do_CRUD.pdf), gerada por `python3 tools/gerar_pdf.py`
 - 🤖 **Para assistentes de IA:** o livro inteiro em Markdown em [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md), um índice com resumo por capítulo em [llms.txt](llms.txt) e instruções prontas para colar em [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md). Os dois primeiros são gerados por `python3 tools/gerar_ia.py`.
-- 🧪 **Laboratórios:** pasta `labs/`, rodando em Docker com MongoDB 9.0.8 (LTS atual). A maioria usa o mesmo replica set de três nós; o lab 12 sobe um cluster sharded próprio. Veja [labs/_infra](labs/_infra/README.md).
+- 🧪 **Laboratórios:** pasta `labs/`, rodando em Docker com MongoDB 9.0.8 (linha 9.0, a atual). A maioria usa o mesmo replica set de três nós; o lab 12 sobe um cluster sharded próprio. Veja [labs/_infra](labs/_infra/README.md).
 
 ---
 
 ## ⚠️ Sobre os exemplos
 
-Os exemplos foram revisados para **MongoDB 9.0**, a linha LTS atual, e os laboratórios foram executados na versão **9.0.8**. Quando um recurso exige versão mínima, o capítulo indica. Transações multi-documento e change streams exigem replica set, e a busca vetorial e a busca textual avançada dependem do Atlas. Esses pontos variam conforme a versão e o provedor. O Capítulo 30 trata disso em detalhe.
+Os exemplos foram revisados para **MongoDB 9.0**, a linha atual, e os laboratórios foram executados na versão **9.0.8**. Quando um recurso exige versão mínima, o capítulo indica. Transações multi-documento e change streams exigem replica set, e a busca vetorial e a busca textual avançada dependem do Atlas. Esses pontos variam conforme a versão e o provedor. O Capítulo 30 trata disso em detalhe.
 
 Os laboratórios usam Docker. A maioria roda em replica set de três nós, porque transações, change streams e troca de primário exigem isso. O lab 12 sobe um cluster sharded próprio. Antes de levar qualquer trecho para produção, valide com a versão exata que você roda.
 

@@ -27,7 +27,7 @@ CABECALHO = """# MongoDB Além do CRUD
 > Guia de decisão de arquitetura para quem usa MongoDB em produção: trade-offs de modelagem, índices, transações, consistência, escala, operação e custo. Não é um manual de sintaxe.
 
 - **Autor:** Roner Damaso Junior
-- **Versão de referência:** MongoDB 9.0.8 (LTS). Os laboratórios foram executados nessa versão.
+- **Versão de referência:** MongoDB 9.0.8. Os laboratórios foram executados nessa versão.
 - **Licença:** CC BY-NC-SA 4.0. Ao reproduzir trechos, cite o autor e o título do livro.
 - **Origem:** https://github.com/ronerjr/mongodb-alem-do-crud
 
@@ -101,7 +101,7 @@ def gerar_llms() -> None:
         "# MongoDB Além do CRUD",
         "",
         "> Guia de decisão de arquitetura para quem usa MongoDB em produção: trade-offs de modelagem, "
-        "índices, transações, consistência, escala, operação e custo. Versão de referência: MongoDB 9.0.8 (LTS).",
+        "índices, transações, consistência, escala, operação e custo. Versão de referência: MongoDB 9.0.8.",
         "",
         "Livro único, para carregar inteiro em um assistente: [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md). "
         "Instruções sugeridas para o assistente: [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md).",

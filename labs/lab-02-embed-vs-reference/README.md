@@ -16,12 +16,12 @@ O script cria 50 mil pedidos em cada modelo, mede a leitura e faz duas demonstra
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 | Medição | Resultado |
 |---------|-----------|
-| Ler um pedido com 8 itens, embed (1 consulta) | 0,81 ms |
-| Ler um pedido com 8 itens, reference (2 consultas) | 1,34 ms |
+| Ler um pedido com 8 itens, embed (1 consulta) | 1,01 ms |
+| Ler um pedido com 8 itens, reference (2 consultas) | 1,43 ms |
 | Histórico embutido: 1.000 eventos | documento de 49.958 bytes |
 | Histórico embutido: 5.000 eventos | documento de 253.958 bytes |
 | Mesmos 5.000 eventos na referência | cerca de 76 bytes por evento, em documentos separados |

@@ -40,7 +40,7 @@ Os três modos:
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` único. Chunk de 1 MB.
 
@@ -48,7 +48,7 @@ MongoDB 9.0.8, dois shards com um nó cada, config server com um nó, `mongos` �
 
 | Lote | monotônica | composta | hash |
 |------|-----------|----------|------|
-| 1 | 100% | 100% | 50% |
+| 1 | 100% | 100% | 51% |
 | 3 | 100% | 100% | 50% |
 | 4 | 79% | 79% | 50% |
 | 6 | 74% | 78% | 50% |

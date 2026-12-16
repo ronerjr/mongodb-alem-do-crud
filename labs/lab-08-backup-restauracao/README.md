@@ -16,12 +16,12 @@ O script usa as ferramentas `mongodump` e `mongorestore` que vêm na imagem do M
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - Dados de origem: 50.000 pedidos e um índice composto.
-- Dump com `--oplog` e compressão: 17 MB em cerca de 2 segundos. O dump cobre todos os bancos do cluster, porque `--oplog` não aceita filtro por banco.
+- Dump com `--oplog` e compressão: 17 MB em 2 a 4 segundos, conforme a medição desta rodada. O dump cobre todos os bancos do cluster, porque `--oplog` não aceita filtro por banco.
 - Simulação com `--dryRun`: executou sem importar dados.
-- Restauração para `aurora_restore`: 50.000 documentos e índice recriado em cerca de 1,6 segundo.
+- Restauração para `aurora_restore`: 50.000 documentos e índice recriado; nesta rodada, o tempo da restauração não foi medido separadamente.
 - Conferência: contagens iguais, `CONFERE`.
 
 ## O que observar

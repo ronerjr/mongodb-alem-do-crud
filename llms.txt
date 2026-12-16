@@ -1,6 +1,6 @@
 # MongoDB Além do CRUD
 
-> Guia de decisão de arquitetura para quem usa MongoDB em produção: trade-offs de modelagem, índices, transações, consistência, escala, operação e custo. Versão de referência: MongoDB 9.0.8 (LTS).
+> Guia de decisão de arquitetura para quem usa MongoDB em produção: trade-offs de modelagem, índices, transações, consistência, escala, operação e custo. Versão de referência: MongoDB 9.0.8.
 
 Livro único, para carregar inteiro em um assistente: [docs/MongoDB_Alem_do_CRUD.md](docs/MongoDB_Alem_do_CRUD.md). Instruções sugeridas para o assistente: [ia/instrucoes-assistente.md](ia/instrucoes-assistente.md).
 

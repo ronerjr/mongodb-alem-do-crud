@@ -425,7 +425,7 @@ def montar() -> str:
         '<p class="subtitulo">Trade-offs para quem usa MongoDB em produção: '
         "modelagem, consistência, escala, operação e custo.</p></div>"
         '<div class="rodape"><strong>Roner Damaso Junior</strong><br>'
-        "Versão de referência: MongoDB 9.0.8 (LTS)<br>"
+        "Versão de referência: MongoDB 9.0.8<br>"
         "Laboratórios Docker incluídos · Licença CC BY-NC-SA 4.0</div>"
         "</section>"
     )

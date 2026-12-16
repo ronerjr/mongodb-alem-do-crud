@@ -1,6 +1,6 @@
 # Infraestrutura compartilhada dos laboratórios
 
-Um replica set de três nós, com MongoDB **9.0.8** (imagem `mongo:9.0.8`, linha 9.0 que é a LTS atual). A maioria dos laboratórios usa este cluster; o lab 12 tem o seu próprio.
+Um replica set de três nós, com MongoDB **9.0.8** (imagem `mongo:9.0.8`, linha 9.0, a atual). A maioria dos laboratórios usa este cluster; o lab 12 tem o seu próprio.
 
 > **Uso local apenas.** O cluster não tem autenticação, TLS nem controle de acesso, e as portas ficam abertas no host. Não reutilize esta configuração em produção nem a exponha em uma rede compartilhada. Para produção, veja o capítulo 10 (segurança) e o capítulo 30 (ambiente gerenciado).
 

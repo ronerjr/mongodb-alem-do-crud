@@ -203,7 +203,7 @@ db.produtos.insertMany([
   { _id: 3, tenantId: "loja-7", nome: "Camiseta preta P", descricao: "malha leve", tamanho: "P", embedding: [0.9, 0.1, 0.1] }
 ])
 db.produtos.createSearchIndex("busca_produtos_atlas", { mappings: { dynamic: false, fields: {
-  tenantId: { type: "token" }, tamanho: { type: "token" }, nome: { type: "string" }, descricao: { type: "string" } } } })
+  tenantId: { type: "token" }, tamanho: { type: "stringFacet" }, nome: { type: "string" }, descricao: { type: "string" } } } })
 db.produtos.createSearchIndex("vetor_produtos", "vectorSearch", { fields: [
   { type: "vector", path: "embedding", numDimensions: 3, similarity: "cosine" },
   { type: "filter", path: "tenantId" } ] })

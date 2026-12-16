@@ -16,24 +16,24 @@ O script cria 100 mil pedidos em 50 lojas, monta as três formas e mede. Leva ce
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`. 100.000 pedidos, 50 lojas.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`. 100.000 pedidos, 50 lojas.
 
 **Leitura do painel de uma loja, 300 leituras (ms):**
 
 | Forma | p50 | p95 |
 |-------|-----|-----|
-| View comum | 3,64 | 8,52 |
-| View materializada | 0,56 | 0,78 |
-| Coleção por evento | 0,49 | 0,61 |
+| View comum | 4,95 | 9,33 |
+| View materializada | 0,73 | 1,08 |
+| Coleção por evento | 0,64 | 0,85 |
 
-O job da view materializada levou 66 ms para processar 100 mil pedidos.
+O job da view materializada levou 81 ms para processar 100 mil pedidos.
 
 **Custo de escrita, 2.000 pedidos com `insertOne`:**
 
 | Operação | Tempo |
 |----------|-------|
-| Só o pedido | 3.270 ms |
-| Pedido mais atualização do painel por evento | 6.798 ms |
+| Só o pedido | 4.149 ms |
+| Pedido mais atualização do painel por evento | 8.500 ms |
 
 **Defasagem logo após 500 pedidos novos para uma loja:**
 
@@ -46,7 +46,7 @@ O job da view materializada levou 66 ms para processar 100 mil pedidos.
 
 A diferença de 40 na coleção por evento vem dos pedidos da mesma loja gravados pelo teste de custo sem passar pelo caminho do evento. É o risco dessa forma: uma escrita que esquece de atualizar o painel deixa a leitura errada, sem erro visível.
 
-Os valores absolutos de latência variam de uma execução para outra (a view comum ficou em 3,34 ms de p50 na primeira execução e em 3,64 ms nesta). A ordem entre as formas e a defasagem se repetiram.
+Os valores absolutos de latência variam de uma execução para outra (a view comum ficou em 3,34 ms de p50 em uma execução anterior, em 3,64 ms em outra e em 4,95 ms nesta). A ordem entre as formas e a defasagem se repetiram.
 ## O que observar
 
 - **View comum lê como uma agregação.** Cada leitura percorre os pedidos. Ela não guarda nada, então não acelera a leitura.

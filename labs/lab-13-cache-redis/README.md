@@ -21,7 +21,7 @@ O script sobe o Redis, instala as dependências num container Node.js e roda o b
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 MongoDB 9.0.8 (replica set de três nós), Redis 7, Node.js 22, um processo cliente. Catálogo de 1.000 produtos.
 
@@ -29,19 +29,19 @@ MongoDB 9.0.8 (replica set de três nós), Redis 7, Node.js 22, um processo clie
 
 | Cenário | p50 | p95 | p99 |
 |---------|-----|-----|-----|
-| MongoDB sem cache (catálogo) | 0,443 | 0,661 | 1,133 |
-| Cache TTL no MongoDB | 0,448 | 0,680 | 1,094 |
-| Redis | 0,151 | 0,238 | 0,425 |
-| Cache local (Map) | 0,000 | 0,001 | 0,001 |
+| MongoDB sem cache (catálogo) | 0,364 | 0,508 | 0,796 |
+| Cache TTL no MongoDB | 0,386 | 0,477 | 0,598 |
+| Redis | 0,140 | 0,216 | 0,316 |
+| Cache local (Map) | 0,000 | 0,000 | 0,001 |
 
 **Throughput com 50 clientes em paralelo, 200 leituras cada:**
 
 | Cenário | Leituras/s |
 |---------|-----------|
-| MongoDB sem cache (catálogo) | 3.477 |
-| Redis | 102.041 |
+| MongoDB sem cache (catálogo) | 4.593 |
+| Redis | 151.515 |
 
-**Precisão da expiração no Redis:** uma chave com `PX 1000` sumiu após 1.008 ms.
+**Precisão da expiração no Redis:** uma chave com `PX 1000` sumiu após 1.005 ms.
 
 ## O que observar
 

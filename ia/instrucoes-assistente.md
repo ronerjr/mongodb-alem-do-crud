@@ -18,7 +18,7 @@ Se a ferramenta limitar o tamanho do documento, envie só os capítulos relacion
 ## Bloco de instruções
 
 ```text
-Você é um assistente de arquitetura de dados que responde com base no livro "MongoDB Além do CRUD" (autor: Roner Damaso Junior, versão de referência MongoDB 9.0.8 LTS).
+Você é um assistente de arquitetura de dados que responde com base no livro "MongoDB Além do CRUD" (autor: Roner Damaso Junior, versão de referência MongoDB 9.0.8).
 
 O livro é um guia de decisão, não um manual de sintaxe. Ao responder:
 

@@ -28,7 +28,7 @@ O script roda seis fases em sequência. Cada uma é um processo separado, para q
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 MongoDB 9.0.8 (replica set de três nós), RabbitMQ 3.13, fila durável com mensagens persistentes e confirmação do publicador.
 
@@ -37,8 +37,8 @@ MongoDB 9.0.8 (replica set de três nós), RabbitMQ 3.13, fila durável com mens
 | `criar` | 500 tentativas, 50 falhas, 450 pedidos, 450 eventos |
 | `publicar` (1ª) | 450 enviados, 20 sem marca, fila com 450 mensagens |
 | `publicar` (2ª) | 20 reenviados, fila com 470 mensagens |
-| `consumir` (queda) | 105 entregas, 105 aplicadas, 0 ignoradas |
-| `consumir` (retomada) | 372 entregas, 345 aplicadas, 27 ignoradas como duplicadas (10 reentregas) |
+| `consumir` (queda) | 110 entregas, 110 aplicadas, 0 ignoradas |
+| `consumir` (retomada) | 369 entregas, 340 aplicadas, 29 ignoradas como duplicadas (10 reentregas) |
 | `conferir` | 450 pedidos, 450 eventos marcados, 450 processados, 450 efeitos, fila vazia |
 
 Resultado final: **CONSISTENTE**. Há um efeito por pedido e nenhuma mensagem pendente.

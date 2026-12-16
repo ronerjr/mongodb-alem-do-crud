@@ -19,7 +19,7 @@ FASE=conferir labs/_infra/run.sh labs/lab-11-outbox-idempotencia/scripts/outbox.
 
 ## Resultado medido
 
-Medido com MongoDB 9.0.8 em 2026-12-15, no commit `cb8f361`.
+Medido com MongoDB 9.0.8 em 2026-12-16, no commit `bb46121`.
 
 - Criação: 500 tentativas, 50 falhas simuladas depois das escritas. Resultado: 450 pedidos e 450 eventos. As falhas desfizeram pedido e evento juntos.
 - Publicação: 450 eventos enviados à fila, com 20 reentregas (470 mensagens).

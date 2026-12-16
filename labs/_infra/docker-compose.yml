@@ -1,5 +1,5 @@
 # Infraestrutura compartilhada dos laboratórios: replica set de 3 nós.
-# Versão fixada: MongoDB 9.0 (LTS atual), patch 9.0.8.
+# Versão fixada: MongoDB 9.0, patch 9.0.8.
 name: aurora-labs
 
 x-mongod: &mongod
