@@ -46,7 +46,7 @@ Resultado final: **CONSISTENTE**. Há um efeito por pedido e nenhuma mensagem pe
 ## O que observar
 
 - **O broker entrega mais de uma vez.** A fila recebeu 470 mensagens para 450 eventos, porque a segunda passagem reenviou 20 eventos que não tinham sido marcados. A entrega duplicada veio de uma queda do publicador, não de erro de lógica.
-- **Queda do consumidor também gera reentrega.** A mensagem 101 foi processada, mas não confirmada. O broker a devolveu à fila, e o consumidor novo a ignorou pelo índice único em `processados.eventoId`.
+- **Queda do consumidor também gera reentrega.** A mensagem 101 foi processada e não confirmada. Como o consumidor tem `prefetch` de 10, as mensagens que já estavam em voo também foram processadas sem confirmação: nesta rodada, a primeira fase aplicou 110 mensagens. O broker devolveu as não confirmadas à fila, e o consumidor novo ignorou as que já tinham efeito, pelo índice único em `processados.eventoId`.
 - **Sem a idempotência, o efeito seria duplicado.** A conferência só fecha porque `efeitos` tem índice único em `pedidoId` e o consumidor registra o evento antes de aplicar. Remova o índice e rode de novo para ver a diferença.
 - **A fila não substitui o outbox.** O publicador que cai entre enviar e marcar precisa de nova tentativa. Quem garante que o evento existe é a transação que grava pedido e outbox juntos.
 

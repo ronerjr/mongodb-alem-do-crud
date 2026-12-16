@@ -107,7 +107,7 @@ A documentação do MongoDB muda entre versões. Sempre que um comportamento dep
 
 ### Ambiente de laboratório
 
-- [verificado] Repositório oficial das imagens Docker do MongoDB (Dockerfile da linha 7.0 instala o pacote de shell; a partir da versão 6.0, a imagem oficial usa o `mongosh`): https://github.com/docker-library/mongo
+- [indicado] Repositório oficial das imagens Docker do MongoDB. O repositório existe e o link responde; qual shell vem em cada imagem está no Dockerfile de cada versão, que deve ser conferido antes de depender dele: https://github.com/docker-library/mongo
 - [verificado] Instalação do `mongosh`: https://www.mongodb.com/docs/mongodb-shell/install/
 
 ---
