@@ -43,4 +43,4 @@ Criar e remover muitos bancos é caro. Em um teste, 279 bancos de tenant deixara
 
 ## Registro de medições
 
-Cada bloco de resultados diz com qual versão foi medido e quando. Ao registrar uma nova execução, escreva a data da execução, a versão do MongoDB e o hash do commit em que o código foi rodado, como nos READMEs dos labs. Números sem data perdem o sentido com o tempo: o p95 do lab-15 mudou de 30 para 3 ms só com a variação entre execuções.
+Cada bloco de resultados diz com qual versão foi medido e quando. Ao registrar uma nova execução, escreva a data da execução, a versão do MongoDB e o hash do commit em que o código foi rodado, como nos READMEs dos labs. Números sem data perdem o sentido com o tempo: o p95 do lab-15 foi de 3 a 37 ms só com a variação entre execuções.
