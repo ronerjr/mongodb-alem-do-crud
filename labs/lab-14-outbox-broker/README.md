@@ -22,7 +22,7 @@ O script roda seis fases em sequência. Cada uma é um processo separado, para q
 1. `criar`: 500 tentativas de pedido, com transação. Todas as falhas simuladas (10% das tentativas) acontecem depois das escritas, e a transação desfaz as duas.
 2. `publicar`: envia os eventos ao RabbitMQ com confirmação do broker. Simula uma queda antes de marcar 1 em cada 23 como publicado.
 3. `publicar`: segunda passagem, que reenvia os eventos ainda sem marca.
-4. `consumir`: o consumidor processa 100 mensagens e cai depois de processar a 101ª, sem confirmá-la.
+4. `consumir`: o consumidor processa mensagens até cair depois de processar a 101ª, sem confirmá-la. Por causa do `prefetch` de 10, outras mensagens já tinham sido entregues e processadas sem confirmação; nesta rodada, a fase aplicou 110.
 5. `consumir`: novo consumidor recebe o que o broker reentregou.
 6. `conferir`: compara pedidos, efeitos, mensagens processadas e fila.
 

@@ -17,7 +17,7 @@ Medir as três opções de cache do capítulo 17 para a mesma leitura (um produt
 labs/lab-13-cache-redis/rodar.sh
 ```
 
-O script sobe o Redis, instala as dependências num container Node.js e roda o benchmark. Leva cerca de um minuto.
+O script sobe o Redis, instala as dependências num container Node.js e roda o benchmark. O tempo total não foi medido: a instalação das dependências na primeira execução pode demorar mais que o benchmark.
 
 ## Resultado medido
 
