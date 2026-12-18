@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Regenera os arquivos do livro quando o conteúdo que os gera entra no commit,
+# e inclui os arquivos regenerados no mesmo commit.
+# Ativação (uma vez por clone): git config core.hooksPath .githooks
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! git diff --cached --name-only | grep -qE '^(capitulos/|complementos/|templates/|README\.md$|tools/gerar_|tools/livro\.py)'; then
+  exit 0
+fi
+
+python3 tools/gerar_ia.py
+python3 tools/gerar_pdf.py
+
+# O PDF muda de bytes a cada geração (carimbo). Se o texto for igual ao do HEAD,
+# mantém o arquivo original, para não criar um commit só de carimbo.
+PDF=docs/MongoDB_Alem_do_CRUD.pdf
+if git cat-file -e "HEAD:$PDF" 2>/dev/null; then
+  tmp_head="$(mktemp)"
+  trap 'rm -f "$tmp_head"' EXIT
+  git show "HEAD:$PDF" > "$tmp_head"
+  if [ "$(pdftotext -layout "$tmp_head" - 2>/dev/null)" = "$(pdftotext -layout "$PDF" - 2>/dev/null)" ]; then
+    git checkout -- "$PDF"
+  fi
+fi
+
+git add docs/MongoDB_Alem_do_CRUD.md llms.txt
+if [ -f "$PDF" ] && ! git diff --quiet -- "$PDF"; then
+  git add "$PDF"
+fi
