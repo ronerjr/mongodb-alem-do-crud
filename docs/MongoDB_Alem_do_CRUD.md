@@ -3824,7 +3824,7 @@ Termos usados no guia, em ordem alfabética. Quando um termo tem um capítulo ce
 
 **ADR (Architecture Decision Record).** Registro curto de uma decisão, com contexto, alternativas e consequências (caps. 32 e 34).
 
-**Atlas Search / MongoDB Search.** Busca textual e facetada gerenciada pelo Atlas, que usa um índice separado do banco. Antes chamado Atlas Search (cap. 4 e cap. 23).
+**MongoDB Search (antes Atlas Search).** Busca textual e facetada gerenciada pelo Atlas, que usa um índice separado do banco. O nome atual do produto é MongoDB Search; o nome antigo, Atlas Search, ainda é o mais usado por quem conhece a ferramenta desde antes e aparece em muitas páginas da documentação e nos capítulos 4 e 23. Os estágios `$search` e `$searchMeta` mantêm os nomes. Não encontramos data nem anúncio oficial da mudança.
 
 **Balanceador.** Processo do cluster sharded que move chunks entre shards para equilibrar os dados (cap. 22 e lab-12).
 
