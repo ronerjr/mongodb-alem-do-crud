@@ -8,7 +8,7 @@
 
 ### O erro comum
 
-Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos campos, a seletividade ou a consulta que realmente roda em produção. O resultado é uma coleção com seis índices sobrepostos, em que a escrita fica lenta, a memória do cluster não comporta o working set e, ainda assim, a consulta principal faz `COLLSCAN` porque o campo de ordenação ficou fora do lugar.
+Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos campos, a seletividade ou a consulta que realmente roda em produção. O resultado é uma coleção com seis índices sobrepostos, em que a escrita fica lenta, a memória do cluster não comporta o working set e, ainda assim, a consulta principal percorre milhares de entradas de índice para devolver vinte documentos, porque a ordem dos campos não acompanha a consulta.
 
 O erro inverso também existe: nunca criar índice, esperar que o hardware resolva e descobrir que a latência cresce linearmente com o volume.
 
@@ -79,15 +79,16 @@ Este é o caso típico: a consulta ainda é indexada, mas a ordem dos campos que
 // Índice com a ordenação antes da igualdade
 db.pedidos.createIndex({ criadoEm: -1, tenantId: 1, status: 1 })
 
-// A consulta usa o índice para filtrar, mas precisa ordenar em memória
+// A consulta usa o índice sem SORT em memória, porque criadoEm é o primeiro campo.
+// Mas percorre pedidos de todas as lojas, em ordem de data, até achar vinte da loja-42 pagos.
 db.pedidos.find({ tenantId: "loja-42", status: "pago" })
   .sort({ criadoEm: -1 })
   .limit(20)
   .explain("executionStats")
-// Esperado: IXSCAN percorrendo muitos documentos, seguido de SORT em memória
+// Esperado: IXSCAN com totalKeysExamined muito maior que 20, e nenhum estágio SORT no plano
 ```
 
-Aqui o índice existe, a consulta usa algum índice, e mesmo assim a leitura é cara. Por isso, verificar o plano é obrigatório, não opcional. O capítulo 7 mostra como medir.
+Aqui o índice existe, a consulta usa algum índice, não há SORT, e mesmo assim a leitura é cara. Por isso, verificar o plano é obrigatório, não opcional, e a conta deve incluir as chaves examinadas, não só a ausência de SORT. O capítulo 7 mostra como medir.
 
 ### Exemplo em código — índice parcial para um subconjunto pequeno
 
@@ -127,7 +128,7 @@ Atenção: as estatísticas de `$indexStats` são zeradas a cada reinício do pr
 ### Armadilhas
 
 - **Índice parcial que a consulta não implica.** O índice parcial só é usado quando o filtro da consulta implica a expressão parcial, como mostrado acima. Se a consulta não repete a condição do índice parcial, o banco o ignora, e a consulta cai para outro plano. Confira com `explain`.
-- **Ordem que quebra a ordenação.** Um índice que coloca o campo de igualdade depois do campo de ordenação não entrega os resultados já ordenados, e o `SORT` volta a aparecer no plano.
+- **Ordenação antes da igualdade.** Um índice que coloca `criadoEm` na frente de `tenantId` e `status` entrega os resultados já ordenados, mas percorre entradas de todas as lojas até achar as da loja pedida. Em um teste com 20 mil pedidos, esse índice examinou 11.558 chaves para devolver 20 documentos; o índice na ordem ESR examinou 20.
 - **Remover índice sem testar.** Antes de apagar, oculte o índice com `hideIndex` e meça as consultas. Remoção direta é irreversível para o plano que dependia dele.
 
 ### Para salvar

@@ -25,7 +25,7 @@ Adicionar o campo `tenantId` em todas as coleções e confiar que todas as consu
 ### Use banco por tenant quando
 
 - Há exigência de backup, restauração ou remoção de dados por cliente, sem afetar os outros.
-- O número de tenants é moderado, na casa de centenas, não de dezenas de milhares.
+- O número de tenants é moderado. Não há um limite oficial; o time precisa medir o custo de metadados e de índices à medida que os bancos se multiplicam.
 - Um tenant grande não pode dividir recurso de consulta com os pequenos sem limite.
 
 ### Use cluster por tenant quando

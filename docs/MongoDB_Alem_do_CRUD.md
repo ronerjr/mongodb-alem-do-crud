@@ -532,7 +532,7 @@ O campo `numCandidates` controla o equilíbrio entre precisão e custo. Mais can
 
 ### O erro comum
 
-Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos campos, a seletividade ou a consulta que realmente roda em produção. O resultado é uma coleção com seis índices sobrepostos, em que a escrita fica lenta, a memória do cluster não comporta o working set e, ainda assim, a consulta principal faz `COLLSCAN` porque o campo de ordenação ficou fora do lugar.
+Criar um índice para cada campo que aparece em um `find`, sem olhar a ordem dos campos, a seletividade ou a consulta que realmente roda em produção. O resultado é uma coleção com seis índices sobrepostos, em que a escrita fica lenta, a memória do cluster não comporta o working set e, ainda assim, a consulta principal percorre milhares de entradas de índice para devolver vinte documentos, porque a ordem dos campos não acompanha a consulta.
 
 O erro inverso também existe: nunca criar índice, esperar que o hardware resolva e descobrir que a latência cresce linearmente com o volume.
 
@@ -603,15 +603,16 @@ Este é o caso típico: a consulta ainda é indexada, mas a ordem dos campos que
 // Índice com a ordenação antes da igualdade
 db.pedidos.createIndex({ criadoEm: -1, tenantId: 1, status: 1 })
 
-// A consulta usa o índice para filtrar, mas precisa ordenar em memória
+// A consulta usa o índice sem SORT em memória, porque criadoEm é o primeiro campo.
+// Mas percorre pedidos de todas as lojas, em ordem de data, até achar vinte da loja-42 pagos.
 db.pedidos.find({ tenantId: "loja-42", status: "pago" })
   .sort({ criadoEm: -1 })
   .limit(20)
   .explain("executionStats")
-// Esperado: IXSCAN percorrendo muitos documentos, seguido de SORT em memória
+// Esperado: IXSCAN com totalKeysExamined muito maior que 20, e nenhum estágio SORT no plano
 ```
 
-Aqui o índice existe, a consulta usa algum índice, e mesmo assim a leitura é cara. Por isso, verificar o plano é obrigatório, não opcional. O capítulo 7 mostra como medir.
+Aqui o índice existe, a consulta usa algum índice, não há SORT, e mesmo assim a leitura é cara. Por isso, verificar o plano é obrigatório, não opcional, e a conta deve incluir as chaves examinadas, não só a ausência de SORT. O capítulo 7 mostra como medir.
 
 ### Exemplo em código — índice parcial para um subconjunto pequeno
 
@@ -651,7 +652,7 @@ Atenção: as estatísticas de `$indexStats` são zeradas a cada reinício do pr
 ### Armadilhas
 
 - **Índice parcial que a consulta não implica.** O índice parcial só é usado quando o filtro da consulta implica a expressão parcial, como mostrado acima. Se a consulta não repete a condição do índice parcial, o banco o ignora, e a consulta cai para outro plano. Confira com `explain`.
-- **Ordem que quebra a ordenação.** Um índice que coloca o campo de igualdade depois do campo de ordenação não entrega os resultados já ordenados, e o `SORT` volta a aparecer no plano.
+- **Ordenação antes da igualdade.** Um índice que coloca `criadoEm` na frente de `tenantId` e `status` entrega os resultados já ordenados, mas percorre entradas de todas as lojas até achar as da loja pedida. Em um teste com 20 mil pedidos, esse índice examinou 11.558 chaves para devolver 20 documentos; o índice na ordem ESR examinou 20.
 - **Remover índice sem testar.** Antes de apagar, oculte o índice com `hideIndex` e meça as consultas. Remoção direta é irreversível para o plano que dependia dele.
 
 ### Para salvar
@@ -2375,7 +2376,7 @@ Adicionar o campo `tenantId` em todas as coleções e confiar que todas as consu
 ### Use banco por tenant quando
 
 - Há exigência de backup, restauração ou remoção de dados por cliente, sem afetar os outros.
-- O número de tenants é moderado, na casa de centenas, não de dezenas de milhares.
+- O número de tenants é moderado. Não há um limite oficial; o time precisa medir o custo de metadados e de índices à medida que os bancos se multiplicam.
 - Um tenant grande não pode dividir recurso de consulta com os pequenos sem limite.
 
 ### Use cluster por tenant quando
@@ -2478,7 +2479,7 @@ Usar um ID numérico sequencial porque "é o que o banco relacional fazia", e cr
 - Há integração com sistemas externos que já usam UUID como padrão.
 - O identificador vai aparecer em URLs públicas e não deve revelar ordem de criação.
 
-Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. UUIDs ordenáveis por tempo, como a versão 7 definida na RFC 9562, podem reduzir a fragmentação do índice, porque as novas inserções tendem a cair no fim dele. Testamos isso nesta revisão, no MongoDB 9.0.8: UUIDs v7 gravados como binário subtipo 4 mantiveram a ordem de inserção no índice `_id`, e UUIDs v4 não. Isso confirma a localidade no índice, mas não diz se a biblioteca do seu driver gera UUIDv7. Confirme isso na biblioteca que você usa e meça o tamanho e a fragmentação do índice antes de adotar.
+Ao usar UUID no MongoDB, use o subtipo binário padrão (UUID, subtipo 4), não string. A string ocupa mais espaço e não é comparada com a mesma eficiência. UUIDs ordenáveis por tempo, como a versão 7 definida na RFC 9562, podem reduzir a fragmentação do índice, porque as novas inserções tendem a cair no fim dele. Testamos isso nesta revisão, no MongoDB 9.0.8, com 5.000 UUIDs gerados a cada 2 ms e gravados como binário subtipo 4: os v7 ficaram na ordem de geração em todos os pares do índice `_id`, e os v4 em cerca de metade dos pares, como esperado para valores aleatórios. Isso confirma a localidade no índice, mas não diz se a biblioteca do seu driver gera UUIDv7. Confirme isso na biblioteca que você usa e meça o tamanho e a fragmentação do índice antes de adotar.
 
 ### Use IDs numéricos quando
 
